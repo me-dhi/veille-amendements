@@ -1,0 +1,203 @@
+{
+ "maj": "2026-12-12T13:16:46+00:00",
+ "statut": "ok",
+ "message": "",
+ "legislature": 17,
+ "dossiers": [
+  {
+   "uid": "DLR5L17N54629",
+   "nom": "PLF 2027",
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59047B3210P1D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie I",
+     "organe": "Affaires étrangères",
+     "total": 6,
+     "fichier": "data/examens/EXANR5L17PO59047B3210P1D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO59048B3210P1D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie I",
+     "organe": "Finances",
+     "total": 1832,
+     "fichier": "data/examens/EXANR5L17PO59048B3210P1D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO838901B3210P1D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie I",
+     "organe": "Séance publique",
+     "total": 3990,
+     "fichier": "data/examens/EXANR5L17PO838901B3210P1D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO838901B3210P1D2",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie I (Seconde délibération)",
+     "organe": "Séance publique",
+     "total": 1,
+     "fichier": "data/examens/EXANR5L17PO838901B3210P1D2.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO419604B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Affaires culturelles et éducation",
+     "total": 499,
+     "fichier": "data/examens/EXANR5L17PO419604B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO419610B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Affaires économiques",
+     "total": 350,
+     "fichier": "data/examens/EXANR5L17PO419610B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO419865B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Développement durable",
+     "total": 241,
+     "fichier": "data/examens/EXANR5L17PO419865B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO420120B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Affaires sociales",
+     "total": 244,
+     "fichier": "data/examens/EXANR5L17PO420120B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO59046B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Défense",
+     "total": 76,
+     "fichier": "data/examens/EXANR5L17PO59046B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO59047B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Affaires étrangères",
+     "total": 120,
+     "fichier": "data/examens/EXANR5L17PO59047B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO59048B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Finances",
+     "total": 3035,
+     "fichier": "data/examens/EXANR5L17PO59048B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO59051B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Lois",
+     "total": 317,
+     "fichier": "data/examens/EXANR5L17PO59051B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO838901B3210P2D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3210 Partie II",
+     "organe": "Séance publique",
+     "total": 3183,
+     "fichier": "data/examens/EXANR5L17PO838901B3210P2D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO59048B3609P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3609",
+     "organe": "Finances",
+     "total": 69,
+     "fichier": "data/examens/EXANR5L17PO59048B3609P0D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO838901B3609P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3609",
+     "organe": "Séance publique",
+     "total": 1863,
+     "fichier": "data/examens/EXANR5L17PO838901B3609P0D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    }
+   ]
+  },
+  {
+   "uid": "DLR5L17N54951",
+   "nom": "PLFSS 2027",
+   "examens": [
+    {
+     "uid": "EXANR5L17PO420120B3211P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3211",
+     "organe": "Affaires sociales",
+     "total": 1659,
+     "fichier": "data/examens/EXANR5L17PO420120B3211P0D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO59048B3211P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3211",
+     "organe": "Finances",
+     "total": 56,
+     "fichier": "data/examens/EXANR5L17PO59048B3211P0D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO838901B3211P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3211",
+     "organe": "Séance publique",
+     "total": 3066,
+     "fichier": "data/examens/EXANR5L17PO838901B3211P0D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO420120B3488P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3488",
+     "organe": "Affaires sociales",
+     "total": 922,
+     "fichier": "data/examens/EXANR5L17PO420120B3488P0D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO838901B3488P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3488",
+     "organe": "Séance publique",
+     "total": 1326,
+     "fichier": "data/examens/EXANR5L17PO838901B3488P0D1.json",
+     "maj": "2026-12-12T13:16:46+00:00"
+    }
+   ]
+  }
+ ],
+ "derniere_collecte_complete": "",
+ "requetes": 1175,
+ "nouveaux_evenements": 0
+}
