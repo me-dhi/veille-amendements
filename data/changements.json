@@ -1,6 +1,96 @@
 {
  "evenements": [
   {
+   "id": "2026-12-13T14:00:53+00:00|AMANR5L17PO838901B3609P0D1N001900|nouveau",
+   "ts": "2026-12-13T14:00:53+00:00",
+   "type": "nouveau",
+   "uid": "AMANR5L17PO838901B3609P0D1N001900",
+   "num": "1900",
+   "art": "Article 87 QUINQUIES",
+   "aut": "Gouvernement",
+   "grp": "",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/1900",
+   "avant": "",
+   "apres": "",
+   "dossier": "DLR5L17N54629",
+   "dossier_nom": "PLF 2027",
+   "examen": "EXANR5L17PO838901B3609P0D1",
+   "organe": "Séance publique",
+   "lecture": "Nouvelle Lecture"
+  },
+  {
+   "id": "2026-12-13T14:00:53+00:00|AMANR5L17PO838901B3609P0D1N001899|nouveau",
+   "ts": "2026-12-13T14:00:53+00:00",
+   "type": "nouveau",
+   "uid": "AMANR5L17PO838901B3609P0D1N001899",
+   "num": "1899",
+   "art": "Article 87 TER",
+   "aut": "Gouvernement",
+   "grp": "",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/1899",
+   "avant": "",
+   "apres": "",
+   "dossier": "DLR5L17N54629",
+   "dossier_nom": "PLF 2027",
+   "examen": "EXANR5L17PO838901B3609P0D1",
+   "organe": "Séance publique",
+   "lecture": "Nouvelle Lecture"
+  },
+  {
+   "id": "2026-12-13T14:00:53+00:00|AMANR5L17PO838901B3609P0D1N001896|nouveau",
+   "ts": "2026-12-13T14:00:53+00:00",
+   "type": "nouveau",
+   "uid": "AMANR5L17PO838901B3609P0D1N001896",
+   "num": "1896",
+   "art": "Article 83, alinéa 10",
+   "aut": "Gouvernement",
+   "grp": "",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/1896",
+   "avant": "",
+   "apres": "",
+   "dossier": "DLR5L17N54629",
+   "dossier_nom": "PLF 2027",
+   "examen": "EXANR5L17PO838901B3609P0D1",
+   "organe": "Séance publique",
+   "lecture": "Nouvelle Lecture"
+  },
+  {
+   "id": "2026-12-13T14:00:53+00:00|AMANR5L17PO838901B3609P0D1N001898|nouveau",
+   "ts": "2026-12-13T14:00:53+00:00",
+   "type": "nouveau",
+   "uid": "AMANR5L17PO838901B3609P0D1N001898",
+   "num": "1898",
+   "art": "Article 78",
+   "aut": "Gouvernement",
+   "grp": "",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/1898",
+   "avant": "",
+   "apres": "",
+   "dossier": "DLR5L17N54629",
+   "dossier_nom": "PLF 2027",
+   "examen": "EXANR5L17PO838901B3609P0D1",
+   "organe": "Séance publique",
+   "lecture": "Nouvelle Lecture"
+  },
+  {
+   "id": "2026-12-13T14:00:53+00:00|AMANR5L17PO838901B3609P0D1N001897|nouveau",
+   "ts": "2026-12-13T14:00:53+00:00",
+   "type": "nouveau",
+   "uid": "AMANR5L17PO838901B3609P0D1N001897",
+   "num": "1897",
+   "art": "Article 90",
+   "aut": "Gouvernement",
+   "grp": "",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/1897",
+   "avant": "",
+   "apres": "",
+   "dossier": "DLR5L17N54629",
+   "dossier_nom": "PLF 2027",
+   "examen": "EXANR5L17PO838901B3609P0D1",
+   "organe": "Séance publique",
+   "lecture": "Nouvelle Lecture"
+  },
+  {
    "id": "2026-12-13T05:11:31+00:00|AMANR5L17PO838901B3609P0D1N001894|nouveau",
    "ts": "2026-12-13T05:11:31+00:00",
    "type": "nouveau",
@@ -145,5 +235,5 @@
    "lecture": "Nouvelle Lecture"
   }
  ],
- "maj": "2026-12-13T05:11:31+00:00"
+ "maj": "2026-12-13T14:00:53+00:00"
 }
