@@ -1,0 +1,48 @@
+name: Liasse PDF
+
+on:
+  workflow_dispatch:
+    inputs:
+      examen:
+        description: "Identifiant de l'examen (liasse entière)"
+        required: false
+        default: ""
+      uids:
+        description: "Identifiants des amendements, séparés par des virgules (sélection)"
+        required: false
+        default: ""
+      fichier:
+        description: "Nom du fichier PDF"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  liasse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Assembler la liasse
+        env:
+          EXAMEN: ${{ inputs.examen }}
+          UIDS: ${{ inputs.uids }}
+          FICHIER: ${{ inputs.fichier }}
+        run: |
+          pip install -q pypdf
+          python collecteur/liasse.py --examen "$EXAMEN" --uids "$UIDS" --fichier "$FICHIER"
+
+      - name: Publier le PDF dans la release « liasses »
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FICHIER: ${{ inputs.fichier }}
+        run: |
+          gh release view liasses >/dev/null 2>&1 || \
+            gh release create liasses --title "Liasses PDF" --notes "PDF assemblés depuis l'app web." --prerelease
+          gh release upload liasses sortie/*.pdf --clobber
