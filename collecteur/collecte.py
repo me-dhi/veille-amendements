@@ -210,6 +210,132 @@ def compter_connus(amdts):
     return {"total": len(amdts), "sort": sort, "etat": etat}
 
 
+def html_vers_texte(fragment):
+    """HTML d'un dispositif ou d'un exposé -> texte avec paragraphes."""
+    t = re.sub(r"(?i)<br\s*/?>", "\n", fragment or "")
+    t = re.sub(r"(?i)</(p|li|div|h[1-6]|tr)>", "\n", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = html.unescape(t).replace("\xa0", " ").replace("\u202f", " ")
+    lignes = [re.sub(r"[ \t]+", " ", l).strip() for l in t.split("\n")]
+    return "\n\n".join(l for l in lignes if l)
+
+
+def texte_amendement(uid, d):
+    corps = (d.get("corps") or {}).get("contenuAuteur") or {}
+    sign = d.get("signataires") or {}
+    cosig = (sign.get("cosignataires") or {}).get("acteurRef")
+    nb = len(cosig) if isinstance(cosig, list) else (1 if cosig else 0)
+    cycle = d.get("cycleDeVie") or {}
+    division = ((d.get("pointeurFragmentTexte") or {}).get("division") or {})
+    return {
+        "uid": uid,
+        "disp": html_vers_texte(corps.get("dispositif")),
+        "exp": html_vers_texte(corps.get("exposeSommaire")),
+        "sig": html_vers_texte(sign.get("libelle")),
+        "nbCosig": nb,
+        "div": division.get("titre") or "",
+        "urlTexte": division.get("urlDivisionTexteVise") or "",
+        "dateSort": cycle.get("dateSort") or "",
+    }
+
+
+# --------------------------------------------------------------------------- rapprochements
+
+RANGS_LECTURE = [("1ère lecture", 1), ("1re lecture", 1), ("première lecture", 1), ("commission mixte", 2),
+                 ("cmp", 2), ("nouvelle lecture", 3), ("lecture définitive", 4)]
+GAGE = re.compile(r"(perte de recettes|charge pour (l['’]état|les organismes)|compensée à due concurrence)", re.I)
+
+
+def rang_lecture(lecture):
+    l = (lecture or "").lower()
+    for cle, rang in RANGS_LECTURE:
+        if cle in l:
+            return rang
+    return 9
+
+
+def partie_examen(texte):
+    m = re.search(r"Partie\s+([IVX]+)", texte or "")
+    return m.group(1) if m else ""
+
+
+def etape_examen(ex):
+    """(rang de lecture, 0 commission / 1 séance) : sert à savoir quel examen précède l'autre."""
+    return rang_lecture(ex["lecture"]), 1 if "séance" in ex["organe"].lower() else 0
+
+
+def empreinte(texte):
+    """Ensemble de suites de 4 mots, sans les paragraphes de gage ni les numéros d'alinéa
+    (qui changent d'un texte à l'autre)."""
+    t = (texte or "").replace("’", "'").replace("\u2011", "-")
+    t = " ".join(p for p in t.split("\n\n") if not GAGE.search(p)).lower()
+    t = re.sub(r"alinéas?\s+\d+(\s*(à|et)\s*\d+)?", "alinéa", t)
+    mots = re.findall(r"[a-zà-ÿœæ0-9]+(?:[.,-][0-9a-z]+)*", t)
+    if len(mots) < 4:
+        return {" ".join(mots)} if mots else set()
+    return {" ".join(mots[i:i + 4]) for i in range(len(mots) - 3)}
+
+
+def jaccard(a, b):
+    if not a or not b:
+        return 0.0
+    commun = len(a & b)
+    return commun / (len(a) + len(b) - commun)
+
+
+def article_de(art):
+    return re.sub(r",.*", "", art or "").strip().lower()
+
+
+def rapprocher_dossier(dossier, chemin_sortie):
+    """Pour chaque amendement, retrouve s'il a déjà été déposé à une étape antérieure
+    (commission avant séance, lecture précédente) par le même auteur ou son groupe."""
+    examens = []
+    for ex in dossier["examens"]:
+        fichier = lire_json(RACINE / ex["fichier"], {})
+        amdts = []
+        for a in fichier.get("amendements", []):
+            t = lire_json(DONNEES / "textes" / ex["uid"] / f"{a['uid']}.json", None)
+            if not t or t.get("absent"):
+                continue
+            amdts.append({"uid": a["uid"], "aut": a["aut"], "grp": a["grp"] or a["aut"], "art": article_de(a["art"]),
+                          "d": empreinte(t.get("disp")), "e": empreinte(t.get("exp"))})
+        examens.append({"ex": ex, "etape": etape_examen(ex), "partie": partie_examen(ex.get("texte")), "amdts": amdts})
+
+    precedents = {}
+    for cible in examens:
+        anterieurs = [e for e in examens if e["etape"] < cible["etape"]
+                      and (not e["partie"] or not cible["partie"] or e["partie"] == cible["partie"])]
+        if not anterieurs or not cible["amdts"]:
+            continue
+        par_groupe = {}
+        for e in anterieurs:
+            for c in e["amdts"]:
+                par_groupe.setdefault(c["grp"], []).append(c)
+        for a in cible["amdts"]:
+            trouves = []
+            for c in par_groupe.get(a["grp"], []):
+                jd, je = jaccard(a["d"], c["d"]), jaccard(a["e"], c["e"])
+                meme_auteur = a["aut"] == c["aut"]
+                court = min(len(a["d"]), len(c["d"])) < 8   # « Supprimer cet article. »…
+                if meme_auteur:
+                    ok = (je >= 0.6 or (jd >= 0.9 and a["art"] == c["art"] and je >= 0.3)) if court \
+                        else (jd >= 0.6 or (je >= 0.8 and jd >= 0.35))
+                else:  # repris par un autre député du même groupe : on exige un texte quasi identique
+                    ok = not court and jd >= 0.85 and je >= 0.6
+                if ok:
+                    trouves.append((round(je if court else max(jd, je), 2), c["uid"]))
+            if trouves:
+                trouves.sort(reverse=True)
+                precedents[a["uid"]] = [[u, sc] for sc, u in trouves[:3]]
+
+    contenu = {"dossier": dossier["uid"], "precedents": precedents}
+    if lire_json(chemin_sortie, {}).get("precedents") != precedents:
+        contenu["maj"] = maintenant()
+        ecrire_json(chemin_sortie, contenu)
+    journal(f"Rapprochements {dossier.get('nom', '')} : {len(precedents)} amendements déjà déposés à une étape antérieure")
+
+
 # --------------------------------------------------------------------------- stockage
 
 def lire_json(chemin, defaut):
@@ -252,6 +378,7 @@ class Collecte:
         self.complet = complet
         self.client = Client(config.get("legislature", 17))
         self.evenements = []
+        self.textes_nouveaux = 0
         self.horodatage = maintenant()
 
     def evenement(self, type_, a, contexte, avant=""):
@@ -381,6 +508,46 @@ class Collecte:
                 "organe": info["organe"], "total": cpt["total"],
                 "fichier": f"data/examens/{examen}.json", "maj": maj_fichier}
 
+    def recuperer_textes(self, index, limite):
+        """Télécharge la fiche open data des amendements dont le texte n'est pas encore stocké.
+        Le navigateur ne peut pas lire ces fiches lui-même (le site de l'Assemblée l'interdit) :
+        l'app web lit donc ces copies dans data/textes/."""
+        if limite <= 0:
+            return
+        a_faire = []
+        maintenant_ts = time.time()
+        for dossier in index["dossiers"]:
+            for ex in dossier["examens"]:
+                fichier = lire_json(RACINE / ex["fichier"], {})
+                dossier_textes = DONNEES / "textes" / ex["uid"]
+                for a in fichier.get("amendements", []):
+                    if not str(a["uid"]).startswith("AMA"):
+                        continue
+                    chemin = dossier_textes / f"{a['uid']}.json"
+                    if chemin.exists():
+                        existant = lire_json(chemin, {})
+                        # fiche absente lors d'un essai précédent : on réessaie après 24 h
+                        if not existant.get("absent") or maintenant_ts - existant.get("essai", 0) < 86400:
+                            continue
+                    a_faire.append((a.get("ddep", ""), a["uid"], chemin))
+        if not a_faire:
+            return
+        a_faire.sort(reverse=True)  # dépôts les plus récents d'abord
+        journal(f"Textes : {len(a_faire)} à récupérer, {min(limite, len(a_faire))} pendant ce passage")
+        for _, uid, chemin in a_faire[:limite]:
+            try:
+                brut = json.loads(self.client.get(f"/dyn/opendata/{uid}.json", xhr=False))
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    ecrire_json(chemin, {"uid": uid, "absent": True, "essai": maintenant_ts})
+                    continue
+                raise
+            except ValueError:
+                ecrire_json(chemin, {"uid": uid, "absent": True, "essai": maintenant_ts})
+                continue
+            ecrire_json(chemin, texte_amendement(uid, brut))
+            self.textes_nouveaux += 1
+
     def executer(self):
         etat = lire_json(DONNEES / "etat_interne.json", {})
         index = {"maj": self.horodatage, "statut": "ok", "message": "",
@@ -406,6 +573,21 @@ class Collecte:
                 journal(f"Liste des dossiers non actualisée : {e}")
             etat["derniere_collecte_complete"] = self.horodatage
             index["derniere_collecte_complete"] = self.horodatage
+
+        # textes complets (dispositif, exposé) : remplissage progressif, les plus récents d'abord
+        try:
+            self.recuperer_textes(index, int(self.config.get("textes_par_passage", 500)))
+        except Exception as e:  # non bloquant : on réessaiera au passage suivant
+            journal(f"Textes non récupérés : {type(e).__name__} : {e}")
+
+        # rapprochements : amendement de séance déjà déposé en commission, ou d'une lecture à l'autre
+        try:
+            for dossier in index["dossiers"]:
+                chemin = DONNEES / "liens" / f"{dossier['uid']}.json"
+                if self.complet or self.textes_nouveaux or not chemin.exists():
+                    rapprocher_dossier(dossier, chemin)
+        except Exception as e:  # non bloquant
+            journal(f"Rapprochements non calculés : {type(e).__name__} : {e}")
 
         # historique des changements (le plus récent en premier)
         hist = lire_json(DONNEES / "changements.json", {"evenements": []})

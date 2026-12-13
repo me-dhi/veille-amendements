@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille amendements</title>
+<meta name="description" content="Suivi des amendements à l'Assemblée nationale, avec Légifrance intégré.">
+<meta name="theme-color" content="#F4F4F6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-type="amendements">
+<div id="app">
+  <header id="barre">
+    <div class="nom-app">Veille amendements</div>
+    <div id="outils" class="outils"></div>
+    <label class="recherche">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14M21 21l-5-5"></path></svg>
+      <input id="recherche" type="search" aria-label="Rechercher" autocomplete="off">
+    </label>
+  </header>
+  <nav id="onglets" class="onglets" aria-label="Onglets"></nav>
+  <main id="corps">
+    <aside id="laterale" class="laterale" aria-label="Rubriques"></aside>
+    <section id="milieu" aria-label="Liste"></section>
+    <article id="detail" class="detail" aria-label="Lecture"></article>
+  </main>
+  <div id="bandeaux" class="bandeaux" aria-live="polite"></div>
+</div>
+</body>
+</html>

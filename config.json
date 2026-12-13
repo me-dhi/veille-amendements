@@ -1,14 +1,25 @@
 {
   "legislature": 17,
   "dossiers": [
-    {"uid": "DLR5L17N54629", "nom": "PLF 2027"},
-    {"uid": "DLR5L17N54951", "nom": "PLFSS 2027"}
+    {
+      "uid": "DLR5L17N54629",
+      "nom": "PLF 2027"
+    },
+    {
+      "uid": "DLR5L17N54951",
+      "nom": "PLFSS 2027"
+    }
   ],
   "alertes": {
-    "types": ["nouveau", "sort", "etat"],
+    "types": [
+      "nouveau",
+      "sort",
+      "etat"
+    ],
     "groupes_ou_auteurs": [],
     "organes": [],
     "articles": [],
     "resume_au_dela_de": 12
-  }
+  },
+  "textes_par_passage": 500
 }

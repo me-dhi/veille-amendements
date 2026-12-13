@@ -1,0 +1,1107 @@
+// Veille amendements — app web (GitHub Pages).
+// Données : dossier data/ du dépôt, lu sur raw.githubusercontent.com (mis à jour par la collecte).
+import * as LF from './legifrance.js';
+
+// ================================================================ outils
+
+const $ = (sel, racine = document) => racine.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('va.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('va.' + k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
+};
+const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+function jourDe(iso) { if (!iso) return null; const [a, m, j] = iso.split('-').map(Number); return a ? new Date(a, m - 1, j) : null; }
+function memeJour(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+function jourCourt(iso) {
+  const d = jourDe(iso); if (!d) return '';
+  const auj = new Date(); const hier = new Date(); hier.setDate(auj.getDate() - 1);
+  if (memeJour(d, auj)) return "Aujourd'hui";
+  if (memeJour(d, hier)) return 'Hier';
+  return `${d.getDate()} ${MOIS_COURTS[d.getMonth()]}`;
+}
+function jourLong(iso) { const d = jourDe(iso); return d ? `${d.getDate() === 1 ? '1er' : d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}` : ''; }
+function dateLongue(d) { return d ? `${d.getDate() === 1 ? '1er' : d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}` : ''; }
+function heure(d) { return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+function dateRelative(d) {
+  const auj = new Date(); const hier = new Date(); hier.setDate(auj.getDate() - 1);
+  if (memeJour(d, auj)) return heure(d);
+  if (memeJour(d, hier)) return 'Hier';
+  return `${d.getDate()} ${MOIS_COURTS[d.getMonth()]}`;
+}
+const pluriel = (n, mot) => `${n.toLocaleString('fr-FR')} ${mot}${n > 1 ? 's' : ''}`;
+const numTri = (num) => parseInt(String(num).replace(/\D+/g, ''), 10) || 0;
+const icone = (d, taille = 16, couleur = 'currentColor', epaisseur = 1.8) =>
+  `<svg width="${taille}" height="${taille}" viewBox="0 0 24 24" fill="none" stroke="${couleur}" stroke-width="${epaisseur}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"></path></svg>`;
+const I = {
+  tray: 'M3 13h5l1 3h6l1-3h5M5 5h14l2 8v6H3v-6z', env: 'M3 6h18v12H3zM3 6l9 7 9-7', envOpen: 'M3 10l9-6 9 6v10H3zM3 10l9 6 9-6',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5', clock: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+  docs: 'M8 3h8l4 4v12H8zM16 3v4h4M4 7v14h12', hemi: 'M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z',
+  cion: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20c0-3 3-5 6-5s6 2 6 5M17 11a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 1.7 4 4',
+  ok: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6', no: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M6 6l12 12',
+  bulle: 'M4 5h16v11H9l-5 4z', rapp: 'M3 5h18v14H3zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4M6 16c0-2 1.5-3 3-3s3 1 3 3M14 9h4M14 13h4',
+  search: 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14M21 21l-5-5', refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',
+  pdf: 'M6 2h8l5 5v15H6zM14 2v5h5M12 11v7M9 15l3 3 3-3', livre: 'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6M20 4v14h-6',
+  boussole: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M15 9l-2 5-4 1 2-5z', reglages: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  liste: 'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01', tableau: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
+  etoile: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z', copier: 'M8 8h12v12H8zM4 16V4h12',
+  versions: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 8v4l3 2', fermer: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14',
+  chevron: 'M9 5l7 7-7 7', bas: 'M6 9l6 6 6-6', code: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11',
+  doc: 'M6 2h8l5 5v15H6zM14 2v5h5M9 13h6M9 17h6', partager: 'M12 3v12M8 7l4-4 4 4M5 12v8h14v-8',
+};
+const PALETTE = ['#3A7BD5', '#7D5BD6', '#E0457B', '#D9534F', '#E07B1F', '#C9A227', '#3A9E5F', '#1F9E8F', '#5856D6', '#A2845E', '#34A0A4', '#2F80ED'];
+function couleurGroupe(cle) {
+  let h = 5381; for (const ch of cle) h = ((h * 33) + ch.codePointAt(0)) >>> 0;
+  return PALETTE[h % PALETTE.length];
+}
+function initiales(aut) {
+  const mots = String(aut).split(',')[0].split(/\s+/).filter((m) => m && !['M.', 'Mme', 'MM.', 'Mmes'].includes(m));
+  return ((mots[0] || '?')[0] + (mots.length > 1 ? mots[mots.length - 1][0] : '')).toUpperCase();
+}
+function pastille(a, taille = 32) {
+  const gouv = /gouvernement/i.test(a.aut);
+  const fond = gouv ? '#8E8E93' : couleurGroupe(a.grp || a.aut);
+  const contenu = gouv ? icone(I.hemi, Math.round(taille * 0.5), '#fff', 2) : esc(initiales(a.aut));
+  return `<span class="pastille" style="width:${taille}px;height:${taille}px;background:${fond};font-size:${Math.round(taille * 0.38)}px">${contenu}</span>`;
+}
+const STATUTS = {
+  'Adopté': 'vert', 'Rejeté': 'gris', 'Retiré': 'orange', 'Tombé': 'orange', 'Non soutenu': 'orange',
+  'A discuter': 'bleu', 'En traitement': 'gris', 'Discuté': 'gris',
+};
+const etiquette = (s) => s ? `<span class="etiquette ${s.startsWith('Irrecevable') ? 'rouge' : (STATUTS[s] || 'gris')}">${esc(s)}</span>` : '';
+const statut = (a) => a.sort || a.etat;
+
+// ================================================================ dépôt et données
+
+const params = new URLSearchParams(location.search);
+function depotParDefaut() {
+  const h = location.hostname;
+  if (h.endsWith('.github.io')) return `${h.split('.')[0]}/${location.pathname.split('/').filter(Boolean)[0] || ''}`;
+  return '';
+}
+const R = {
+  get depot() { return params.get('depot') || LS.get('depot', '') || depotParDefaut(); },
+  get branche() { return LS.get('branche', 'main') || 'main'; },
+  base: params.get('donnees'),
+  url(chemin) { return this.base ? this.base + chemin : `https://raw.githubusercontent.com/${this.depot}/${this.branche}/${chemin}`; },
+};
+
+const D = {
+  precedents: new Map(), suites: new Map(),
+  index: null, amdts: new Map(), parExamen: new Map(), examens: new Map(), examenMaj: new Map(),
+  evts: [], dernier: new Map(), textes: new Map(), chargement: false, erreur: null, majLocale: null, version: 0,
+};
+const etatLocal = {
+  lus: LS.get('lus', {}), suivis: new Set(LS.get('suivis', [])),
+  premiere: LS.get('premiere', null) || (LS.set('premiere', Date.now()), Date.now()),
+};
+
+async function lireJSON(chemin) {
+  const rep = await fetch(R.url(chemin), { cache: 'no-cache' });
+  if (!rep.ok) throw new Error(rep.status === 404 ? `Fichier introuvable : ${chemin}. La première collecte est-elle terminée ?` : `GitHub a répondu ${rep.status} pour ${chemin}`);
+  return rep.json();
+}
+
+async function actualiser() {
+  if (D.chargement || (!R.depot && !R.base)) { if (!R.depot && !R.base) { D.erreur = 'Indiquez votre dépôt GitHub dans les Réglages.'; rendreTout(); } return; }
+  D.chargement = true; rendreBarre();
+  try {
+    const idx = await lireJSON('data/index.json');
+    const actuels = new Set();
+    const aCharger = [];
+    for (const dos of idx.dossiers) for (const ex of dos.examens) {
+      actuels.add(ex.uid);
+      D.examens.set(ex.uid, decrireExamen(ex, dos));
+      if (D.examenMaj.get(ex.uid) !== (ex.maj || idx.maj)) aCharger.push([dos, ex]);
+    }
+    for (const ex of [...D.parExamen.keys()]) if (!actuels.has(ex)) {
+      for (const u of D.parExamen.get(ex)) D.amdts.delete(u);
+      D.parExamen.delete(ex); D.examenMaj.delete(ex); D.examens.delete(ex);
+    }
+    const fichiers = await Promise.all(aCharger.map(([, ex]) => lireJSON(ex.fichier)));
+    aCharger.forEach(([dos, ex], i) => {
+      for (const u of D.parExamen.get(ex.uid) || []) D.amdts.delete(u);
+      const uids = [];
+      for (const a of fichiers[i].amendements) {
+        const info = D.examens.get(ex.uid);
+        a.dossier = dos.uid; a.dossierNom = dos.nom; a.examen = ex.uid; a.organe = info.organeCourt; a.lecture = ex.lecture;
+        a.rang = info.rang; a.partie = info.partie; a.etape = info.libelleEtape; a.lectureCourte = info.lectureCourte;
+        a.texteLib = [dos.nom, info.lectureCourte, info.partie ? 'partie ' + info.partie : '', info.libelleEtape].filter(Boolean).join(' · ');
+        D.amdts.set(a.uid, a); uids.push(a.uid);
+      }
+      D.parExamen.set(ex.uid, uids); D.examenMaj.set(ex.uid, ex.maj || idx.maj);
+    });
+    // rapprochements : amendements déjà déposés à une étape antérieure
+    const liens = await Promise.all(idx.dossiers.map((d) => lireJSON(`data/liens/${d.uid}.json`).catch(() => ({ precedents: {} }))));
+    D.precedents = new Map(); D.suites = new Map();
+    for (const l of liens) for (const [u, lst] of Object.entries(l.precedents || {})) {
+      D.precedents.set(u, lst);
+      for (const [p, score] of lst) { if (!D.suites.has(p)) D.suites.set(p, []); D.suites.get(p).push([u, score]); }
+    }
+    const ch = await lireJSON('data/changements.json');
+    const anciens = new Set(D.evts.map((e) => e.id));
+    D.evts = ch.evenements || [];
+    D.dernier = new Map();
+    for (const e of D.evts) { const t = Date.parse(e.ts); if (!(D.dernier.get(e.uid) >= t)) D.dernier.set(e.uid, t); }
+    D.index = idx;
+    D.erreur = idx.statut === 'erreur' ? `Dernière collecte en échec : ${idx.message || ''}` : null;
+    D.majLocale = new Date(); D.version++;
+    notifier(D.evts, anciens);
+  } catch (e) {
+    D.erreur = e.message;
+  } finally {
+    D.chargement = false;
+    rendreTout();
+  }
+}
+
+function estNonLu(uid) {
+  const l = etatLocal.lus[uid];
+  if (l === 0) return true;
+  const t = D.dernier.get(uid);
+  return !!t && t > etatLocal.premiere && t > (l || 0);
+}
+function marquerLu(uids, lu = true) {
+  for (const u of [].concat(uids)) etatLocal.lus[u] = lu ? Date.now() : 0;
+  LS.set('lus', etatLocal.lus);
+}
+function basculerSuivi(uids) {
+  for (const u of [].concat(uids)) etatLocal.suivis.has(u) ? etatLocal.suivis.delete(u) : etatLocal.suivis.add(u);
+  LS.set('suivis', [...etatLocal.suivis]);
+}
+
+async function texteDe(a) {
+  if (D.textes.has(a.uid)) return D.textes.get(a.uid);
+  const p = lireJSON(`data/textes/${a.examen}/${a.uid}.json`).catch(() => ({ absent: true }));
+  D.textes.set(a.uid, p);
+  const t = await p;
+  D.textes.set(a.uid, t);
+  return t;
+}
+
+// ================================================================ rubriques et listes
+
+// ================================================================ structure des textes : lectures, parties, étapes
+
+const COMMISSIONS = {
+  'Finances': 'Commission des finances', 'Affaires sociales': 'Commission des affaires sociales', 'Lois': 'Commission des lois',
+  'Défense': 'Commission de la défense', 'Affaires étrangères': 'Commission des affaires étrangères',
+  'Affaires économiques': 'Commission des affaires économiques', 'Développement durable': 'Commission du développement durable',
+  'Affaires culturelles et éducation': 'Commission des affaires culturelles',
+};
+function rangLecture(l) {
+  const x = String(l || '').toLowerCase();
+  if (/1(è|e)re lecture|1re lecture|première lecture/.test(x)) return 1;
+  if (/mixte|cmp/.test(x)) return 2;
+  if (/nouvelle lecture/.test(x)) return 3;
+  if (/lecture définitive/.test(x)) return 4;
+  return 9;
+}
+function lectureCourte(l) {
+  return ({ 1: '1re lecture', 2: 'CMP', 3: 'Nouvelle lecture', 4: 'Lecture définitive' })[rangLecture(l)] || String(l || '').replace(/\s*\(.*\)/, '');
+}
+function decrireExamen(ex, dos) {
+  const seance = /séance/i.test(ex.organe);
+  const partie = (String(ex.texte || '').match(/Partie\s+([IVX]+)/) || [])[1] || '';
+  const seconde = /seconde délibération/i.test(ex.texte || '');
+  const rang = rangLecture(ex.lecture);
+  // commission au fond : celle qui a reçu le plus d'amendements à la même étape
+  const memes = dos.examens.filter((e) => !/séance/i.test(e.organe) && rangLecture(e.lecture) === rang && ((String(e.texte || '').match(/Partie\s+([IVX]+)/) || [])[1] || '') === partie);
+  const fond = !seance && memes.length && Math.max(...memes.map((e) => e.total)) === ex.total;
+  const libelleEtape = seance ? (seconde ? 'Seconde délibération' : 'Séance')
+    : (fond ? (COMMISSIONS[ex.organe] || ex.organe) : `${ex.organe} (avis)`);
+  return { ...ex, dossier: dos.uid, dossierNom: dos.nom, seance, partie, seconde, rang, fond, libelleEtape,
+    lectureCourte: lectureCourte(ex.lecture), organeCourt: libelleEtape, ordre: rang * 10 + (seance ? (seconde ? 3 : 2) : (fond ? 0 : 1)) };
+}
+
+const FILTRES = {
+  gouvernement: ['Gouvernement', I.hemi, (a) => /gouvernement/i.test(a.aut)],
+  rapporteurs: ['Rapporteurs', I.rapp, (a) => /rapporteur/i.test(a.aut)],
+  adoptes: ['Adoptés', I.ok, (a) => a.sort === 'Adopté'],
+  irrecevables: ['Irrecevables', I.no, (a) => a.etat.startsWith('Irrecevable')],
+  adiscuter: ['À discuter', I.bulle, (a) => a.etat === 'A discuter'],
+  redeposes: ['Déjà déposés avant', I.refresh, (a) => D.precedents.has(a.uid)],
+};
+
+function selectionRubrique(r) {
+  const [type, val] = r.split(':');
+  const tous = () => [...D.amdts.values()];
+  switch (type) {
+    case 'tous': return tous();
+    case 'nonlus': return tous().filter((a) => estNonLu(a.uid));
+    case 'suivis': return [...etatLocal.suivis].map((u) => D.amdts.get(u)).filter(Boolean);
+    case 'recents': { const lim = Date.now() - 864e5; return [...D.dernier].filter(([, t]) => t > lim).map(([u]) => D.amdts.get(u)).filter(Boolean); }
+    case 'dossier': return tous().filter((a) => a.dossier === val);
+    case 'examen': return (D.parExamen.get(val) || []).map((u) => D.amdts.get(u)).filter(Boolean);
+    case 'lecture': { const [dl, rg] = val.split('|'); return tous().filter((a) => a.dossier === dl && String(a.rang) === rg); }
+    case 'partie': { const [dl, rg, pt] = val.split('|'); return tous().filter((a) => a.dossier === dl && String(a.rang) === rg && a.partie === pt); }
+    case 'filtre': return tous().filter(FILTRES[val][2]);
+    default: return tous();
+  }
+}
+function titreRubrique(r) {
+  const [type, val] = r.split(':');
+  if (type === 'dossier') return (D.index?.dossiers.find((d) => d.uid === val) || {}).nom || 'Dossier';
+  if (type === 'examen') { const ex = D.examens.get(val); return ex ? [ex.dossierNom, ex.lectureCourte, ex.partie ? 'partie ' + ex.partie : '', ex.libelleEtape].filter(Boolean).join(' · ') : 'Examen'; }
+  if (type === 'lecture' || type === 'partie') {
+    const [dl, rg, pt] = val.split('|');
+    const nom = (D.index?.dossiers.find((d) => d.uid === dl) || {}).nom || '';
+    return [nom, lectureCourte({ 1: '1re lecture', 2: 'CMP', 3: 'Nouvelle lecture', 4: 'Lecture définitive' }[rg] || ''), pt ? 'partie ' + pt : ''].filter(Boolean).join(' · ');
+  }
+  if (type === 'filtre') return FILTRES[val][0];
+  return { tous: 'Tous', nonlus: 'Non lus', suivis: 'Suivis', recents: 'Dernières 24 h' }[type] || 'Tous';
+}
+function ordreLiasse(liste) {
+  return [...liste].sort((a, b) => a.texteLib.localeCompare(b.texteLib, 'fr') || (a.ord ?? 1e9) - (b.ord ?? 1e9) || numTri(a.num) - numTri(b.num));
+}
+const COLONNES = {
+  texte: (a) => a.texteLib, num: (a) => numTri(a.num), art: (a) => a.art, aut: (a) => a.aut.replace(/^(M\.|Mme)\s/, ''),
+  grp: (a) => a.grp, statut: (a) => statut(a), ddep: (a) => a.ddep,
+};
+function listeOnglet(o) {
+  let res = selectionRubrique(o.rubrique);
+  const q = (o.recherche || '').trim().toLowerCase();
+  if (q) res = res.filter((a) => [a.num, a.art, a.aut, a.grp, statut(a)].some((v) => String(v).toLowerCase().includes(q)));
+  if (o.affichage === 'tableau') {
+    const f = COLONNES[o.tri.col] || COLONNES.texte; const s = o.tri.asc ? 1 : -1;
+    return res.sort((a, b) => {
+      const x = f(a), y = f(b);
+      const c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'fr');
+      return s * c || (a.ord ?? 1e9) - (b.ord ?? 1e9) || numTri(a.num) - numTri(b.num);
+    });
+  }
+  return res.sort((a, b) => (D.dernier.get(b.uid) || 0) - (D.dernier.get(a.uid) || 0) || (b.ddep > a.ddep ? 1 : b.ddep < a.ddep ? -1 : 0) || numTri(b.num) - numTri(a.num));
+}
+
+// ================================================================ onglets
+
+function nouvelOnglet(type = 'amendements', extra = {}) {
+  return {
+    id: Math.random().toString(36).slice(2), type, rubrique: 'tous', affichage: LS.get('affichage', 'liste'),
+    recherche: '', sel: [], ancre: null, tri: { col: 'texte', asc: true }, defil: 0,
+    lf: { rubrique: 'recherche', requete: '', portee: 'codes', resultats: [], article: null, choix: null, enCours: false, erreur: null, ouverts: [] },
+    ...extra,
+  };
+}
+let onglets = (LS.get('onglets', null) || []).filter((o) => o && o.id).map((o) => ({ ...nouvelOnglet(o.type), ...o, sel: [], defil: 0, lf: { ...nouvelOnglet().lf, ...(o.lf || {}), resultats: [], article: null, enCours: false, erreur: null } }));
+if (!onglets.length) onglets = [nouvelOnglet()];
+let actif = LS.get('actif', onglets[0].id);
+if (!onglets.some((o) => o.id === actif)) actif = onglets[0].id;
+const onglet = () => onglets.find((o) => o.id === actif);
+function sauverOnglets() {
+  LS.set('onglets', onglets.map((o) => ({ id: o.id, type: o.type, rubrique: o.rubrique, affichage: o.affichage, tri: o.tri, recherche: o.recherche,
+    lf: { rubrique: o.lf.rubrique, requete: o.lf.requete, portee: o.lf.portee, articleID: o.lf.article?.id || o.lf.articleID || null } })));
+  LS.set('actif', actif);
+}
+function titreOnglet(o) {
+  if (o.type === 'legifrance') return o.lf.article ? `Légifrance — Article ${o.lf.article.num}` : 'Légifrance';
+  return `Amendements — ${titreRubrique(o.rubrique)}`;
+}
+function ouvrirOnglet(type, extra = {}) {
+  const o = nouvelOnglet(type, extra);
+  onglets.push(o); actif = o.id; sauverOnglets(); rendreTout();
+  return o;
+}
+function fermerOnglet(id) {
+  if (onglets.length === 1) return;
+  const i = onglets.findIndex((o) => o.id === id);
+  onglets.splice(i, 1);
+  if (actif === id) actif = onglets[Math.max(0, i - 1)].id;
+  sauverOnglets(); rendreTout();
+}
+
+// ================================================================ rendu : squelette
+
+function rendreTout() {
+  rendreBarre(); rendreOnglets();
+  const o = onglet();
+  document.body.dataset.type = o.type;
+  if (o.type === 'legifrance') { rendreLFLaterale(); rendreLFMilieu(); rendreLFDetail(); } else { rendreLaterale(); rendreMilieu(); rendreDetail(); }
+  rendreBandeaux();
+  document.title = titreOnglet(o);
+}
+
+function rendreBarre() {
+  const o = onglet();
+  const champ = $('#recherche');
+  const focus = document.activeElement === champ;
+  const lf = o.type === 'legifrance';
+  $('#outils').innerHTML = `
+    ${lf ? `<select id="portee" class="selecteur" aria-label="Où chercher">${Object.entries(LF.PORTEES).map(([k, [t]]) => `<option value="${k}" ${o.lf.portee === k ? 'selected' : ''}>${t}</option>`).join('')}</select>` : `
+    <div class="segments" role="group" aria-label="Affichage">
+      <button data-action="affichage" data-valeur="liste" class="${o.affichage === 'liste' ? 'actif' : ''}" aria-label="Liste" title="Liste">${icone(I.liste, 14)}</button>
+      <button data-action="affichage" data-valeur="tableau" class="${o.affichage === 'tableau' ? 'actif' : ''}" aria-label="Tableau" title="Tableau triable">${icone(I.tableau, 14)}</button>
+    </div>`}
+    <div class="espace"></div>
+    <button class="outil texte" data-action="legifrance" title="Rechercher dans Légifrance (⌥L)">${icone(I.livre, 17)}<span>Légifrance</span></button>
+    ${lf ? '' : `<button class="outil" data-action="menu-export" title="Exporter en PDF">${icone(I.pdf, 17)}</button>`}
+    <button class="outil" data-action="actualiser" title="Actualiser">${D.chargement ? '<span class="rouage"></span>' : icone(I.refresh, 17)}</button>
+    <button class="outil" data-action="reglages" title="Réglages">${icone(I.reglages, 17)}</button>`;
+  if (!focus) {
+    champ.value = lf ? o.lf.requete : o.recherche;
+    champ.placeholder = lf ? 'Rechercher dans Légifrance (⏎)' : 'Numéro, article, auteur, groupe…';
+  }
+}
+
+function rendreOnglets() {
+  $('#onglets').innerHTML = onglets.map((o) => `
+    <div class="onglet ${o.id === actif ? 'actif' : ''}" data-action="onglet" data-id="${o.id}" title="${esc(titreOnglet(o))}">
+      ${o.type === 'legifrance' ? icone(I.livre, 13) : ''}<span>${esc(titreOnglet(o))}</span>
+      ${onglets.length > 1 ? `<button class="fermer" data-action="fermer-onglet" data-id="${o.id}" aria-label="Fermer l'onglet">${icone(I.fermer, 10, 'currentColor', 2.4)}</button>` : ''}
+    </div>`).join('') + `
+    <button class="nouvel-onglet" data-action="menu-onglet" aria-label="Nouvel onglet" title="Nouvel onglet (⌥T)">${icone(I.plus, 14, 'currentColor', 2)}</button>`;
+}
+
+function rendreBandeaux() {
+  const b = [];
+  if (D.erreur) b.push(`<div class="bandeau">⚠️ <span>${esc(D.erreur)}</span><button data-action="fermer-erreur" aria-label="Fermer">${icone(I.fermer, 12)}</button></div>`);
+  if (exportEnCours) b.push(`<div class="bandeau">${icone(I.pdf, 16)} <span>${exportEnCours.html}</span>${exportEnCours.fini ? `<button data-action="fermer-export" aria-label="Fermer">${icone(I.fermer, 12)}</button>` : '<span class="rouage"></span>'}</div>`);
+  $('#bandeaux').innerHTML = b.join('');
+}
+
+// ================================================================ amendements : barre latérale
+
+const replis = LS.get('replis', {});
+function estReplie(cle, defaut) { return cle in replis ? replis[cle] : defaut; }
+
+function rendreLaterale() {
+  const o = onglet();
+  const n = (r) => selectionRubrique(r).length;
+  const ligne = (r, titre, ic, { sous = '', nb = null, niveau = 0, repli = null, liasse = false } = {}) => `
+    <div class="rubrique-ligne" style="padding-left:${niveau * 14}px">
+      ${repli ? `<button class="replier" data-action="replier" data-cle="${esc(repli.cle)}" aria-label="${repli.ferme ? 'Déplier' : 'Replier'}">${icone(repli.ferme ? I.chevron : I.bas, 10, 'var(--sec)', 3)}</button>` : '<span class="replier"></span>'}
+      <button class="rubrique ${o.rubrique === r ? 'actif' : ''}" data-action="rubrique" data-valeur="${esc(r)}" ${liasse ? 'data-menu="liasse"' : ''}>
+        ${ic ? icone(ic, 15, 'var(--accent)') : ''}<span class="txt"><span>${esc(titre)}</span>${sous ? `<small>${esc(sous)}</small>` : ''}</span><span class="n">${nb ? nb.toLocaleString('fr-FR') : ''}</span>
+      </button>
+    </div>`;
+  let h = `<div class="section">Favoris</div>
+    ${ligne('tous', 'Tous', I.tray, { nb: D.amdts.size })}
+    ${ligne('nonlus', 'Non lus', I.env, { nb: n('nonlus') })}
+    ${ligne('suivis', 'Suivis', I.flag, { nb: n('suivis') })}
+    ${ligne('recents', 'Dernières 24 h', I.clock, { nb: n('recents') })}
+    <div class="section">Textes</div>`;
+  for (const dos of D.index?.dossiers || []) {
+    const exs = dos.examens.map((e) => D.examens.get(e.uid)).filter(Boolean);
+    const total = exs.reduce((s2, e) => s2 + (D.parExamen.get(e.uid) || []).length, 0);
+    const cleDos = 'dos|' + dos.uid;
+    const fermeDos = estReplie(cleDos, false);
+    h += ligne('dossier:' + dos.uid, dos.nom, I.docs, { nb: total, repli: { cle: cleDos, ferme: fermeDos }, liasse: true });
+    if (fermeDos) continue;
+    const rangs = [...new Set(exs.map((e) => e.rang))].sort((x, y) => x - y);
+    const dernier = rangs[rangs.length - 1];
+    for (const rg of rangs) {
+      const exsL = exs.filter((e) => e.rang === rg);
+      const cleL = `lec|${dos.uid}|${rg}`;
+      const fermeL = estReplie(cleL, rg !== dernier);
+      h += ligne(`lecture:${dos.uid}|${rg}`, exsL[0].lectureCourte, null, { nb: n(`lecture:${dos.uid}|${rg}`), niveau: 1, repli: { cle: cleL, ferme: fermeL }, liasse: true });
+      if (fermeL) continue;
+      const parties = [...new Set(exsL.map((e) => e.partie))].sort();
+      const avecParties = parties.filter(Boolean).length > 1;
+      for (const pt of parties) {
+        let niveau = 2;
+        if (avecParties) {
+          const cleP = `par|${dos.uid}|${rg}|${pt}`;
+          const fermeP = estReplie(cleP, false);
+          h += ligne(`partie:${dos.uid}|${rg}|${pt}`, pt ? `Partie ${pt}` : 'Ensemble du texte', null, { nb: n(`partie:${dos.uid}|${rg}|${pt}`), niveau: 2, repli: { cle: cleP, ferme: fermeP }, liasse: true });
+          if (fermeP) continue;
+          niveau = 3;
+        }
+        const etapes = exsL.filter((e) => e.partie === pt).sort((x, y) => x.ordre - y.ordre || y.total - x.total);
+        const avis = etapes.filter((e) => !e.seance && !e.fond);
+        const cleAvis = `avis|${dos.uid}|${rg}|${pt}`;
+        const fermeAvis = estReplie(cleAvis, true);
+        for (const ex of etapes) {
+          if (!ex.seance && !ex.fond && avis.length > 1) {
+            if (ex !== avis[0]) continue;
+            // plusieurs commissions saisies pour avis : regroupées sous une ligne dépliable
+            h += `<div class="rubrique-ligne" style="padding-left:${niveau * 14}px">
+              <button class="replier" data-action="replier" data-cle="${esc(cleAvis)}" aria-label="${fermeAvis ? 'Déplier' : 'Replier'}">${icone(fermeAvis ? I.chevron : I.bas, 10, 'var(--sec)', 3)}</button>
+              <button class="rubrique groupe-avis" data-action="replier" data-cle="${esc(cleAvis)}" aria-label="${fermeAvis ? 'Déplier' : 'Replier'}">${icone(I.cion, 15, 'var(--accent)')}<span class="txt"><span>Pour avis</span></span><span class="n">${avis.reduce((t, e) => t + (D.parExamen.get(e.uid) || []).length, 0).toLocaleString('fr-FR')}</span></button></div>`;
+            if (!fermeAvis) for (const av of avis) h += ligne('examen:' + av.uid, av.organe, null, { nb: (D.parExamen.get(av.uid) || []).length, niveau: niveau + 1, liasse: true });
+            continue;
+          }
+          h += ligne('examen:' + ex.uid, ex.seance ? ex.libelleEtape : 'Commission', ex.seance ? I.hemi : I.cion,
+            { sous: ex.seance ? '' : (ex.fond ? ex.organe : `${ex.organe} · avis`), nb: (D.parExamen.get(ex.uid) || []).length, niveau, liasse: true });
+        }
+      }
+    }
+  }
+  h += '<div class="section">Filtres</div>' + Object.entries(FILTRES).map(([k, [t, ic]]) => ligne('filtre:' + k, t, ic, { nb: n('filtre:' + k) })).join('');
+  const maj = D.index ? new Date(D.index.maj) : null;
+  h += `<div class="pied">${maj ? `Collecte : ${dateRelative(maj)}${memeJour(maj, new Date()) ? '' : ' ' + heure(maj)}` : (R.depot || R.base ? 'Chargement…' : 'Dépôt non configuré')}${D.majLocale ? `<br>Actualisé à ${heure(D.majLocale)}` : ''}<br><span class="discret">Clic droit sur un texte, une lecture ou une étape : exporter la liasse</span></div>`;
+  $('#laterale').innerHTML = h;
+}
+
+// ================================================================ amendements : liste ou tableau (virtualisés)
+
+let courante = [];
+const HAUTEUR = { liste: 76, tableau: 28 };
+
+function rendreMilieu() {
+  const o = onglet();
+  courante = listeOnglet(o);
+  const h = HAUTEUR[o.affichage];
+  const tableau = o.affichage === 'tableau';
+  const entete = (col, titre) => `<button data-action="trier" data-valeur="${col}" class="${o.tri.col === col ? 'tri' : ''}">${titre}${o.tri.col === col ? (o.tri.asc ? ' ▲' : ' ▼') : ''}</button>`;
+  $('#milieu').className = tableau ? 'large' : '';
+  $('#milieu').innerHTML = `
+    <div class="entete-liste">
+      <div><h2>${esc(titreRubrique(o.rubrique))}</h2><small>${pluriel(courante.length, 'amendement')}${o.sel.length > 1 ? ` · ${o.sel.length} sélectionnés` : ''}</small></div>
+      <button class="outil" data-action="tout-lu" title="Tout marquer comme lu">${icone(I.envOpen, 18)}</button>
+    </div>
+    ${tableau ? `<div class="ligne-tableau entete">${'<span></span>' + entete('texte', 'Texte') + entete('num', 'N°') + entete('art', 'Article') + entete('aut', 'Auteur') + entete('grp', 'Groupe') + entete('statut', 'Sort / état') + entete('ddep', 'Dépôt')}</div>` : ''}
+    <div id="defil" class="defil" tabindex="0"><div id="espaceur" style="height:${courante.length * h}px;position:relative"></div>
+      ${courante.length ? '' : `<div class="vide">${o.recherche ? 'Aucun résultat' : (D.amdts.size ? 'Aucun amendement' : (D.chargement ? 'Chargement…' : 'Aucune donnée pour le moment'))}</div>`}
+    </div>`;
+  const defil = $('#defil');
+  defil.scrollTop = o.defil || 0;
+  defil.addEventListener('scroll', () => { o.defil = defil.scrollTop; rendreLignes(); }, { passive: true });
+  rendreLignes();
+}
+
+function rendreLignes() {
+  const o = onglet(); const defil = $('#defil'); if (!defil) return;
+  const h = HAUTEUR[o.affichage];
+  const debut = Math.max(0, Math.floor(defil.scrollTop / h) - 8);
+  const fin = Math.min(courante.length, Math.ceil((defil.scrollTop + defil.clientHeight) / h) + 8);
+  const sel = new Set(o.sel);
+  let html = '';
+  for (let i = debut; i < fin; i++) {
+    const a = courante[i]; const choisi = sel.has(a.uid); const nl = estNonLu(a.uid); const suivi = etatLocal.suivis.has(a.uid);
+    const top = `top:${i * h}px;height:${h}px`;
+    if (o.affichage === 'tableau') {
+      html += `<div class="ligne-tableau ${choisi ? 'choisi' : ''} ${i % 2 ? 'impaire' : ''}" style="${top}" data-action="choisir" data-uid="${a.uid}" data-i="${i}">
+        <span class="marques">${nl ? '<i class="point"></i>' : ''}${suivi ? '<i class="drapeau"></i>' : ''}${D.precedents.has(a.uid) ? `<i class="redepot" title="Déjà déposé à une étape antérieure">${icone(I.versions, 10, 'currentColor', 2.6)}</i>` : ''}</span>
+        <span title="${esc(a.texteLib)}">${esc(a.texteLib)}</span><span class="${nl ? 'gras' : ''}">${esc(a.num)}</span>
+        <span title="${esc(a.art)}">${esc(a.art)}</span><span title="${esc(a.aut)}">${esc(a.aut)}</span>
+        <span class="sec" title="${esc(a.grp)}">${esc(a.grp)}</span><span>${etiquette(statut(a))}</span><span class="sec">${jourCourt(a.ddep)}</span></div>`;
+    } else {
+      const sous = [a.grp, a.organe, a.dossierNom].filter(Boolean).join(' · ');
+      const date = a.sort && a.dex ? a.dex : a.ddep;
+      html += `<div class="ligne ${choisi ? 'choisi' : ''}" style="${top}" data-action="choisir" data-uid="${a.uid}" data-i="${i}">
+        <div class="marques">${nl ? '<i class="point"></i>' : '<i></i>'}${suivi ? '<i class="drapeau"></i>' : ''}${D.precedents.has(a.uid) ? `<i class="redepot" title="Déjà déposé à une étape antérieure">${icone(I.versions, 10, 'currentColor', 2.6)}</i>` : ''}</div>
+        ${pastille(a)}
+        <div class="corps">
+          <div class="l1"><b class="${nl ? 'gras' : ''}">${esc(a.aut || 'Auteur inconnu')}</b><span class="date">${jourCourt(date)}</span></div>
+          <div class="l2 ${nl ? 'gras' : ''}">n° ${esc(a.num)} · ${esc(a.art)}</div>
+          <div class="l3"><span>${esc(sous)}</span>${etiquette(statut(a))}</div>
+        </div></div>`;
+    }
+  }
+  const esp = $('#espaceur');
+  esp.style.height = `${courante.length * h}px`;
+  esp.innerHTML = html;
+}
+
+// ================================================================ amendements : volet de lecture
+
+let detailCourant = null;
+
+function rendreDetail() {
+  const o = onglet();
+  const zone = $('#detail');
+  if (o.sel.length > 1) {
+    detailCourant = null;
+    zone.innerHTML = `<div class="vide grand">${icone(I.pdf, 40, 'var(--sec)', 1.4)}<h3>${o.sel.length} amendements sélectionnés</h3>
+      <p>Exportez-les en un seul PDF officiel, dans l'ordre de la liste.</p><button class="bouton" data-action="export-selection">Exporter la sélection en PDF</button></div>`;
+    return;
+  }
+  const a = D.amdts.get(o.sel[0]);
+  if (!a) {
+    detailCourant = null;
+    zone.innerHTML = `<div class="vide grand">${icone(I.doc, 40, 'var(--sec)', 1.4)}<h3>${R.depot || R.base ? 'Aucun amendement sélectionné' : 'Bienvenue'}</h3>
+      ${R.depot || R.base ? '' : '<p>Ouvrez les Réglages pour indiquer votre dépôt GitHub.</p><button class="bouton" data-action="reglages">Ouvrir les Réglages</button>'}</div>`;
+    return;
+  }
+  detailCourant = a.uid;
+  const t = D.textes.get(a.uid);
+  const pret = t && !(t instanceof Promise);
+  zone.innerHTML = `
+    <div class="barre-detail">
+      <button class="outil" data-action="suivre" title="${etatLocal.suivis.has(a.uid) ? 'Ne plus suivre' : 'Suivre (drapeau)'}">${icone(I.flag, 17, etatLocal.suivis.has(a.uid) ? '#FF9500' : 'currentColor')}</button>
+      <button class="outil" data-action="basculer-lu" title="${estNonLu(a.uid) ? 'Marquer comme lu' : 'Marquer comme non lu'}">${icone(estNonLu(a.uid) ? I.envOpen : I.env, 17)}</button>
+      <a class="outil" href="https://www.assemblee-nationale.fr/dyn/opendata/${a.uid}.pdf" target="_blank" rel="noopener" title="PDF officiel">${icone(I.pdf, 17)}</a>
+      <a class="outil" href="${esc(a.url)}" target="_blank" rel="noopener" title="Ouvrir sur le site de l'Assemblée">${icone(I.boussole, 17)}</a>
+    </div>
+    <div class="lecture">
+      <div class="entete-amdt">
+        ${pastille(a, 44)}
+        <div class="infos">
+          <div class="l1"><b>${esc(a.aut)}</b><span>${jourLong(a.ddep)}</span></div>
+          ${a.grp ? `<div class="sec">${esc(a.grp)}</div>` : ''}
+          <div class="titre-amdt">Amendement n° ${esc(a.num)} · ${esc(a.art)}</div>
+          <div class="meta"><span>${esc(a.texteLib)}</span>${etiquette(statut(a))}${a.sort && a.dex ? `<span class="ter">examiné le ${jourLong(a.dex)}</span>` : ''}</div>
+        </div>
+      </div>
+      <div class="texte-amdt">${historiqueDepot(a)}${pret ? corpsTexte(a, t) : '<p class="sec">Chargement du texte…</p>'}</div>
+    </div>`;
+  if (!pret) texteDe(a).then(() => { if (detailCourant === a.uid) rendreDetail(); });
+}
+
+/** Versions antérieures (commission, lecture précédente) et redépôts ultérieurs du même amendement. */
+function historiqueDepot(a) {
+  const prendre = (lst, sens) => (lst || []).map(([u, sc]) => [D.amdts.get(u), sc, sens]).filter((x) => x[0]);
+  const lignes = [...prendre(D.precedents.get(a.uid), 'avant'), ...prendre(D.suites.get(a.uid), 'apres')]
+    .sort((x, y) => (x[0].rang * 10 + (x[0].ordre || 0)) - (y[0].rang * 10 + (y[0].ordre || 0)));
+  if (!lignes.length) return '';
+  return `<h4>Historique du dépôt</h4><div class="refs">${lignes.map(([b, sc, sens]) => `
+    <button class="ref-ligne" data-action="aller" data-uid="${esc(b.uid)}" title="Ouvrir cet amendement">
+      ${icone(sens === 'avant' ? I.versions : I.chevron, 15, 'var(--accent)')}
+      <span><b>${sens === 'avant' ? 'Déjà déposé' : 'Redéposé'}</b> · n° ${esc(b.num)} — ${esc([b.lectureCourte, b.partie ? 'partie ' + b.partie : '', b.etape].filter(Boolean).join(' · '))}${b.aut !== a.aut ? ` · par ${esc(b.aut)}` : ''}</span>
+      ${etiquette(statut(b))}<span class="ter petit">${sc >= 0.95 ? 'identique' : `${Math.round(sc * 100)} % proche`}</span>
+    </button>`).join('')}</div>`;
+}
+
+function allerA(uid) {
+  const a = D.amdts.get(uid); const o = onglet(); if (!a) return;
+  o.rubrique = 'examen:' + a.examen; o.recherche = ''; o.sel = [uid]; o.defil = 0;
+  marquerLu(uid); sauverOnglets(); rendreTout();
+  const i = courante.findIndex((x) => x.uid === uid);
+  const defil = $('#defil');
+  if (i >= 0 && defil) { defil.scrollTop = Math.max(0, i * HAUTEUR[o.affichage] - defil.clientHeight / 3); rendreLignes(); }
+}
+
+function avecLiens(texte) {
+  const refs = LF.extraire(texte);
+  let html = ''; let pos = 0;
+  const src = texte.replace(/’/g, "'");
+  for (const r of refs) {
+    if (r.debut < pos) continue;
+    html += esc(texte.slice(pos, r.debut)) + `<a href="#" class="ref" data-action="ref" data-ref="${esc(JSON.stringify(r))}">${esc(texte.slice(r.debut, r.fin))}</a>`;
+    pos = r.fin;
+  }
+  void src;
+  return (html + esc(texte.slice(pos))).split('\n\n').map((p) => `<p>${p}</p>`).join('');
+}
+
+function corpsTexte(a, t) {
+  if (t.absent) {
+    return `<p class="sec">Le texte de cet amendement n'est pas encore copié par la collecte (remplissage progressif, quelques heures au plus).</p>
+      <p><a href="https://www.assemblee-nationale.fr/dyn/opendata/${a.uid}.pdf" target="_blank" rel="noopener">Ouvrir le PDF officiel</a> · <a href="${esc(a.url)}" target="_blank" rel="noopener">Voir sur le site de l'Assemblée</a></p>`;
+  }
+  const refs = LF.distinctes([t.disp, t.exp]);
+  return `
+    ${refs.length ? `<h4>Droit cité</h4><div class="refs">${refs.map((r) => `<button class="ref-ligne" data-action="ref" data-ref="${esc(JSON.stringify(r))}">${icone(r.type === 'article' ? I.livre : I.docs, 15, 'var(--accent)')}<span>${esc(r.libelle)}</span>${icone(I.chevron, 10, 'var(--ter)', 3)}</button>`).join('')}</div>` : ''}
+    ${t.disp ? `<h4>Dispositif</h4>${avecLiens(t.disp)}` : ''}
+    ${t.exp ? `<h4>Exposé sommaire</h4>${avecLiens(t.exp)}` : ''}
+    ${t.sig ? `<h4>${t.nbCosig ? `Signataires (${t.nbCosig + 1})` : 'Signataire'}</h4><p class="sec petit">${esc(t.sig)}</p>` : ''}`;
+}
+
+// ================================================================ aperçu d'une référence (bulle)
+
+async function afficherReference(r, ancre) {
+  fermerBulle();
+  const b = document.createElement('div');
+  b.className = 'bulle'; b.id = 'bulle';
+  b.innerHTML = `<h4>${esc(r.libelle)}</h4><div class="contenu"><p class="sec">${LF.Identifiants.configure ? 'Chargement…' : 'Ajoutez vos identifiants PISTE (Réglages › Légifrance) pour lire le texte ici.'}</p></div>
+    <div class="actions"><button class="bouton secondaire" data-action="ref-onglet">Ouvrir dans un onglet Légifrance</button>
+    <a class="bouton secondaire" target="_blank" rel="noopener" href="${esc(LF.urlRechercheReference(r))}">legifrance.gouv.fr</a></div>`;
+  document.body.appendChild(b);
+  const rect = ancre.getBoundingClientRect();
+  b.style.left = `${Math.max(12, Math.min(innerWidth - 492, rect.left))}px`;
+  b.style.top = `${Math.min(innerHeight - 380, rect.bottom + 8)}px`;
+  b.dataset.ref = JSON.stringify(r);
+  if (!LF.Identifiants.configure) return;
+  try {
+    if (r.type === 'article') {
+      const art = await LF.trouverArticle(r.code, r.numero);
+      if ($('#bulle') !== b) return;
+      b.querySelector('.contenu').innerHTML = `<p class="petit"><b class="${art.etat.toUpperCase().startsWith('VIGUEUR') ? 'ok' : 'attention'}">${esc(LF.libelleEtat(art.etat))}</b>${art.debut ? ` <span class="sec">depuis le ${dateLongue(art.debut)}</span>` : ''}</p><div class="article-texte">${art.texte.split('\n\n').map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
+      b.querySelector('a.bouton').href = LF.urlArticleSite(art.id, art.titreTexte);
+      b.dataset.article = art.id;
+    } else {
+      const loi = await LF.trouverLoi(r.numero);
+      if ($('#bulle') !== b) return;
+      b.querySelector('.contenu').innerHTML = `<p>${esc(loi.titre)}</p>`;
+      b.querySelector('a.bouton').href = LF.urlTexteSite(loi.id);
+    }
+  } catch (e) {
+    if ($('#bulle') === b) b.querySelector('.contenu').innerHTML = `<p class="sec">${esc(e.message)}</p>`;
+  }
+}
+function fermerBulle() { const b = $('#bulle'); if (b) b.remove(); }
+
+// ================================================================ Légifrance
+
+function rendreLFLaterale() {
+  const o = onglet(); const lf = o.lf;
+  const filtre = (lf.filtreCodes || '').toLowerCase();
+  const fav = LS.get('lf.favoris', []);
+  const ligne = (r, titre, ic, n) => `<button class="rubrique ${lf.rubrique === r ? 'actif' : ''}" data-action="lf-rubrique" data-valeur="${esc(r)}">${icone(ic, 16, 'var(--accent)')}<span class="txt"><span>${esc(titre)}</span></span><span class="n">${n || ''}</span></button>`;
+  $('#laterale').innerHTML = `
+    ${ligne('recherche', 'Recherche', I.search)}${ligne('favoris', 'Favoris', I.etoile, fav.length)}${ligne('historique', 'Consultés', I.clock)}
+    <div class="section">Codes</div>
+    <input id="filtre-codes" class="champ petit" placeholder="Filtrer les codes" value="${esc(lf.filtreCodes || '')}">
+    ${[...LF.CODES].sort((a, b) => a.localeCompare(b, 'fr')).filter((c) => !filtre || c.toLowerCase().includes(filtre)).map((c) => ligne('code:' + c, c, I.code)).join('')}`;
+}
+
+function rendreLFMilieu() {
+  const o = onglet(); const lf = o.lf;
+  const zone = $('#milieu'); zone.className = '';
+  if (!LF.Identifiants.configure) {
+    zone.innerHTML = `<div class="vide grand">${icone(I.livre, 40, 'var(--sec)', 1.4)}<h3>Connecter Légifrance</h3><p>Ajoutez vos identifiants PISTE (gratuits) dans Réglages › Légifrance pour consulter les textes ici. En attendant, la recherche s'ouvre sur legifrance.gouv.fr.</p><button class="bouton" data-action="reglages">Ouvrir les Réglages</button></div>`;
+    return;
+  }
+  const r = lf.rubrique;
+  if (r.startsWith('code:')) {
+    const nom = r.slice(5);
+    const table = lf.tables?.[nom];
+    zone.innerHTML = `<div class="entete-liste"><div><h2>${esc(nom)}</h2><small>Plan du code</small></div></div>
+      <div class="defil arbre">${table ? arbre(table, lf) : (lf.enCours ? '<p class="vide">Chargement du plan…</p>' : `<p class="vide">${esc(lf.erreur || 'Plan indisponible.')}</p>`)}</div>`;
+    return;
+  }
+  const liste = r === 'favoris' ? LS.get('lf.favoris', []) : r === 'historique' ? LS.get('lf.historique', []) : lf.resultats;
+  const titre = { recherche: 'Recherche', favoris: 'Favoris', historique: 'Consultés' }[r];
+  const vide = r === 'recherche' ? (lf.enCours ? 'Recherche…' : (lf.erreur || 'Tapez une recherche puis ⏎ : mots-clés, « L162-1-7 », « 1609 nonies C »…')) : r === 'favoris' ? "Aucun favori : utilisez l'étoile d'un article." : 'Aucun article consulté.';
+  zone.innerHTML = `<div class="entete-liste"><div><h2>${titre}</h2><small>${liste.length ? pluriel(liste.length, 'résultat') : (r === 'recherche' && lf.requete ? `« ${esc(lf.requete)} »` : '')}</small></div></div>
+    <div class="defil">${liste.length ? liste.map((x) => `
+      <div class="resultat ${lf.choix === x.id ? 'choisi' : ''}" data-action="lf-choisir" data-id="${esc(x.id)}" data-article="${x.estArticle ? 1 : 0}" data-titre="${esc(x.titre)}">
+        ${icone(x.estArticle ? I.doc : I.docs, 16)}
+        <div><b>${esc(x.num ? 'Article ' + x.num : x.titre)}</b>${x.num ? `<div>${esc(x.titre)}</div>` : ''}${x.section ? `<div class="sec petit">${esc(x.section)}</div>` : ''}${x.extrait ? `<div class="sec petit extrait">${esc(x.extrait)}</div>` : ''}</div>
+      </div>`).join('') : `<p class="vide">${esc(vide)}</p>`}</div>`;
+}
+
+function arbre(noeuds, lf) {
+  return '<ul>' + noeuds.map((n) => {
+    if (n.articleID) return `<li><button class="feuille ${lf.choix === n.articleID ? 'choisi' : ''} ${n.abroge ? 'abroge' : ''}" data-action="lf-choisir" data-id="${esc(n.articleID)}" data-article="1">${esc(n.titre)}</button></li>`;
+    const ouvert = lf.ouverts.includes(n.id);
+    return `<li><button class="noeud" data-action="lf-deplier" data-id="${esc(n.id)}">${icone(ouvert ? I.bas : I.chevron, 10, 'var(--sec)', 3)}<span>${esc(n.titre)}</span></button>${ouvert && n.enfants.length ? arbre(n.enfants, lf) : ''}</li>`;
+  }).join('') + '</ul>';
+}
+
+function rendreLFDetail() {
+  const o = onglet(); const art = o.lf.article; const zone = $('#detail');
+  if (!art) {
+    zone.innerHTML = `<div class="vide grand">${icone(I.livre, 40, 'var(--sec)', 1.4)}<h3>${o.lf.chargementArticle ? "Chargement de l'article…" : 'Aucun article sélectionné'}</h3><p>Recherchez un article ou parcourez un code.</p></div>`;
+    return;
+  }
+  const fav = LS.get('lf.favoris', []).some((f) => f.id === art.id);
+  const vigueur = art.etat.toUpperCase().startsWith('VIGUEUR');
+  zone.innerHTML = `
+    <div class="barre-detail">
+      ${art.versions.length > 1 ? `<select class="selecteur" data-action="lf-version" aria-label="Versions">${art.versions.map((v) => `<option value="${esc(v.id)}" ${v.id === art.id ? 'selected' : ''}>${v.fin ? `Du ${dateLongue(v.debut)} au ${dateLongue(v.fin)}` : `Depuis le ${dateLongue(v.debut)}`}${v.etat.toUpperCase().startsWith('VIGUEUR') ? ' (en vigueur)' : ''}</option>`).join('')}</select>` : ''}
+      <button class="outil" data-action="lf-favori" title="Favori">${icone(I.etoile, 17, fav ? '#E0A800' : 'currentColor')}</button>
+      <button class="outil" data-action="lf-copier" title="Copier la référence et le texte">${icone(I.copier, 17)}</button>
+      <a class="outil" href="${esc(LF.urlArticleSite(art.id, art.titreTexte))}" target="_blank" rel="noopener" title="Ouvrir sur legifrance.gouv.fr">${icone(I.boussole, 17)}</a>
+    </div>
+    <div class="lecture">
+      ${art.titreTexte ? `<div class="sec">${esc(art.titreTexte)}</div>` : ''}
+      <h1 class="titre-article">Article ${esc(art.num)}</h1>
+      <div class="meta">${art.etat ? `<span class="etiquette ${vigueur ? 'vert' : 'orange'}">${esc(LF.libelleEtat(art.etat))}</span>` : ''}${art.debut ? `<span class="sec">${art.fin ? `Du ${dateLongue(art.debut)} au ${dateLongue(art.fin)}` : `Version en vigueur depuis le ${dateLongue(art.debut)}`}</span>` : ''}</div>
+      ${art.chemin.length ? `<div class="ter petit">${esc(art.chemin.join(' › '))}</div>` : ''}
+      <hr>
+      <div class="article-texte">${(art.texte || 'Texte indisponible.').split('\n\n').map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+      ${art.nota ? `<h4>Nota</h4><div class="sec petit">${art.nota.split('\n\n').map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+    </div>`;
+}
+
+async function lfRechercher() {
+  const o = onglet(); const lf = o.lf;
+  const q = lf.requete.trim(); if (!q) return;
+  if (!LF.Identifiants.configure) { window.open(LF.urlRechercheSite(q), '_blank', 'noopener'); return; }
+  lf.rubrique = 'recherche'; lf.enCours = true; lf.erreur = null; rendreTout();
+  try {
+    lf.resultats = await LF.rechercher(q, lf.portee);
+    if (!lf.resultats.length) lf.erreur = `Aucun résultat pour « ${q} ».`;
+  } catch (e) { lf.resultats = []; lf.erreur = e.message; }
+  lf.enCours = false; if (onglet() === o) rendreTout();
+}
+
+async function lfOuvrirArticle(o, promesse) {
+  o.lf.chargementArticle = true; if (onglet() === o) rendreLFDetail();
+  try {
+    const art = await promesse;
+    o.lf.article = art; o.lf.choix = art.id;
+    const hist = LS.get('lf.historique', []).filter((h) => h.id !== art.id);
+    hist.unshift({ id: art.id, titre: art.titreTexte, num: art.num, section: art.chemin[art.chemin.length - 1] || '', extrait: '', estArticle: true });
+    LS.set('lf.historique', hist.slice(0, 60));
+  } catch (e) { o.lf.erreur = e.message; D.erreur = e.message; }
+  o.lf.chargementArticle = false; sauverOnglets();
+  if (onglet() === o) rendreTout();
+}
+
+async function lfChargerTable(o, nom) {
+  o.lf.tables = o.lf.tables || {};
+  if (o.lf.tables[nom]) return;
+  o.lf.enCours = true; o.lf.erreur = null; rendreLFMilieu();
+  try { o.lf.tables[nom] = await LF.tableDesMatieres(nom); } catch (e) { o.lf.erreur = e.message; }
+  o.lf.enCours = false; if (onglet() === o) rendreLFMilieu();
+}
+
+function ouvrirLegifrance({ requete = '', ref = null, articleID = null } = {}) {
+  const o = ouvrirOnglet('legifrance');
+  o.lf.requete = requete;
+  if (ref && ref.type === 'article') lfOuvrirArticle(o, LF.trouverArticle(ref.code, ref.numero));
+  else if (ref && ref.type === 'loi') { o.lf.requete = `loi n° ${ref.numero}`; lfRechercher(); }
+  else if (articleID) lfOuvrirArticle(o, LF.article(articleID));
+  else if (requete) lfRechercher();
+  setTimeout(() => $('#recherche').focus(), 0);
+}
+
+// ================================================================ export PDF
+
+let exportEnCours = null;
+
+/** Examens couverts par une rubrique (texte, lecture, partie ou examen), dans l'ordre de la procédure. */
+function examensDe(rubrique) {
+  const [type, val] = rubrique.split(':');
+  const [dl, rg, pt] = (val || '').split('|');
+  const tous = [...D.examens.values()];
+  let choisis = [];
+  if (type === 'examen') choisis = tous.filter((e) => e.uid === val);
+  else if (type === 'dossier') choisis = tous.filter((e) => e.dossier === val);
+  else if (type === 'lecture') choisis = tous.filter((e) => e.dossier === dl && String(e.rang) === rg);
+  else if (type === 'partie') choisis = tous.filter((e) => e.dossier === dl && String(e.rang) === rg && e.partie === pt);
+  return choisis.sort((x, y) => x.ordre - y.ordre || (x.partie > y.partie ? 1 : -1) || y.total - x.total).map((e) => e.uid);
+}
+
+function exporter(amdts, { examen = null, nom = 'liasse' } = {}) {
+  const liste = amdts.filter((a) => String(a.uid).startsWith('AMA'));
+  if (!liste.length) return;
+  if (liste.length === 1 && !examen) { window.open(`https://www.assemblee-nationale.fr/dyn/opendata/${liste[0].uid}.pdf`, '_blank', 'noopener'); return; }
+  const jetonGH = LS.get('github.jeton', '');
+  if (!jetonGH) {
+    exportEnCours = { fini: true, html: "Pour assembler plusieurs amendements en un PDF, ajoutez un jeton GitHub dans Réglages › Dépôt (le PDF est fabriqué sur GitHub)." };
+    rendreBandeaux(); return;
+  }
+  const uids = examen ? '' : liste.map((a) => a.uid).join(',');
+  if (uids.length > 60000) {
+    exportEnCours = { fini: true, html: "Sélection trop grande pour un seul envoi : exportez plutôt la liasse d'un examen (clic droit sur l'examen dans la barre latérale)." };
+    rendreBandeaux(); return;
+  }
+  if (liste.length > 300 && !confirm(`Assembler ${liste.length} amendements en un PDF ? Comptez quelques minutes.`)) return;
+  const d = new Date();
+  const horodatage = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}${String(d.getSeconds()).padStart(2, '0')}`;
+  const fichier = `${nom.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80)}-${horodatage}.pdf`;
+  lancerLiasse({ examen: examen || '', uids, fichier, nombre: liste.length });
+}
+
+async function api(chemin, options = {}) {
+  const rep = await fetch(`https://api.github.com/repos/${R.depot}/${chemin}`, {
+    ...options,
+    headers: { Authorization: `Bearer ${LS.get('github.jeton', '')}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
+  });
+  if (!rep.ok) { const m = (await rep.json().catch(() => ({}))).message; throw new Error(`GitHub a répondu ${rep.status}${m ? ' : ' + m : ''}`); }
+  return rep.status === 204 ? null : rep.json();
+}
+
+async function lancerLiasse({ examen, uids, fichier, nombre }) {
+  const depart = Date.now() - 5000;
+  exportEnCours = { fini: false, html: `Préparation du PDF (${pluriel(nombre, 'amendement')}) sur GitHub…` };
+  rendreBandeaux();
+  try {
+    await api('actions/workflows/liasse.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: R.branche, inputs: { examen, uids, fichier } }) });
+    let run = null;
+    for (let i = 0; i < 360; i++) {
+      await new Promise((r) => setTimeout(r, i < 6 ? 5000 : 10000));
+      const runs = await api('actions/workflows/liasse.yml/runs?per_page=10&event=workflow_dispatch');
+      run = (runs.workflow_runs || []).filter((x) => Date.parse(x.created_at) >= depart).pop() || run;
+      if (!run) continue;
+      if (run.status === 'completed') break;
+      exportEnCours.html = `PDF en cours d'assemblage sur GitHub (${pluriel(nombre, 'amendement')})… <a href="${run.html_url}" target="_blank" rel="noopener">suivre</a>`;
+      rendreBandeaux();
+    }
+    if (run && run.conclusion === 'success') {
+      const url = `https://github.com/${R.depot}/releases/download/liasses/${fichier}`;
+      exportEnCours = { fini: true, html: `PDF prêt : <a href="${url}" target="_blank" rel="noopener">télécharger ${esc(fichier)}</a>` };
+      try { window.open(url, '_blank', 'noopener'); } catch { /* fenêtre bloquée : le lien reste affiché */ }
+    } else {
+      exportEnCours = { fini: true, html: `L'assemblage du PDF a échoué. ${run ? `<a href="${run.html_url}" target="_blank" rel="noopener">Voir le détail sur GitHub</a>` : ''}` };
+    }
+  } catch (e) {
+    exportEnCours = { fini: true, html: esc(`Export impossible : ${e.message}`) };
+  }
+  rendreBandeaux();
+}
+
+// ================================================================ menus contextuels
+
+function menu(x, y, items) {
+  fermerMenu();
+  const m = document.createElement('div');
+  m.className = 'menu'; m.id = 'menu';
+  m.innerHTML = items.map((it, i) => it === '-' ? '<hr>' : `<button data-i="${i}" ${it.inactif ? 'disabled' : ''}>${esc(it.titre)}</button>`).join('');
+  document.body.appendChild(m);
+  m.style.left = `${Math.min(x, innerWidth - m.offsetWidth - 8)}px`;
+  m.style.top = `${Math.min(y, innerHeight - m.offsetHeight - 8)}px`;
+  m.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-i]'); if (!b) return;
+    fermerMenu(); items[Number(b.dataset.i)].action();
+  });
+}
+function fermerMenu() { const m = $('#menu'); if (m) m.remove(); }
+
+function menuExport(x, y) {
+  const o = onglet();
+  const sel = o.sel.map((u) => D.amdts.get(u)).filter(Boolean);
+  const [type] = o.rubrique.split(':');
+  menu(x, y, [
+    { titre: sel.length > 1 ? `Sélection (${sel.length})` : 'Amendement sélectionné', inactif: !sel.length, action: () => exporter(sel, { nom: `selection-${titreRubrique(o.rubrique)}` }) },
+    { titre: `Toute la liste, en liasse (${courante.length.toLocaleString('fr-FR')})`, inactif: !courante.length,
+      action: () => (['examen', 'dossier', 'lecture', 'partie'].includes(type) && !o.recherche)
+        ? exporter(courante, { examen: examensDe(o.rubrique).join(','), nom: `liasse-${titreRubrique(o.rubrique)}` })
+        : exporter(ordreLiasse(courante), { nom: `liasse-${titreRubrique(o.rubrique)}` }) },
+  ]);
+}
+
+// ================================================================ réglages
+
+function ouvrirReglages() {
+  const fond = document.createElement('div');
+  fond.className = 'voile'; fond.id = 'voile';
+  fond.innerHTML = `<div class="feuille" role="dialog" aria-label="Réglages">
+    <div class="feuille-entete"><h2>Réglages</h2><button class="outil" data-action="fermer-reglages" aria-label="Fermer">${icone(I.fermer, 16)}</button></div>
+    <div class="feuille-corps">
+      <section><h3>Dépôt GitHub</h3>
+        <label>Dépôt <input id="r-depot" class="champ" value="${esc(R.depot)}" placeholder="compte/veille-amendements"></label>
+        <label>Jeton GitHub (facultatif) <input id="r-jeton" class="champ" type="password" value="${esc(LS.get('github.jeton', ''))}" placeholder="github_pat_…"></label>
+        <p class="aide">Le jeton permet de lancer une collecte à la demande, d'assembler des liasses PDF et de modifier les textes suivis. Il reste dans ce navigateur.</p>
+        <div class="boutons"><button class="bouton secondaire" data-action="lancer-collecte">Lancer une collecte maintenant</button></div>
+      </section>
+      <section><h3>Légifrance (API PISTE)</h3>
+        <label>Client ID <input id="r-pid" class="champ" value="${esc(LF.Identifiants.id)}"></label>
+        <label>Client Secret <input id="r-psecret" class="champ" type="password" value="${esc(LF.Identifiants.secret)}"></label>
+        <p class="aide">Gratuit : sur piste.gouv.fr, créez un compte, acceptez les CGU de l'API Légifrance, cochez l'API Légifrance dans votre application et copiez ses identifiants. Ils restent dans ce navigateur.</p>
+        <div class="boutons"><button class="bouton secondaire" data-action="tester-lf">Tester la connexion</button><span id="r-lf-message" class="aide"></span></div>
+      </section>
+      <section><h3>Notifications</h3>
+        <label class="case"><input id="r-notif" type="checkbox" ${LS.get('notifications', false) ? 'checked' : ''}> Notifier les nouveaux changements quand l'app est ouverte</label>
+      </section>
+      <section><h3>Textes suivis et alertes Telegram</h3><div id="r-config"><p class="aide">Chargement…</p></div></section>
+    </div>
+    <div class="feuille-pied"><span id="r-message" class="aide"></span><button class="bouton" data-action="enregistrer-reglages">Enregistrer</button></div>
+  </div>`;
+  document.body.appendChild(fond);
+  chargerConfig();
+}
+
+let configDepot = null; let disponibles = [];
+async function chargerConfig() {
+  const zone = $('#r-config'); if (!zone) return;
+  try {
+    configDepot = await lireJSON('config.json');
+    disponibles = await lireJSON('data/dossiers_disponibles.json').catch(() => []);
+    rendreConfig();
+  } catch (e) { zone.innerHTML = `<p class="aide">${esc(e.message)}</p>`; }
+}
+function rendreConfig() {
+  const zone = $('#r-config'); if (!zone || !configDepot) return;
+  const al = configDepot.alertes || {};
+  zone.innerHTML = `
+    ${configDepot.dossiers.map((d, i) => `<div class="ligne-config"><input class="champ" data-dossier="${i}" value="${esc(d.nom)}"><code>${esc(d.uid)}</code><button class="outil" data-action="retirer-dossier" data-i="${i}" aria-label="Retirer">${icone(I.fermer, 13)}</button></div>`).join('')}
+    <label>Ajouter un texte <input id="r-ajout" class="champ" placeholder="Rechercher un dossier législatif (ex. « finances pour 2028 »)"></label>
+    <div id="r-propositions"></div>
+    <div class="cases">
+      ${[['nouveau', 'Nouveaux amendements'], ['sort', 'Sorts'], ['etat', 'États']].map(([k, t]) => `<label class="case"><input type="checkbox" data-type="${k}" ${(al.types || []).includes(k) ? 'checked' : ''}> ${t}</label>`).join('')}
+    </div>
+    <label>Groupes ou auteurs <input id="r-grp" class="champ" value="${esc((al.groupes_ou_auteurs || []).join(', '))}" placeholder="ex. Gouvernement, rapporteur"></label>
+    <label>Organes <input id="r-org" class="champ" value="${esc((al.organes || []).join(', '))}" placeholder="ex. Finances, Séance"></label>
+    <label>Articles <input id="r-art" class="champ" value="${esc((al.articles || []).join(', '))}" placeholder="ex. Article 12"></label>
+    <p class="aide">Champ vide = tout recevoir. Enregistrer ces réglages nécessite le jeton GitHub ; ils s'appliquent à la collecte suivante.</p>`;
+}
+
+async function enregistrerReglages() {
+  const msg = $('#r-message');
+  const depot = $('#r-depot').value.trim();
+  if (depot && depot !== depotParDefaut()) LS.set('depot', depot); else LS.set('depot', '');
+  LS.set('github.jeton', $('#r-jeton').value.trim());
+  LF.Identifiants.enregistrer($('#r-pid').value, $('#r-psecret').value);
+  const notif = $('#r-notif').checked;
+  LS.set('notifications', notif);
+  if (notif && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+  if (configDepot && LS.get('github.jeton', '')) {
+    const liste = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
+    document.querySelectorAll('[data-dossier]').forEach((el) => { configDepot.dossiers[Number(el.dataset.dossier)].nom = el.value.trim(); });
+    configDepot.alertes = {
+      ...(configDepot.alertes || {}),
+      types: [...document.querySelectorAll('[data-type]')].filter((c) => c.checked).map((c) => c.dataset.type),
+      groupes_ou_auteurs: liste($('#r-grp').value), organes: liste($('#r-org').value), articles: liste($('#r-art').value),
+    };
+    try {
+      msg.textContent = 'Enregistrement sur GitHub…';
+      const actuel = await api(`contents/config.json?ref=${R.branche}`);
+      const contenu = JSON.stringify(configDepot, null, 2) + '\n';
+      await api('contents/config.json', { method: 'PUT', body: JSON.stringify({ message: "Réglages : textes suivis et alertes (depuis l'app web)", content: btoa(unescape(encodeURIComponent(contenu))), sha: actuel.sha, branch: R.branche }) });
+      msg.textContent = 'Enregistré. La prochaine collecte en tiendra compte.';
+    } catch (e) { msg.textContent = e.message; return; }
+  } else {
+    msg.textContent = 'Enregistré dans ce navigateur.';
+  }
+  setTimeout(() => { $('#voile')?.remove(); actualiser(); }, 700);
+}
+
+// ================================================================ notifications
+
+function notifier(evts, anciens) {
+  const ref = LS.get('dernierNotifie', Date.now());
+  const nouveaux = evts.filter((e) => Date.parse(e.ts) > ref && !anciens.has(e.id));
+  const plusRecent = Math.max(ref, ...evts.map((e) => Date.parse(e.ts)));
+  LS.set('dernierNotifie', plusRecent);
+  if (!nouveaux.length || !LS.get('notifications', false) || !('Notification' in window) || Notification.permission !== 'granted') return;
+  if (nouveaux.length <= 3) {
+    for (const e of nouveaux) new Notification(`${e.dossier_nom} · ${e.organe}`, { body: `${e.type === 'nouveau' ? 'Nouvel amendement' : e.apres} n° ${e.num} — ${e.aut} — ${e.art}`, tag: e.id });
+  } else {
+    new Notification(`${nouveaux.length} changements sur les amendements`, { body: 'Ouvrez Veille amendements pour les voir.' });
+  }
+}
+
+// ================================================================ événements
+
+function choisir(o, uid, i, e) {
+  if (o.affichage === 'tableau' && (e.metaKey || e.ctrlKey)) {
+    o.sel = o.sel.includes(uid) ? o.sel.filter((u) => u !== uid) : [...o.sel, uid];
+    o.ancre = i;
+  } else if (o.affichage === 'tableau' && e.shiftKey && o.ancre !== null) {
+    const [a, b] = [Math.min(o.ancre, i), Math.max(o.ancre, i)];
+    o.sel = courante.slice(a, b + 1).map((x) => x.uid);
+  } else {
+    o.sel = [uid]; o.ancre = i;
+  }
+  if (o.sel.length === 1) marquerLu(uid);
+  rendreLignes(); rendreDetail(); rendreLaterale();
+  const sous = $('#milieu small'); if (sous) sous.textContent = `${pluriel(courante.length, 'amendement')}${o.sel.length > 1 ? ` · ${o.sel.length} sélectionnés` : ''}`;
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#menu')) fermerMenu();
+  if (!e.target.closest('#bulle') && !e.target.closest('[data-action="ref"]')) fermerBulle();
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  const o = onglet(); const act = el.dataset.action;
+  switch (act) {
+    case 'onglet': if (!e.target.closest('.fermer')) { actif = el.dataset.id; sauverOnglets(); rendreTout(); } break;
+    case 'fermer-onglet': e.stopPropagation(); fermerOnglet(el.dataset.id); break;
+    case 'menu-onglet': { const r = el.getBoundingClientRect(); menu(r.left, r.bottom + 4, [
+      { titre: 'Nouvel onglet Amendements', action: () => ouvrirOnglet('amendements') },
+      { titre: 'Nouvel onglet Légifrance', action: () => ouvrirLegifrance() }]); break; }
+    case 'affichage': o.affichage = el.dataset.valeur; LS.set('affichage', o.affichage); o.defil = 0; sauverOnglets(); rendreTout(); break;
+    case 'replier': replis[el.dataset.cle] = el.getAttribute('aria-label') === 'Replier'; LS.set('replis', replis); rendreLaterale(); break;
+    case 'rubrique': o.rubrique = el.dataset.valeur; o.sel = []; o.defil = 0; sauverOnglets(); rendreTout(); break;
+    case 'choisir': choisir(o, el.dataset.uid, Number(el.dataset.i), e); break;
+    case 'trier': { const c = el.dataset.valeur; o.tri = { col: c, asc: o.tri.col === c ? !o.tri.asc : true }; sauverOnglets(); rendreMilieu(); break; }
+    case 'tout-lu': marquerLu(courante.map((a) => a.uid)); rendreTout(); break;
+    case 'suivre': basculerSuivi(o.sel); rendreLignes(); rendreDetail(); rendreLaterale(); break;
+    case 'basculer-lu': marquerLu(o.sel, !estNonLu(o.sel[0])); rendreLignes(); rendreDetail(); rendreLaterale(); break;
+    case 'actualiser': actualiser(); break;
+    case 'reglages': ouvrirReglages(); break;
+    case 'fermer-reglages': $('#voile')?.remove(); break;
+    case 'enregistrer-reglages': enregistrerReglages(); break;
+    case 'fermer-erreur': D.erreur = null; rendreBandeaux(); break;
+    case 'fermer-export': exportEnCours = null; rendreBandeaux(); break;
+    case 'menu-export': { const r = el.getBoundingClientRect(); menuExport(r.left - 180, r.bottom + 4); break; }
+    case 'export-selection': exporter(o.sel.map((u) => D.amdts.get(u)).filter(Boolean), { nom: `selection-${titreRubrique(o.rubrique)}` }); break;
+    case 'legifrance': ouvrirLegifrance({ requete: o.type === 'amendements' ? '' : '' }); break;
+    case 'aller': allerA(el.dataset.uid); break;
+    case 'ref': e.preventDefault(); afficherReference(JSON.parse(el.dataset.ref), el); break;
+    case 'ref-onglet': { const b = $('#bulle'); const r = JSON.parse(b.dataset.ref); fermerBulle(); ouvrirLegifrance(b.dataset.article ? { articleID: b.dataset.article } : { ref: r }); break; }
+    case 'lf-rubrique': o.lf.rubrique = el.dataset.valeur; o.lf.erreur = null; sauverOnglets(); rendreTout(); if (o.lf.rubrique.startsWith('code:')) lfChargerTable(o, o.lf.rubrique.slice(5)); break;
+    case 'lf-choisir':
+      if (el.dataset.article === '1') { o.lf.choix = el.dataset.id; lfOuvrirArticle(o, LF.article(el.dataset.id)); rendreLFMilieu(); }
+      else window.open(LF.urlTexteSite(el.dataset.id), '_blank', 'noopener');
+      break;
+    case 'lf-deplier': { const id = el.dataset.id; o.lf.ouverts = o.lf.ouverts.includes(id) ? o.lf.ouverts.filter((x) => x !== id) : [...o.lf.ouverts, id]; rendreLFMilieu(); break; }
+    case 'lf-favori': {
+      const art = o.lf.article; let fav = LS.get('lf.favoris', []);
+      fav = fav.some((f) => f.id === art.id) ? fav.filter((f) => f.id !== art.id) : [{ id: art.id, titre: art.titreTexte, num: art.num, section: art.chemin[art.chemin.length - 1] || '', extrait: '', estArticle: true }, ...fav];
+      LS.set('lf.favoris', fav); rendreLFDetail(); rendreLFLaterale(); break;
+    }
+    case 'lf-copier': { const art = o.lf.article; navigator.clipboard?.writeText(`Article ${art.num} — ${art.titreTexte}\n\n${art.texte}`); break; }
+    case 'lancer-collecte': api('actions/workflows/collecte.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: R.branche }) })
+      .then(() => { $('#r-message').textContent = 'Collecte lancée : nouvelles données dans 1 à 3 minutes.'; })
+      .catch((err) => { $('#r-message').textContent = err.message; }); break;
+    case 'tester-lf': {
+      LF.Identifiants.enregistrer($('#r-pid').value, $('#r-psecret').value);
+      const m = $('#r-lf-message'); m.textContent = 'Test…';
+      LF.testerConnexion().then(() => { m.textContent = 'Connexion réussie.'; }).catch((err) => { m.textContent = err.message; });
+      break;
+    }
+    case 'retirer-dossier': configDepot.dossiers.splice(Number(el.dataset.i), 1); rendreConfig(); break;
+    case 'ajouter-dossier': {
+      const d = disponibles.find((x) => x.uid === el.dataset.uid);
+      if (d && !configDepot.dossiers.some((x) => x.uid === d.uid)) {
+        const nom = d.libelle.split(' (Textes')[0].replace('Projet de loi de financement de la sécurité sociale pour', 'PLFSS').replace('Projet de loi de finances rectificative pour', 'PLFR').replace('Projet de loi de finances pour', 'PLF');
+        configDepot.dossiers.push({ uid: d.uid, nom });
+      }
+      rendreConfig(); break;
+    }
+    default: break;
+  }
+});
+
+document.addEventListener('contextmenu', (e) => {
+  const lig = e.target.closest('[data-action="choisir"]');
+  const rub = e.target.closest('[data-menu="liasse"]');
+  const o = onglet();
+  if (rub) {
+    e.preventDefault();
+    const liste = selectionRubrique(rub.dataset.valeur);
+    menu(e.clientX, e.clientY, [{ titre: `Exporter la liasse en PDF (${liste.length.toLocaleString('fr-FR')})`,
+      action: () => exporter(liste, { examen: examensDe(rub.dataset.valeur).join(','), nom: `liasse-${titreRubrique(rub.dataset.valeur)}` }) }]);
+  } else if (lig && o.type === 'amendements') {
+    e.preventDefault();
+    if (!o.sel.includes(lig.dataset.uid)) choisir(o, lig.dataset.uid, Number(lig.dataset.i), {});
+    const sel = o.sel.map((u) => D.amdts.get(u)).filter(Boolean);
+    menu(e.clientX, e.clientY, [
+      { titre: sel.length > 1 ? `Exporter en PDF (${sel.length})` : 'Ouvrir le PDF officiel', action: () => exporter(sel, { nom: `selection-${titreRubrique(o.rubrique)}` }) },
+      '-',
+      { titre: 'Marquer comme lu', action: () => { marquerLu(o.sel); rendreTout(); } },
+      { titre: 'Marquer comme non lu', action: () => { marquerLu(o.sel, false); rendreTout(); } },
+      { titre: 'Suivre / ne plus suivre', action: () => { basculerSuivi(o.sel); rendreTout(); } },
+      '-',
+      { titre: "Ouvrir sur le site de l'Assemblée", inactif: sel.length !== 1, action: () => window.open(sel[0].url, '_blank', 'noopener') },
+    ]);
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const o = onglet();
+  if (e.target.id === 'recherche') {
+    if (o.type === 'legifrance') o.lf.requete = e.target.value;
+    else { o.recherche = e.target.value; o.defil = 0; rendreMilieu(); }
+  } else if (e.target.id === 'filtre-codes') {
+    o.lf.filtreCodes = e.target.value; const pos = e.target.selectionStart;
+    rendreLFLaterale(); const c = $('#filtre-codes'); c.focus(); c.setSelectionRange(pos, pos);
+  } else if (e.target.id === 'r-ajout') {
+    const q = e.target.value.trim().toLowerCase();
+    $('#r-propositions').innerHTML = q.length < 2 ? '' : disponibles.filter((d) => d.libelle.toLowerCase().includes(q)).slice(0, 6)
+      .map((d) => `<button class="proposition" data-action="ajouter-dossier" data-uid="${esc(d.uid)}">${esc(d.libelle)}</button>`).join('');
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const o = onglet();
+  if (e.target.id === 'portee') { o.lf.portee = e.target.value; sauverOnglets(); if (o.lf.requete) lfRechercher(); }
+  if (e.target.dataset.action === 'lf-version') lfOuvrirArticle(o, LF.article(e.target.value));
+});
+
+document.addEventListener('keydown', (e) => {
+  const o = onglet();
+  if (e.target.id === 'recherche' && e.key === 'Enter' && o.type === 'legifrance') { lfRechercher(); return; }
+  if (e.key === 'Escape') { fermerMenu(); fermerBulle(); $('#voile')?.remove(); }
+  const mod = e.altKey || ((e.metaKey || e.ctrlKey) && window.matchMedia('(display-mode: standalone)').matches);
+  if (mod && e.code === 'KeyT') { e.preventDefault(); ouvrirOnglet('amendements'); return; }
+  if (mod && e.code === 'KeyL') { e.preventDefault(); ouvrirLegifrance(); return; }
+  if (mod && e.code === 'KeyW' && onglets.length > 1) { e.preventDefault(); fermerOnglet(actif); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); $('#recherche').focus(); return; }
+  if (o.type === 'amendements' && ['ArrowDown', 'ArrowUp'].includes(e.key) && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    const i = Math.max(0, courante.findIndex((a) => a.uid === o.sel[o.sel.length - 1]));
+    const j = Math.min(courante.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1) * (o.sel.length ? 1 : 0)));
+    if (!courante[j]) return;
+    choisir(o, courante[j].uid, j, {});
+    const defil = $('#defil'); const h = HAUTEUR[o.affichage];
+    if (j * h < defil.scrollTop) defil.scrollTop = j * h;
+    else if ((j + 1) * h > defil.scrollTop + defil.clientHeight) defil.scrollTop = (j + 1) * h - defil.clientHeight;
+  }
+});
+
+window.addEventListener('resize', () => rendreLignes());
+
+// ================================================================ démarrage
+
+rendreTout();
+actualiser();
+setInterval(actualiser, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && D.majLocale && Date.now() - D.majLocale > 120000) actualiser(); });
+// Onglets Légifrance restaurés : recharger l'article affiché
+for (const o of onglets) if (o.type === 'legifrance' && o.lf.articleID && LF.Identifiants.configure) lfOuvrirArticle(o, LF.article(o.lf.articleID));
