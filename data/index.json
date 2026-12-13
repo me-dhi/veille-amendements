@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T16:00:23+00:00",
+ "maj": "2026-12-13T19:52:58+00:00",
  "statut": "ok",
  "message": "",
  "legislature": 17,
@@ -139,9 +139,9 @@
      "lecture": "Nouvelle Lecture",
      "texte": "3609",
      "organe": "Séance publique",
-     "total": 1877,
+     "total": 1897,
      "fichier": "data/examens/EXANR5L17PO838901B3609P0D1.json",
-     "maj": "2026-12-13T16:00:23+00:00"
+     "maj": "2026-12-13T19:52:58+00:00"
     }
    ]
   },
@@ -195,9 +195,33 @@
      "maj": "2026-12-12T13:16:46+00:00"
     }
    ]
+  },
+  {
+   "uid": "DLR5L17N55191",
+   "nom": "Mieux protéger, mieux gérer et mieux valoriser la forêt et ses produits pour répondre aux enjeux de lutte contre le changement climatique, d’adaptation à ses effets et de stockage du carbone dans les matériaux en bois",
+   "examens": [
+    {
+     "uid": "EXANR5L17PO419865B3419P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3419",
+     "organe": "Développement durable",
+     "total": 104,
+     "fichier": "data/examens/EXANR5L17PO419865B3419P0D1.json",
+     "maj": "2026-12-13T19:52:58+00:00"
+    },
+    {
+     "uid": "EXANR5L17PO838901B3419P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3419",
+     "organe": "Séance publique",
+     "total": 170,
+     "fichier": "data/examens/EXANR5L17PO838901B3419P0D1.json",
+     "maj": "2026-12-13T19:52:58+00:00"
+    }
+   ]
   }
  ],
  "derniere_collecte_complete": "2026-12-13T16:00:23+00:00",
- "requetes": 1185,
- "nouveaux_evenements": 2
+ "requetes": 51,
+ "nouveaux_evenements": 19
 }

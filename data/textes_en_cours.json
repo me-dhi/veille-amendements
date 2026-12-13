@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T16:00:23+00:00",
+ "maj": "2026-12-13T19:52:58+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -10,11 +10,11 @@
     "3609"
    ],
    "suivi": true,
-   "j1": 10,
-   "j7": 1950,
-   "j30": 1950,
+   "j1": 26,
+   "j7": 1966,
+   "j30": 1966,
    "a_discuter": 56,
-   "total": 15844,
+   "total": 15860,
    "examens": [
     {
      "uid": "EXANR5L17PO59048B3609P0D1",
@@ -32,11 +32,11 @@
      "lecture": "Nouvelle Lecture",
      "texte": "3609",
      "organe": "Séance publique",
-     "j1": 10,
-     "j7": 1881,
-     "j30": 1881,
+     "j1": 26,
+     "j7": 1897,
+     "j30": 1897,
      "a_discuter": 52,
-     "total": 1881
+     "total": 1897
     }
    ],
    "nature": "Projet de loi",
@@ -55,7 +55,7 @@
    "j1": 0,
    "j7": 335,
    "j30": 622,
-   "a_discuter": 69,
+   "a_discuter": 109,
    "total": 2518,
    "examens": [
     {
@@ -88,7 +88,7 @@
      "j1": 0,
      "j7": 290,
      "j30": 290,
-     "a_discuter": 69,
+     "a_discuter": 109,
      "total": 290
     }
    ],
@@ -141,7 +141,7 @@
    "numeros": [
     "3419"
    ],
-   "suivi": false,
+   "suivi": true,
    "j1": 0,
    "j7": 162,
    "j30": 274,
