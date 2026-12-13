@@ -90,7 +90,7 @@ const R = {
 const D = {
   precedents: new Map(), suites: new Map(),
   index: null, amdts: new Map(), parExamen: new Map(), examens: new Map(), examenMaj: new Map(),
-  evts: [], dernier: new Map(), textes: new Map(), chargement: false, erreur: null, majLocale: null, version: 0,
+  evts: [], dernier: new Map(), textes: new Map(), encours: null, chargement: false, erreur: null, majLocale: null, version: 0,
 };
 const etatLocal = {
   lus: LS.get('lus', {}), suivis: new Set(LS.get('suivis', [])),
@@ -139,6 +139,7 @@ async function actualiser() {
       D.precedents.set(u, lst);
       for (const [p, score] of lst) { if (!D.suites.has(p)) D.suites.set(p, []); D.suites.get(p).push([u, score]); }
     }
+    D.encours = await lireJSON('data/textes_en_cours.json').catch(() => D.encours);
     const ch = await lireJSON('data/changements.json');
     const anciens = new Set(D.evts.map((e) => e.id));
     D.evts = ch.evenements || [];
@@ -237,6 +238,7 @@ function selectionRubrique(r) {
     case 'lecture': { const [dl, rg] = val.split('|'); return tous().filter((a) => a.dossier === dl && String(a.rang) === rg); }
     case 'partie': { const [dl, rg, pt] = val.split('|'); return tous().filter((a) => a.dossier === dl && String(a.rang) === rg && a.partie === pt); }
     case 'filtre': return tous().filter(FILTRES[val][2]);
+    case 'encours': return [];
     default: return tous();
   }
 }
@@ -250,6 +252,7 @@ function titreRubrique(r) {
     return [nom, lectureCourte({ 1: '1re lecture', 2: 'CMP', 3: 'Nouvelle lecture', 4: 'Lecture définitive' }[rg] || ''), pt ? 'partie ' + pt : ''].filter(Boolean).join(' · ');
   }
   if (type === 'filtre') return FILTRES[val][0];
+  if (type === 'encours') return 'Textes en cours';
   return { tous: 'Tous', nonlus: 'Non lus', suivis: 'Suivis', recents: 'Dernières 24 h' }[type] || 'Tous';
 }
 function ordreLiasse(liste) {
@@ -257,45 +260,68 @@ function ordreLiasse(liste) {
 }
 const COLONNES = {
   texte: (a) => a.texteLib, num: (a) => numTri(a.num), art: (a) => a.art, aut: (a) => a.aut.replace(/^(M\.|Mme)\s/, ''),
-  grp: (a) => a.grp, statut: (a) => statut(a), ddep: (a) => a.ddep,
+  grp: (a) => a.grp, statut: (a) => statut(a), ddep: (a) => a.ddep, dex: (a) => a.dex || '',
 };
-function listeOnglet(o) {
+const TRIS = { texte: 'Ordre de la liasse', num: 'Numéro', art: 'Article', aut: 'Auteur', grp: 'Groupe', statut: 'Sort / état', ddep: 'Date de dépôt', dex: "Date d'examen" };
+const FILTRES_VIDES = { grp: '', art: '', statut: '', depot: '', marque: '' };
+const MARQUES = { nonlus: ['Non lus', (a) => estNonLu(a.uid)], suivis: ['Suivis', (a) => etatLocal.suivis.has(a.uid)], redeposes: ['Déjà déposés avant', (a) => D.precedents.has(a.uid)] };
+const DEPOTS = { 1: "Déposés aujourd'hui", 7: 'Déposés depuis 7 jours', 30: 'Déposés depuis 30 jours' };
+function isoIlYa(jours) { const d = new Date(); d.setDate(d.getDate() - (jours - 1)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+const ARTICLE_TRI = (art) => { const m = String(art).match(/(\d+)/); return m ? Number(m[1]) : 1e6; };
+
+/** Applique les filtres de l'onglet ; `sauf` laisse de côté un filtre (pour compter les choix possibles). */
+function filtrer(liste, f, sauf = '') {
+  const lim = f.depot && sauf !== 'depot' ? isoIlYa(Number(f.depot)) : '';
+  return liste.filter((a) => (!f.grp || sauf === 'grp' || (a.grp || '—') === f.grp)
+    && (!f.art || sauf === 'art' || (a.art || '—') === f.art)
+    && (!f.statut || sauf === 'statut' || (statut(a) || '—') === f.statut)
+    && (!lim || (a.ddep || '') >= lim)
+    && (!f.marque || sauf === 'marque' || MARQUES[f.marque][1](a)));
+}
+function baseOnglet(o) {
   let res = selectionRubrique(o.rubrique);
   const q = (o.recherche || '').trim().toLowerCase();
   if (q) res = res.filter((a) => [a.num, a.art, a.aut, a.grp, statut(a)].some((v) => String(v).toLowerCase().includes(q)));
-  if (o.affichage === 'tableau') {
-    const f = COLONNES[o.tri.col] || COLONNES.texte; const s = o.tri.asc ? 1 : -1;
-    return res.sort((a, b) => {
-      const x = f(a), y = f(b);
-      const c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'fr');
-      return s * c || (a.ord ?? 1e9) - (b.ord ?? 1e9) || numTri(a.num) - numTri(b.num);
-    });
-  }
-  return res.sort((a, b) => (D.dernier.get(b.uid) || 0) - (D.dernier.get(a.uid) || 0) || (b.ddep > a.ddep ? 1 : b.ddep < a.ddep ? -1 : 0) || numTri(b.num) - numTri(a.num));
+  return res;
+}
+function listeOnglet(o) {
+  const res = filtrer(baseOnglet(o), o.filtres);
+  const f = COLONNES[o.tri.col] || COLONNES.texte; const s = o.tri.asc ? 1 : -1;
+  return res.sort((a, b) => {
+    const x = f(a), y = f(b);
+    const c = o.tri.col === 'art' ? (ARTICLE_TRI(x) - ARTICLE_TRI(y) || String(x).localeCompare(String(y), 'fr', { numeric: true }))
+      : typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'fr', { numeric: true });
+    return s * c || (a.ord ?? 1e9) - (b.ord ?? 1e9) || numTri(a.num) - numTri(b.num);
+  });
 }
 
 // ================================================================ onglets
 
 function nouvelOnglet(type = 'amendements', extra = {}) {
   return {
-    id: Math.random().toString(36).slice(2), type, rubrique: 'tous', affichage: LS.get('affichage', 'liste'),
-    recherche: '', sel: [], ancre: null, tri: { col: 'texte', asc: true }, defil: 0,
+    id: Math.random().toString(36).slice(2), type, rubrique: 'encours',
+    recherche: '', sel: [], ancre: null, tri: { col: 'texte', asc: true }, defil: 0, filtres: { ...FILTRES_VIDES },
+    textes: { tri: { col: 'activite', asc: false }, nature: '', activite: '', suivis: false },
     lf: { rubrique: 'recherche', requete: '', portee: 'codes', resultats: [], article: null, choix: null, enCours: false, erreur: null, ouverts: [] },
     ...extra,
   };
 }
-let onglets = (LS.get('onglets', null) || []).filter((o) => o && o.id).map((o) => ({ ...nouvelOnglet(o.type), ...o, sel: [], defil: 0, lf: { ...nouvelOnglet().lf, ...(o.lf || {}), resultats: [], article: null, enCours: false, erreur: null } }));
+let onglets = (LS.get('onglets', null) || []).filter((o) => o && o.id).map((o) => ({ ...nouvelOnglet(o.type), ...o, sel: [], defil: 0,
+  filtres: { ...FILTRES_VIDES, ...(o.filtres || {}) }, textes: { ...nouvelOnglet().textes, ...(o.textes || {}) }, lf: { ...nouvelOnglet().lf, ...(o.lf || {}), resultats: [], article: null, enCours: false, erreur: null } }));
 if (!onglets.length) onglets = [nouvelOnglet()];
 let actif = LS.get('actif', onglets[0].id);
 if (!onglets.some((o) => o.id === actif)) actif = onglets[0].id;
+// l'app s'ouvre sur le menu des textes en cours
+{ const o0 = onglets.find((o) => o.id === actif); if (o0.type === 'amendements') { o0.rubrique = 'encours'; o0.recherche = ''; } }
 const onglet = () => onglets.find((o) => o.id === actif);
 function sauverOnglets() {
-  LS.set('onglets', onglets.map((o) => ({ id: o.id, type: o.type, rubrique: o.rubrique, affichage: o.affichage, tri: o.tri, recherche: o.recherche,
+  LS.set('onglets', onglets.map((o) => ({ id: o.id, type: o.type, rubrique: o.rubrique, tri: o.tri, recherche: o.recherche, filtres: o.filtres, textes: o.textes,
     lf: { rubrique: o.lf.rubrique, requete: o.lf.requete, portee: o.lf.portee, articleID: o.lf.article?.id || o.lf.articleID || null } })));
   LS.set('actif', actif);
 }
 function titreOnglet(o) {
   if (o.type === 'legifrance') return o.lf.article ? `Légifrance — Article ${o.lf.article.num}` : 'Légifrance';
+  if (o.rubrique === 'encours') return 'Textes en cours';
   return `Amendements — ${titreRubrique(o.rubrique)}`;
 }
 function ouvrirOnglet(type, extra = {}) {
@@ -317,7 +343,10 @@ function rendreTout() {
   rendreBarre(); rendreOnglets();
   const o = onglet();
   document.body.dataset.type = o.type;
-  if (o.type === 'legifrance') { rendreLFLaterale(); rendreLFMilieu(); rendreLFDetail(); } else { rendreLaterale(); rendreMilieu(); rendreDetail(); }
+  document.body.dataset.vue = o.type === 'amendements' && o.rubrique === 'encours' ? 'encours' : '';
+  if (o.type === 'legifrance') { rendreLFLaterale(); rendreLFMilieu(); rendreLFDetail(); }
+  else if (o.rubrique === 'encours') { rendreLaterale(); rendreTextesEnCours(); $('#detail').innerHTML = ''; }
+  else { rendreLaterale(); rendreMilieu(); rendreDetail(); }
   rendreBandeaux();
   document.title = titreOnglet(o);
 }
@@ -327,27 +356,25 @@ function rendreBarre() {
   const champ = $('#recherche');
   const focus = document.activeElement === champ;
   const lf = o.type === 'legifrance';
+  const encours = !lf && o.rubrique === 'encours';
   $('#outils').innerHTML = `
-    ${lf ? `<select id="portee" class="selecteur" aria-label="Où chercher">${Object.entries(LF.PORTEES).map(([k, [t]]) => `<option value="${k}" ${o.lf.portee === k ? 'selected' : ''}>${t}</option>`).join('')}</select>` : `
-    <div class="segments" role="group" aria-label="Affichage">
-      <button data-action="affichage" data-valeur="liste" class="${o.affichage === 'liste' ? 'actif' : ''}" aria-label="Liste" title="Liste">${icone(I.liste, 14)}</button>
-      <button data-action="affichage" data-valeur="tableau" class="${o.affichage === 'tableau' ? 'actif' : ''}" aria-label="Tableau" title="Tableau triable">${icone(I.tableau, 14)}</button>
-    </div>`}
+    ${lf ? `<select id="portee" class="selecteur" aria-label="Où chercher">${Object.entries(LF.PORTEES).map(([k, [t]]) => `<option value="${k}" ${o.lf.portee === k ? 'selected' : ''}>${t}</option>`).join('')}</select>` : ''}
     <div class="espace"></div>
+    ${encours ? '' : `<button class="outil texte" data-action="encours" title="Textes en cours à l'Assemblée">${icone(I.tableau, 16)}<span>Textes en cours</span></button>`}
     <button class="outil texte" data-action="legifrance" title="Rechercher dans Légifrance (⌥L)">${icone(I.livre, 17)}<span>Légifrance</span></button>
-    ${lf ? '' : `<button class="outil" data-action="menu-export" title="Exporter en PDF">${icone(I.pdf, 17)}</button>`}
+    ${lf || encours ? '' : `<button class="outil" data-action="menu-export" title="Exporter en PDF">${icone(I.pdf, 17)}</button>`}
     <button class="outil" data-action="actualiser" title="Actualiser">${D.chargement ? '<span class="rouage"></span>' : icone(I.refresh, 17)}</button>
     <button class="outil" data-action="reglages" title="Réglages">${icone(I.reglages, 17)}</button>`;
   if (!focus) {
     champ.value = lf ? o.lf.requete : o.recherche;
-    champ.placeholder = lf ? 'Rechercher dans Légifrance (⏎)' : 'Numéro, article, auteur, groupe…';
+    champ.placeholder = lf ? 'Rechercher dans Légifrance (⏎)' : encours ? 'Rechercher un texte, un numéro…' : 'Numéro, article, auteur, groupe…';
   }
 }
 
 function rendreOnglets() {
   $('#onglets').innerHTML = onglets.map((o) => `
     <div class="onglet ${o.id === actif ? 'actif' : ''}" data-action="onglet" data-id="${o.id}" title="${esc(titreOnglet(o))}">
-      ${o.type === 'legifrance' ? icone(I.livre, 13) : ''}<span>${esc(titreOnglet(o))}</span>
+      ${o.type === 'legifrance' ? icone(I.livre, 13) : o.rubrique === 'encours' ? icone(I.tableau, 13) : ''}<span>${esc(titreOnglet(o))}</span>
       ${onglets.length > 1 ? `<button class="fermer" data-action="fermer-onglet" data-id="${o.id}" aria-label="Fermer l'onglet">${icone(I.fermer, 10, 'currentColor', 2.4)}</button>` : ''}
     </div>`).join('') + `
     <button class="nouvel-onglet" data-action="menu-onglet" aria-label="Nouvel onglet" title="Nouvel onglet (⌥T)">${icone(I.plus, 14, 'currentColor', 2)}</button>`;
@@ -375,12 +402,14 @@ function rendreLaterale() {
         ${ic ? icone(ic, 15, 'var(--accent)') : ''}<span class="txt"><span>${esc(titre)}</span>${sous ? `<small>${esc(sous)}</small>` : ''}</span><span class="n">${nb ? nb.toLocaleString('fr-FR') : ''}</span>
       </button>
     </div>`;
-  let h = `<div class="section">Favoris</div>
+  let h = `<div class="section">Assemblée</div>
+    ${ligne('encours', 'Textes en cours', I.tableau, { nb: D.encours ? D.encours.textes.length : null })}
+    <div class="section">Favoris</div>
     ${ligne('tous', 'Tous', I.tray, { nb: D.amdts.size })}
     ${ligne('nonlus', 'Non lus', I.env, { nb: n('nonlus') })}
     ${ligne('suivis', 'Suivis', I.flag, { nb: n('suivis') })}
     ${ligne('recents', 'Dernières 24 h', I.clock, { nb: n('recents') })}
-    <div class="section">Textes</div>`;
+    <div class="section">Textes suivis</div>`;
   for (const dos of D.index?.dossiers || []) {
     const exs = dos.examens.map((e) => D.examens.get(e.uid)).filter(Boolean);
     const total = exs.reduce((s2, e) => s2 + (D.parExamen.get(e.uid) || []).length, 0);
@@ -436,23 +465,50 @@ function rendreLaterale() {
 // ================================================================ amendements : liste ou tableau (virtualisés)
 
 let courante = [];
-const HAUTEUR = { liste: 76, tableau: 28 };
+const HAUTEUR = 28;
+
+/** Menu déroulant de filtre, avec le nombre d'amendements pour chaque valeur. */
+function choixFiltre(o, base, cle, titre, valeurDe, ordre) {
+  const comptes = new Map();
+  for (const a of filtrer(base, o.filtres, cle)) { const v = valeurDe(a); comptes.set(v, (comptes.get(v) || 0) + 1); }
+  const vals = [...comptes.keys()].sort(ordre || ((x, y) => String(x).localeCompare(String(y), 'fr', { numeric: true })));
+  const v = o.filtres[cle];
+  if (v && !comptes.has(v)) vals.unshift(v);
+  return `<select class="selecteur filtre ${v ? 'actif' : ''}" data-filtre="${cle}" aria-label="${esc(titre)}">
+    <option value="">${esc(titre)}</option>${vals.map((x) => `<option value="${esc(x)}" ${x === v ? 'selected' : ''}>${esc(x)} (${(comptes.get(x) || 0).toLocaleString('fr-FR')})</option>`).join('')}</select>`;
+}
+
+function barreFiltres(o, base) {
+  const f = o.filtres;
+  const actifs = Object.values(f).some(Boolean);
+  return `<div class="filtres">
+    ${choixFiltre(o, base, 'grp', 'Groupe', (a) => a.grp || '—')}
+    ${choixFiltre(o, base, 'art', 'Article', (a) => a.art || '—', (x, y) => ARTICLE_TRI(x) - ARTICLE_TRI(y) || String(x).localeCompare(String(y), 'fr', { numeric: true }))}
+    ${choixFiltre(o, base, 'statut', 'Sort / état', (a) => statut(a) || '—')}
+    <select class="selecteur filtre ${f.depot ? 'actif' : ''}" data-filtre="depot" aria-label="Date de dépôt"><option value="">Date de dépôt</option>${Object.entries(DEPOTS).map(([k, t]) => `<option value="${k}" ${f.depot === k ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    ${Object.entries(MARQUES).map(([k, [t]]) => `<button class="puce ${f.marque === k ? 'actif' : ''}" data-action="marque" data-valeur="${k}">${t}</button>`).join('')}
+    ${actifs ? '<button class="lien" data-action="filtres-reinit">Effacer les filtres</button>' : ''}
+    <span class="espace"></span>
+    <label class="tri-par">Trier par <select class="selecteur" data-action="tri-par" aria-label="Trier par">${Object.entries(TRIS).map(([k, t]) => `<option value="${k}" ${o.tri.col === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <button class="outil" data-action="tri-sens" title="${o.tri.asc ? 'Ordre croissant' : 'Ordre décroissant'}" aria-label="Inverser l'ordre">${icone(o.tri.asc ? 'M12 19V5M6 11l6-6 6 6' : 'M12 5v14M6 13l6 6 6-6', 15)}</button>
+  </div>`;
+}
 
 function rendreMilieu() {
   const o = onglet();
+  const base = baseOnglet(o);
   courante = listeOnglet(o);
-  const h = HAUTEUR[o.affichage];
-  const tableau = o.affichage === 'tableau';
   const entete = (col, titre) => `<button data-action="trier" data-valeur="${col}" class="${o.tri.col === col ? 'tri' : ''}">${titre}${o.tri.col === col ? (o.tri.asc ? ' ▲' : ' ▼') : ''}</button>`;
-  $('#milieu').className = tableau ? 'large' : '';
+  $('#milieu').className = 'large';
   $('#milieu').innerHTML = `
     <div class="entete-liste">
-      <div><h2>${esc(titreRubrique(o.rubrique))}</h2><small>${pluriel(courante.length, 'amendement')}${o.sel.length > 1 ? ` · ${o.sel.length} sélectionnés` : ''}</small></div>
+      <div><h2>${esc(titreRubrique(o.rubrique))}</h2><small>${pluriel(courante.length, 'amendement')}${courante.length !== base.length ? ` sur ${base.length.toLocaleString('fr-FR')}` : ''}${o.sel.length > 1 ? ` · ${o.sel.length} sélectionnés` : ''}</small></div>
       <button class="outil" data-action="tout-lu" title="Tout marquer comme lu">${icone(I.envOpen, 18)}</button>
     </div>
-    ${tableau ? `<div class="ligne-tableau entete">${'<span></span>' + entete('texte', 'Texte') + entete('num', 'N°') + entete('art', 'Article') + entete('aut', 'Auteur') + entete('grp', 'Groupe') + entete('statut', 'Sort / état') + entete('ddep', 'Dépôt')}</div>` : ''}
-    <div id="defil" class="defil" tabindex="0"><div id="espaceur" style="height:${courante.length * h}px;position:relative"></div>
-      ${courante.length ? '' : `<div class="vide">${o.recherche ? 'Aucun résultat' : (D.amdts.size ? 'Aucun amendement' : (D.chargement ? 'Chargement…' : 'Aucune donnée pour le moment'))}</div>`}
+    ${barreFiltres(o, base)}
+    <div class="ligne-tableau entete">${'<span></span>' + entete('texte', 'Texte') + entete('num', 'N°') + entete('art', 'Article') + entete('aut', 'Auteur') + entete('grp', 'Groupe') + entete('statut', 'Sort / état') + entete('ddep', 'Dépôt') + entete('dex', 'Examen')}</div>
+    <div id="defil" class="defil" tabindex="0"><div id="espaceur" style="height:${courante.length * HAUTEUR}px;position:relative"></div>
+      ${courante.length ? '' : `<div class="vide">${o.recherche || Object.values(o.filtres).some(Boolean) ? 'Aucun amendement ne correspond' : (D.amdts.size ? 'Aucun amendement' : (D.chargement ? 'Chargement…' : 'Aucune donnée pour le moment'))}</div>`}
     </div>`;
   const defil = $('#defil');
   defil.scrollTop = o.defil || 0;
@@ -461,37 +517,147 @@ function rendreMilieu() {
 }
 
 function rendreLignes() {
-  const o = onglet(); const defil = $('#defil'); if (!defil) return;
-  const h = HAUTEUR[o.affichage];
+  const o = onglet(); const defil = $('#defil'); if (!defil || o.rubrique === 'encours') return;
+  const h = HAUTEUR;
   const debut = Math.max(0, Math.floor(defil.scrollTop / h) - 8);
   const fin = Math.min(courante.length, Math.ceil((defil.scrollTop + defil.clientHeight) / h) + 8);
   const sel = new Set(o.sel);
   let html = '';
   for (let i = debut; i < fin; i++) {
     const a = courante[i]; const choisi = sel.has(a.uid); const nl = estNonLu(a.uid); const suivi = etatLocal.suivis.has(a.uid);
-    const top = `top:${i * h}px;height:${h}px`;
-    if (o.affichage === 'tableau') {
-      html += `<div class="ligne-tableau ${choisi ? 'choisi' : ''} ${i % 2 ? 'impaire' : ''}" style="${top}" data-action="choisir" data-uid="${a.uid}" data-i="${i}">
-        <span class="marques">${nl ? '<i class="point"></i>' : ''}${suivi ? '<i class="drapeau"></i>' : ''}${D.precedents.has(a.uid) ? `<i class="redepot" title="Déjà déposé à une étape antérieure">${icone(I.versions, 10, 'currentColor', 2.6)}</i>` : ''}</span>
-        <span title="${esc(a.texteLib)}">${esc(a.texteLib)}</span><span class="${nl ? 'gras' : ''}">${esc(a.num)}</span>
-        <span title="${esc(a.art)}">${esc(a.art)}</span><span title="${esc(a.aut)}">${esc(a.aut)}</span>
-        <span class="sec" title="${esc(a.grp)}">${esc(a.grp)}</span><span>${etiquette(statut(a))}</span><span class="sec">${jourCourt(a.ddep)}</span></div>`;
-    } else {
-      const sous = [a.grp, a.organe, a.dossierNom].filter(Boolean).join(' · ');
-      const date = a.sort && a.dex ? a.dex : a.ddep;
-      html += `<div class="ligne ${choisi ? 'choisi' : ''}" style="${top}" data-action="choisir" data-uid="${a.uid}" data-i="${i}">
-        <div class="marques">${nl ? '<i class="point"></i>' : '<i></i>'}${suivi ? '<i class="drapeau"></i>' : ''}${D.precedents.has(a.uid) ? `<i class="redepot" title="Déjà déposé à une étape antérieure">${icone(I.versions, 10, 'currentColor', 2.6)}</i>` : ''}</div>
-        ${pastille(a)}
-        <div class="corps">
-          <div class="l1"><b class="${nl ? 'gras' : ''}">${esc(a.aut || 'Auteur inconnu')}</b><span class="date">${jourCourt(date)}</span></div>
-          <div class="l2 ${nl ? 'gras' : ''}">n° ${esc(a.num)} · ${esc(a.art)}</div>
-          <div class="l3"><span>${esc(sous)}</span>${etiquette(statut(a))}</div>
-        </div></div>`;
-    }
+    html += `<div class="ligne-tableau ${choisi ? 'choisi' : ''} ${i % 2 ? 'impaire' : ''}" style="top:${i * h}px;height:${h}px" data-action="choisir" data-uid="${a.uid}" data-i="${i}">
+      <span class="marques">${nl ? '<i class="point"></i>' : ''}${suivi ? '<i class="drapeau"></i>' : ''}${D.precedents.has(a.uid) ? `<i class="redepot" title="Déjà déposé à une étape antérieure">${icone(I.versions, 10, 'currentColor', 2.6)}</i>` : ''}</span>
+      <span title="${esc(a.texteLib)}">${esc(a.texteLib)}</span><span class="${nl ? 'gras' : ''}">${esc(a.num)}</span>
+      <span title="${esc(a.art)}">${esc(a.art)}</span><span title="${esc(a.aut)}">${esc(a.aut)}</span>
+      <span class="sec" title="${esc(a.grp)}">${esc(a.grp)}</span><span>${etiquette(statut(a))}</span><span class="sec">${jourCourt(a.ddep)}</span><span class="sec">${a.dex ? jourCourt(a.dex) : ''}</span></div>`;
   }
   const esp = $('#espaceur');
   esp.style.height = `${courante.length * h}px`;
   esp.innerHTML = html;
+}
+
+// ================================================================ textes en cours (tous les textes de l'Assemblée)
+
+const attentes = LS.get('suivi.attente', {});   // uid -> { ajout: bool, ts } : changement envoyé, collecte pas encore passée
+function etatSuiviTexte(t) {
+  const dansIndex = !!D.index?.dossiers.some((d) => d.uid === t.uid);
+  const att = attentes[t.uid];
+  if (att && Date.now() - att.ts < 6 * 3600e3 && att.ajout !== dansIndex) return { suivi: att.ajout, attente: true };
+  if (att) { delete attentes[t.uid]; LS.set('suivi.attente', attentes); }
+  return { suivi: dansIndex || (t.suivi && !att), attente: false };
+}
+function etapeTexte(t) {
+  const exs = (t.examens || []).filter((e) => e.j30 > 0);
+  if (!exs.length) return { libelle: t.total ? 'Pas de dépôt depuis 30 jours' : '—', ordre: 0 };
+  const cle = (e) => rangLecture(e.lecture) * 10 + (/séance/i.test(e.organe) ? 2 : 0);
+  const e = exs.sort((x, y) => cle(y) - cle(x) || y.j30 - x.j30)[0];
+  const partie = (String(e.texte).match(/Partie\s+([IVX]+)/) || [])[1];
+  const lieu = /séance/i.test(e.organe) ? 'Séance' : `Commission (${e.organe})`;
+  return { libelle: [lectureCourte(e.lecture), partie ? 'partie ' + partie : '', lieu].filter(Boolean).join(' · '), ordre: cle(e), autres: exs.length - 1 };
+}
+function nomCourt(titre) {
+  return titre.replace(/^Projet de loi de financement de la sécurité sociale pour/i, 'PLFSS').replace(/^Projet de loi de finances rectificative pour/i, 'PLFR')
+    .replace(/^Projet de loi de finances pour/i, 'PLF').replace(/^Projet de loi de financement rectificative de la sécurité sociale pour/i, 'PLFRSS');
+}
+const COLONNES_TEXTES = {
+  titre: (t) => t.titre, nature: (t) => t.nature || '', etape: (t) => t.etape.ordre, j1: (t) => t.j1, j7: (t) => t.j7, j30: (t) => t.j30,
+  adisc: (t) => t.a_discuter, total: (t) => t.total, activite: (t) => t.j1 * 1e8 + t.j7 * 1e4 + t.j30,
+};
+function textesFiltres(o) {
+  const st = o.textes;
+  let ts = (D.encours?.textes || []).map((t) => ({ ...t, ...etatSuiviTexte(t), etape: etapeTexte(t) }));
+  const q = (o.recherche || '').trim().toLowerCase();
+  if (q) ts = ts.filter((t) => t.titre.toLowerCase().includes(q) || t.numeros.some((n) => n === q.replace(/\D/g, '')) || (t.nature || '').toLowerCase().includes(q));
+  if (st.nature) ts = ts.filter((t) => (t.nature || 'Autre') === st.nature);
+  if (st.activite) ts = ts.filter((t) => t['j' + st.activite] > 0);
+  if (st.suivis) ts = ts.filter((t) => t.suivi);
+  const f = COLONNES_TEXTES[st.tri.col] || COLONNES_TEXTES.activite; const s = st.tri.asc ? 1 : -1;
+  return ts.sort((a, b) => { const x = f(a), y = f(b); return s * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'fr')) || b.j30 - a.j30; });
+}
+let textesCourants = [];
+function rendreTextesEnCours() {
+  const o = onglet(); const st = o.textes;
+  textesCourants = textesFiltres(o);
+  const tous = D.encours?.textes || [];
+  const natures = [...new Set(tous.map((t) => t.nature || 'Autre'))].sort();
+  const entete = (col, titre, cls = '') => `<button data-action="trier-textes" data-valeur="${col}" class="${cls} ${st.tri.col === col ? 'tri' : ''}">${titre}${st.tri.col === col ? (st.tri.asc ? ' ▲' : ' ▼') : ''}</button>`;
+  const n = (x) => x ? x.toLocaleString('fr-FR') : '<span class="ter">—</span>';
+  const maj = D.encours?.maj ? new Date(D.encours.maj) : null;
+  $('#milieu').className = 'large';
+  $('#milieu').innerHTML = `
+    <div class="entete-liste">
+      <div><h2>Textes en cours</h2><small>${pluriel(textesCourants.length, 'texte')}${textesCourants.length !== tous.length ? ` sur ${tous.length}` : ''} · amendements déposés depuis 30 jours à l'Assemblée${maj ? ` · relevé ${dateRelative(maj)}${memeJour(maj, new Date()) ? '' : ' ' + heure(maj)}` : ''}</small></div>
+    </div>
+    <div class="filtres">
+      <select class="selecteur filtre ${st.nature ? 'actif' : ''}" data-filtre-textes="nature" aria-label="Nature"><option value="">Nature</option>${natures.map((x) => `<option ${x === st.nature ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+      <select class="selecteur filtre ${st.activite ? 'actif' : ''}" data-filtre-textes="activite" aria-label="Activité"><option value="">Activité : 30 jours</option><option value="7" ${st.activite === '7' ? 'selected' : ''}>Dépôts depuis 7 jours</option><option value="1" ${st.activite === '1' ? 'selected' : ''}>Dépôts aujourd'hui</option></select>
+      <button class="puce ${st.suivis ? 'actif' : ''}" data-action="textes-suivis">Textes suivis</button>
+      <span class="espace"></span>
+      <span class="aide">Clic sur un texte suivi : ses amendements · sur un autre texte : le suivre</span>
+    </div>
+    <div class="ligne-texte entete">
+      <span></span>${entete('titre', 'Texte')}${entete('etape', 'Étape la plus récente')}${entete('j1', "Aujourd'hui", 'num')}${entete('j7', '7 jours', 'num')}${entete('j30', '30 jours', 'num')}${entete('adisc', 'À discuter', 'num')}${entete('total', 'Total', 'num')}<span></span>
+    </div>
+    <div class="defil">${textesCourants.map((t, i) => `
+      <div class="ligne-texte ${i % 2 ? 'impaire' : ''} ${t.suivi ? 'suivi' : ''}" data-action="texte" data-uid="${esc(t.uid)}">
+        <button class="etoile ${t.suivi ? 'actif' : ''}" data-action="texte-suivre" data-uid="${esc(t.uid)}" title="${t.suivi ? 'Ne plus suivre' : 'Suivre ce texte'}" aria-label="${t.suivi ? 'Ne plus suivre' : 'Suivre ce texte'}">${icone(I.etoile, 15, 'currentColor', 1.8)}</button>
+        <span class="titre-texte"><b title="${esc(t.titre)}">${esc(t.titre)}</b><small>${esc([t.nature, t.numeros.length ? 'n° ' + t.numeros.join(', ') : '', t.depot ? 'déposé le ' + jourLong(t.depot) : ''].filter(Boolean).join(' · '))}</small></span>
+        <span class="etape-texte"><span title="${esc(t.etape.libelle)}">${esc(t.etape.libelle)}</span>${t.etape.autres ? `<small>+ ${pluriel(t.etape.autres, 'autre étape')} avec des dépôts</small>` : ''}</span>
+        <span class="num ${t.j1 ? 'fort' : ''}">${n(t.j1)}</span><span class="num">${n(t.j7)}</span><span class="num">${n(t.j30)}</span><span class="num">${n(t.a_discuter)}</span><span class="num sec">${n(t.total)}</span>
+        <span class="etat-texte">${t.attente ? `<span class="etiquette orange" title="Changement enregistré : il sera pris en compte à la prochaine collecte">${t.suivi ? 'Ajout en cours' : 'Retrait en cours'}</span>` : (t.suivi ? icone(I.chevron, 11, 'var(--ter)', 2.6) : '')}</span>
+      </div>`).join('') || `<div class="vide">${D.encours ? 'Aucun texte ne correspond' : (D.chargement ? 'Chargement…' : 'Liste pas encore disponible : elle apparaît après la prochaine collecte.')}</div>`}
+    </div>`;
+}
+
+function ouvrirTexte(uid) {
+  const t = textesCourants.find((x) => x.uid === uid); if (!t) return;
+  if (!t.suivi) { confirmerSuivi(t, true); return; }
+  if (!D.index?.dossiers.some((d) => d.uid === uid)) {
+    exportEnCours = { fini: true, html: `« ${esc(nomCourt(t.titre))} » est suivi : ses amendements apparaîtront après la collecte en cours (quelques minutes, davantage pour un gros texte).` };
+    rendreBandeaux(); return;
+  }
+  const o = onglet(); o.rubrique = 'dossier:' + uid; o.sel = []; o.defil = 0; o.recherche = '';
+  sauverOnglets(); rendreTout();
+}
+
+function confirmerSuivi(t, ajouter) {
+  $('#voile')?.remove();
+  const fond = document.createElement('div');
+  fond.className = 'voile'; fond.id = 'voile';
+  const jeton = LS.get('github.jeton', '');
+  fond.innerHTML = `<div class="feuille petite" role="dialog" aria-label="${ajouter ? 'Suivre' : 'Ne plus suivre'}">
+    <div class="feuille-entete"><h2>${ajouter ? 'Suivre ce texte ?' : 'Ne plus suivre ce texte ?'}</h2><button class="outil" data-action="fermer-reglages" aria-label="Fermer">${icone(I.fermer, 16)}</button></div>
+    <div class="feuille-corps"><section>
+      <p><b>${esc(t.titre)}</b><br><span class="sec petit">${esc([t.nature, t.numeros.length ? 'n° ' + t.numeros.join(', ') : ''].filter(Boolean).join(' · '))}${t.total ? ` · ${pluriel(t.total, 'amendement')}` : ''}</span></p>
+      <p class="aide">${ajouter
+        ? `Le texte est ajouté à vos textes suivis : ses amendements sont collectés toutes les 15 minutes et les alertes Telegram s'appliquent. Une collecte est lancée tout de suite ; comptez quelques minutes${t.total > 2000 ? ', voire une demi-heure pour un texte de cette taille' : ''}.`
+        : 'Le texte disparaît de vos textes suivis à la prochaine collecte. Les amendements déjà collectés ne sont plus affichés, et il n’y a plus d’alertes Telegram pour ce texte.'}</p>
+      ${jeton ? '' : '<p class="aide attention">Il faut un jeton GitHub (Réglages › Dépôt GitHub) pour modifier les textes suivis.</p>'}
+    </section></div>
+    <div class="feuille-pied"><span id="r-message" class="aide"></span><button class="bouton secondaire" data-action="fermer-reglages">Annuler</button>
+      ${jeton ? `<button class="bouton" data-action="confirmer-suivi" data-uid="${esc(t.uid)}" data-ajout="${ajouter ? 1 : 0}">${ajouter ? 'Suivre' : 'Ne plus suivre'}</button>` : '<button class="bouton" data-action="reglages">Ouvrir les Réglages</button>'}</div>
+  </div>`;
+  document.body.appendChild(fond);
+}
+
+async function modifierSuivi(uid, ajouter) {
+  const t = (D.encours?.textes || []).find((x) => x.uid === uid);
+  const msg = $('#r-message');
+  try {
+    msg.textContent = 'Enregistrement sur GitHub…';
+    const actuel = await api(`contents/config.json?ref=${R.branche}`);
+    const cfg = JSON.parse(decodeURIComponent(escape(atob(actuel.content.replace(/\n/g, '')))));
+    cfg.dossiers = cfg.dossiers || [];
+    if (ajouter && !cfg.dossiers.some((d) => d.uid === uid)) cfg.dossiers.push({ uid, nom: nomCourt(t ? t.titre : uid) });
+    if (!ajouter) cfg.dossiers = cfg.dossiers.filter((d) => d.uid !== uid);
+    const contenu = JSON.stringify(cfg, null, 2) + '\n';
+    await api('contents/config.json', { method: 'PUT', body: JSON.stringify({ message: `${ajouter ? 'Suivre' : 'Ne plus suivre'} : ${t ? nomCourt(t.titre) : uid} (depuis l'app web)`, content: btoa(unescape(encodeURIComponent(contenu))), sha: actuel.sha, branch: R.branche }) });
+    attentes[uid] = { ajout: ajouter, ts: Date.now() }; LS.set('suivi.attente', attentes);
+    await api('actions/workflows/collecte.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: R.branche }) }).catch(() => null);
+    $('#voile')?.remove();
+    exportEnCours = { fini: true, html: ajouter ? 'Texte ajouté. Une collecte est lancée : ses amendements arrivent dans quelques minutes.' : 'Texte retiré. Il disparaîtra après la prochaine collecte.' };
+    rendreTout();
+  } catch (e) { msg.textContent = e.message; }
 }
 
 // ================================================================ amendements : volet de lecture
@@ -555,11 +721,11 @@ function historiqueDepot(a) {
 
 function allerA(uid) {
   const a = D.amdts.get(uid); const o = onglet(); if (!a) return;
-  o.rubrique = 'examen:' + a.examen; o.recherche = ''; o.sel = [uid]; o.defil = 0;
+  o.rubrique = 'examen:' + a.examen; o.recherche = ''; o.filtres = { ...FILTRES_VIDES }; o.sel = [uid]; o.defil = 0;
   marquerLu(uid); sauverOnglets(); rendreTout();
   const i = courante.findIndex((x) => x.uid === uid);
   const defil = $('#defil');
-  if (i >= 0 && defil) { defil.scrollTop = Math.max(0, i * HAUTEUR[o.affichage] - defil.clientHeight / 3); rendreLignes(); }
+  if (i >= 0 && defil) { defil.scrollTop = Math.max(0, i * HAUTEUR - defil.clientHeight / 3); rendreLignes(); }
 }
 
 function avecLiens(texte) {
@@ -949,10 +1115,10 @@ function notifier(evts, anciens) {
 // ================================================================ événements
 
 function choisir(o, uid, i, e) {
-  if (o.affichage === 'tableau' && (e.metaKey || e.ctrlKey)) {
+  if (e.metaKey || e.ctrlKey) {
     o.sel = o.sel.includes(uid) ? o.sel.filter((u) => u !== uid) : [...o.sel, uid];
     o.ancre = i;
-  } else if (o.affichage === 'tableau' && e.shiftKey && o.ancre !== null) {
+  } else if (e.shiftKey && o.ancre !== null) {
     const [a, b] = [Math.min(o.ancre, i), Math.max(o.ancre, i)];
     o.sel = courante.slice(a, b + 1).map((x) => x.uid);
   } else {
@@ -960,7 +1126,8 @@ function choisir(o, uid, i, e) {
   }
   if (o.sel.length === 1) marquerLu(uid);
   rendreLignes(); rendreDetail(); rendreLaterale();
-  const sous = $('#milieu small'); if (sous) sous.textContent = `${pluriel(courante.length, 'amendement')}${o.sel.length > 1 ? ` · ${o.sel.length} sélectionnés` : ''}`;
+  const sous = $('#milieu small'); const n = baseOnglet(o).length;
+  if (sous) sous.textContent = `${pluriel(courante.length, 'amendement')}${courante.length !== n ? ` sur ${n.toLocaleString('fr-FR')}` : ''}${o.sel.length > 1 ? ` · ${o.sel.length} sélectionnés` : ''}`;
 }
 
 document.addEventListener('click', (e) => {
@@ -974,16 +1141,24 @@ document.addEventListener('click', (e) => {
     case 'menu-onglet': { const r = el.getBoundingClientRect(); menu(r.left, r.bottom + 4, [
       { titre: 'Nouvel onglet Amendements', action: () => ouvrirOnglet('amendements') },
       { titre: 'Nouvel onglet Légifrance', action: () => ouvrirLegifrance() }]); break; }
-    case 'affichage': o.affichage = el.dataset.valeur; LS.set('affichage', o.affichage); o.defil = 0; sauverOnglets(); rendreTout(); break;
+    case 'encours': o.rubrique = 'encours'; o.recherche = ''; o.sel = []; sauverOnglets(); rendreTout(); break;
+    case 'texte': if (!e.target.closest('.etoile')) ouvrirTexte(el.dataset.uid); break;
+    case 'texte-suivre': { e.stopPropagation(); const t = textesCourants.find((x) => x.uid === el.dataset.uid); if (t) confirmerSuivi(t, !t.suivi); break; }
+    case 'confirmer-suivi': el.disabled = true; modifierSuivi(el.dataset.uid, el.dataset.ajout === '1'); break;
+    case 'trier-textes': { const c = el.dataset.valeur; const st = o.textes; st.tri = { col: c, asc: st.tri.col === c ? !st.tri.asc : ['titre', 'nature'].includes(c) }; sauverOnglets(); rendreTextesEnCours(); break; }
+    case 'textes-suivis': o.textes.suivis = !o.textes.suivis; sauverOnglets(); rendreTextesEnCours(); break;
+    case 'marque': o.filtres.marque = o.filtres.marque === el.dataset.valeur ? '' : el.dataset.valeur; o.defil = 0; o.sel = []; sauverOnglets(); rendreMilieu(); rendreDetail(); break;
+    case 'filtres-reinit': o.filtres = { ...FILTRES_VIDES }; o.defil = 0; sauverOnglets(); rendreMilieu(); break;
+    case 'tri-sens': o.tri = { ...o.tri, asc: !o.tri.asc }; sauverOnglets(); rendreMilieu(); break;
     case 'replier': replis[el.dataset.cle] = el.getAttribute('aria-label') === 'Replier'; LS.set('replis', replis); rendreLaterale(); break;
-    case 'rubrique': o.rubrique = el.dataset.valeur; o.sel = []; o.defil = 0; sauverOnglets(); rendreTout(); break;
+    case 'rubrique': if (o.rubrique !== el.dataset.valeur) o.filtres = { ...FILTRES_VIDES }; o.rubrique = el.dataset.valeur; o.sel = []; o.defil = 0; sauverOnglets(); rendreTout(); break;
     case 'choisir': choisir(o, el.dataset.uid, Number(el.dataset.i), e); break;
     case 'trier': { const c = el.dataset.valeur; o.tri = { col: c, asc: o.tri.col === c ? !o.tri.asc : true }; sauverOnglets(); rendreMilieu(); break; }
     case 'tout-lu': marquerLu(courante.map((a) => a.uid)); rendreTout(); break;
     case 'suivre': basculerSuivi(o.sel); rendreLignes(); rendreDetail(); rendreLaterale(); break;
     case 'basculer-lu': marquerLu(o.sel, !estNonLu(o.sel[0])); rendreLignes(); rendreDetail(); rendreLaterale(); break;
     case 'actualiser': actualiser(); break;
-    case 'reglages': ouvrirReglages(); break;
+    case 'reglages': $('#voile')?.remove(); ouvrirReglages(); break;
     case 'fermer-reglages': $('#voile')?.remove(); break;
     case 'enregistrer-reglages': enregistrerReglages(); break;
     case 'fermer-erreur': D.erreur = null; rendreBandeaux(); break;
@@ -1031,8 +1206,18 @@ document.addEventListener('click', (e) => {
 document.addEventListener('contextmenu', (e) => {
   const lig = e.target.closest('[data-action="choisir"]');
   const rub = e.target.closest('[data-menu="liasse"]');
+  const txt = e.target.closest('[data-action="texte"]');
   const o = onglet();
-  if (rub) {
+  if (txt) {
+    e.preventDefault();
+    const t = textesCourants.find((x) => x.uid === txt.dataset.uid); if (!t) return;
+    menu(e.clientX, e.clientY, [
+      { titre: 'Voir les amendements', inactif: !t.suivi, action: () => ouvrirTexte(t.uid) },
+      { titre: t.suivi ? 'Ne plus suivre ce texte' : 'Suivre ce texte', action: () => confirmerSuivi(t, !t.suivi) },
+      '-',
+      { titre: "Ouvrir le dossier sur le site de l'Assemblée", action: () => window.open(`https://www.assemblee-nationale.fr/dyn/17/dossiers/${t.uid}`, '_blank', 'noopener') },
+    ]);
+  } else if (rub) {
     e.preventDefault();
     const liste = selectionRubrique(rub.dataset.valeur);
     menu(e.clientX, e.clientY, [{ titre: `Exporter la liasse en PDF (${liste.length.toLocaleString('fr-FR')})`,
@@ -1057,7 +1242,7 @@ document.addEventListener('input', (e) => {
   const o = onglet();
   if (e.target.id === 'recherche') {
     if (o.type === 'legifrance') o.lf.requete = e.target.value;
-    else { o.recherche = e.target.value; o.defil = 0; rendreMilieu(); }
+    else { o.recherche = e.target.value; o.defil = 0; if (o.rubrique === 'encours') rendreTextesEnCours(); else rendreMilieu(); }
   } else if (e.target.id === 'filtre-codes') {
     o.lf.filtreCodes = e.target.value; const pos = e.target.selectionStart;
     rendreLFLaterale(); const c = $('#filtre-codes'); c.focus(); c.setSelectionRange(pos, pos);
@@ -1072,6 +1257,9 @@ document.addEventListener('change', (e) => {
   const o = onglet();
   if (e.target.id === 'portee') { o.lf.portee = e.target.value; sauverOnglets(); if (o.lf.requete) lfRechercher(); }
   if (e.target.dataset.action === 'lf-version') lfOuvrirArticle(o, LF.article(e.target.value));
+  if (e.target.dataset.filtre) { o.filtres[e.target.dataset.filtre] = e.target.value; o.defil = 0; o.sel = []; sauverOnglets(); rendreMilieu(); rendreDetail(); }
+  if (e.target.dataset.action === 'tri-par') { o.tri = { col: e.target.value, asc: !['ddep', 'dex'].includes(e.target.value) }; sauverOnglets(); rendreMilieu(); }
+  if (e.target.dataset.filtreTextes) { o.textes[e.target.dataset.filtreTextes] = e.target.value; sauverOnglets(); rendreTextesEnCours(); }
 });
 
 document.addEventListener('keydown', (e) => {
@@ -1083,13 +1271,13 @@ document.addEventListener('keydown', (e) => {
   if (mod && e.code === 'KeyL') { e.preventDefault(); ouvrirLegifrance(); return; }
   if (mod && e.code === 'KeyW' && onglets.length > 1) { e.preventDefault(); fermerOnglet(actif); return; }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); $('#recherche').focus(); return; }
-  if (o.type === 'amendements' && ['ArrowDown', 'ArrowUp'].includes(e.key) && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+  if (o.type === 'amendements' && o.rubrique !== 'encours' && ['ArrowDown', 'ArrowUp'].includes(e.key) && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
     e.preventDefault();
     const i = Math.max(0, courante.findIndex((a) => a.uid === o.sel[o.sel.length - 1]));
     const j = Math.min(courante.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1) * (o.sel.length ? 1 : 0)));
     if (!courante[j]) return;
     choisir(o, courante[j].uid, j, {});
-    const defil = $('#defil'); const h = HAUTEUR[o.affichage];
+    const defil = $('#defil'); const h = HAUTEUR;
     if (j * h < defil.scrollTop) defil.scrollTop = j * h;
     else if ((j + 1) * h > defil.scrollTop + defil.clientHeight) defil.scrollTop = (j + 1) * h - defil.clientHeight;
   }

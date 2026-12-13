@@ -589,6 +589,12 @@ class Collecte:
         except Exception as e:  # non bloquant
             journal(f"Rapprochements non calculés : {type(e).__name__} : {e}")
 
+        # tous les textes de l'Assemblée qui reçoivent des amendements (menu « Textes en cours »)
+        try:
+            recenser_textes(self.client, self.config, self.horodatage)
+        except Exception as e:  # non bloquant
+            journal(f"Textes en cours non recensés : {type(e).__name__} : {e}")
+
         # historique des changements (le plus récent en premier)
         hist = lire_json(DONNEES / "changements.json", {"evenements": []})
         hist["evenements"] = (list(reversed(self.evenements)) + hist.get("evenements", []))[:MAX_EVENEMENTS]
@@ -602,6 +608,130 @@ class Collecte:
         ecrire_json(DONNEES / "index.json", index)
         journal(f"Terminé : {len(self.evenements)} changement(s), {self.client.requetes} requêtes")
         return self.evenements
+
+
+# --------------------------------------------------------------------------- textes en cours
+
+FENETRES = {"j1": 1, "j7": 7, "j30": 30}   # dépôts récents comptés sur ces fenêtres (jours)
+PREFIXES_DOCUMENT = ("PRJL", "PION", "PNRE")
+
+
+def numero_examen(examen):
+    """'EXANR5L17PO838901BTC3479P0D1' -> '3479' (numéro du texte examiné)."""
+    m = re.search(r"B(?:TC)?(\d+)P\d+D\d+$", examen)
+    return str(int(m.group(1))) if m else ""
+
+
+def fenetre(jours):
+    """Intervalle de dates au format du site : '14/11/2026 au 13/12/2026' (heure de Paris)."""
+    try:
+        from zoneinfo import ZoneInfo
+        auj = dt.datetime.now(ZoneInfo("Europe/Paris")).date()
+    except Exception:  # pragma: no cover
+        auj = dt.date.today()
+    debut = auj - dt.timedelta(days=jours - 1)
+    return f"{debut:%d/%m/%Y} au {auj:%d/%m/%Y}"
+
+
+def recenser_textes(client, config, maj, forcer_liste=False):
+    """Tous les textes de l'Assemblée ayant reçu des amendements dans les 30 derniers jours.
+
+    Écrit data/textes_en_cours.json. Coût : 5 requêtes de compteurs, plus la liste des
+    dossiers (une page) quand elle a plus de 6 h, et une fiche par texte jamais vu."""
+    chemin = DONNEES / "textes_en_cours.json"
+    ancien = lire_json(chemin, {"textes": []})
+    connus = {t["uid"]: t for t in ancien.get("textes", [])}
+
+    recents = {k: client.facets(date_depot=fenetre(j)).get("examen", {}) for k, j in FENETRES.items()}
+    if not recents["j30"]:
+        return
+    tous = client.facets().get("examen", {})
+    a_discuter = client.facets(etat="A discuter").get("examen", {})
+
+    # numéro de texte -> dossier législatif (liste des dossiers du formulaire de recherche)
+    liste = lire_json(DONNEES / "dossiers_disponibles.json", [])
+    age = time.time() - (DONNEES / "dossiers_disponibles.json").stat().st_mtime if liste else 1e9
+    def table(lst):
+        t = {}
+        for d in lst:
+            m = re.search(r"\(Textes : ([^)]*)\)\s*$", d["libelle"])
+            for n in (m.group(1).split(",") if m else []):
+                t.setdefault(n.strip(), d)
+        return t
+    par_numero = table(liste)
+    inconnus = any(numero_examen(e) not in par_numero for e in recents["j30"])
+    if forcer_liste or age > 6 * 3600 or inconnus:
+        try:
+            liste = client.dossiers_disponibles()
+            if liste:
+                ecrire_json(DONNEES / "dossiers_disponibles.json", liste)
+                par_numero = table(liste)
+        except Exception as e:  # non bloquant
+            journal(f"Liste des dossiers non actualisée : {e}")
+
+    suivis = {d["uid"] for d in config.get("dossiers", [])}
+    nb = lambda d, e: libelle_examen(d[e])["total"] if e in d else 0
+    textes = {}
+    for examen, lib in recents["j30"].items():
+        d = par_numero.get(numero_examen(examen))
+        if not d:
+            continue
+        info = libelle_examen(lib)
+        m = re.search(r"\(Textes : ([^)]*)\)\s*$", d["libelle"])
+        t = textes.setdefault(d["uid"], {
+            "uid": d["uid"], "titre": d["libelle"][: m.start()].strip() if m else d["libelle"],
+            "numeros": [n.strip() for n in m.group(1).split(",")] if m else [],
+            "suivi": d["uid"] in suivis, "j1": 0, "j7": 0, "j30": 0, "a_discuter": 0, "total": 0, "examens": []})
+        ex = {"uid": examen, "lecture": info["lecture"], "texte": info["texte"], "organe": info["organe"],
+              "j1": nb(recents["j1"], examen), "j7": nb(recents["j7"], examen), "j30": info["total"],
+              "a_discuter": nb(a_discuter, examen), "total": nb(tous, examen)}
+        t["examens"].append(ex)
+        for k in ("j1", "j7", "j30", "a_discuter", "total"):
+            t[k] += ex[k]
+
+    # textes suivis sans dépôt récent : toujours présents dans le menu
+    par_uid = {d["uid"]: d for d in liste}
+    for dos in config.get("dossiers", []):
+        if dos["uid"] in textes:
+            continue
+        d = par_uid.get(dos["uid"], {"libelle": dos.get("nom", dos["uid"])})
+        m = re.search(r"\(Textes : ([^)]*)\)\s*$", d["libelle"])
+        textes[dos["uid"]] = {"uid": dos["uid"], "titre": d["libelle"][: m.start()].strip() if m else d["libelle"],
+                              "numeros": [n.strip() for n in m.group(1).split(",")] if m else [], "suivi": True,
+                              "j1": 0, "j7": 0, "j30": 0, "a_discuter": 0, "total": 0, "examens": []}
+
+    # total et « à discuter » sur l'ensemble du texte, toutes lectures et étapes confondues
+    for t in textes.values():
+        t["total"] = t["a_discuter"] = 0
+    for examen, lib in tous.items():
+        d = par_numero.get(numero_examen(examen))
+        if d and d["uid"] in textes:
+            textes[d["uid"]]["total"] += libelle_examen(lib)["total"]
+            textes[d["uid"]]["a_discuter"] += nb(a_discuter, examen)
+
+    # nature et date de dépôt du texte initial : une fiche par texte, gardée d'un passage à l'autre
+    for t in textes.values():
+        c = connus.get(t["uid"], {})
+        if c.get("nature") is not None:
+            t["nature"], t["depot"] = c["nature"], c.get("depot", "")
+            continue
+        t["nature"], t["depot"] = "", ""
+        if re.match(r"projet de loi", t["titre"], re.I):
+            t["nature"] = "Projet de loi"
+        for prefixe in PREFIXES_DOCUMENT:
+            if not t["numeros"]:
+                break
+            try:
+                doc = json.loads(client.get(f"/dyn/opendata/{prefixe}ANR5L{client.leg}B{int(t['numeros'][0]):04d}.json", xhr=False))
+                t["nature"] = (((doc.get("classification") or {}).get("type") or {}).get("libelle")) or t["nature"]
+                t["depot"] = (((doc.get("cycleDeVie") or {}).get("chrono") or {}).get("dateDepot") or "")[:10]
+                break
+            except Exception:
+                continue
+
+    ecrire_json(chemin, {"maj": maj, "fenetre_jours": 30,
+                         "textes": sorted(textes.values(), key=lambda t: (-t["j1"], -t["j7"], -t["j30"]))})
+    journal(f"Textes en cours : {len(textes)}")
 
 
 # --------------------------------------------------------------------------- Telegram

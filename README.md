@@ -70,8 +70,14 @@ Ouvre l'adresse de l'app dans Safari, puis **Fichier › Ajouter au Dock…**. L
 - **Amendements redéposés** : la collecte compare le texte de chaque amendement à ceux des étapes précédentes (même auteur, ou même groupe avec un texte quasi identique).
   - Dans le volet de lecture, la rubrique « Historique du dépôt » indique « Déjà déposé » (version antérieure) ou « Redéposé » (version ultérieure), avec le taux de ressemblance. Un clic ouvre l'autre amendement.
   - Le filtre « Déjà déposés avant » liste tous les amendements de séance qui reprennent un amendement de commission.
-- **Liste ou tableau** : le sélecteur en haut à gauche permet de passer de l'un à l'autre.
-  - Le tableau se trie en cliquant sur les en-têtes. Par défaut, il est trié par texte puis dans l'ordre de passage de la liasse.
+- **Textes en cours** : l'app s'ouvre sur ce tableau, qui liste tous les textes de l'Assemblée ayant reçu des amendements depuis 30 jours, suivis ou non.
+  - Pour chaque texte : nature, numéros, étape la plus récente, amendements déposés aujourd'hui, sur 7 et 30 jours, à discuter, total.
+  - Tri en cliquant sur les en-têtes ; filtres par nature, par activité et « Textes suivis ».
+  - Clic sur un texte suivi : ses amendements. Clic sur un autre texte (ou sur l'étoile) : le suivre. L'app modifie `config.json` et lance une collecte, ce qui demande le jeton GitHub.
+  - La liste est relevée à chaque collecte (5 requêtes de plus, quelques secondes).
+- **Tableau des amendements** : chaque texte, lecture ou étape s'affiche en tableau.
+  - Filtres : groupe, article, sort ou état, date de dépôt, non lus, suivis, déjà déposés avant. Chaque choix indique le nombre d'amendements concernés.
+  - Tri : menu « Trier par » (ordre de la liasse, numéro, article, auteur, groupe, sort, date de dépôt ou d'examen) et bouton d'inversion, ou clic sur les en-têtes.
   - Pour sélectionner plusieurs lignes : **⌘-clic** pour en ajouter une, **⇧-clic** pour une plage.
 - **Onglets** : bouton **+** à droite de la barre d'onglets, ou **⌥ T**. **⌥ L** ouvre un onglet Légifrance, **⌥ W** ferme l'onglet actif. Les onglets sont conservés d'une ouverture à l'autre.
 - **Export PDF** (mise en page officielle de l'Assemblée) :
