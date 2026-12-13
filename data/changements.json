@@ -1,6 +1,42 @@
 {
  "evenements": [
   {
+   "id": "2026-12-13T16:00:23+00:00|AMANR5L17PO838901B3609P0D1N001901|nouveau",
+   "ts": "2026-12-13T16:00:23+00:00",
+   "type": "nouveau",
+   "uid": "AMANR5L17PO838901B3609P0D1N001901",
+   "num": "1901",
+   "art": "Article 58",
+   "aut": "Gouvernement",
+   "grp": "",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/1901",
+   "avant": "",
+   "apres": "",
+   "dossier": "DLR5L17N54629",
+   "dossier_nom": "PLF 2027",
+   "examen": "EXANR5L17PO838901B3609P0D1",
+   "organe": "Séance publique",
+   "lecture": "Nouvelle Lecture"
+  },
+  {
+   "id": "2026-12-13T16:00:23+00:00|AMANR5L17PO838901B3609P0D1N001902|nouveau",
+   "ts": "2026-12-13T16:00:23+00:00",
+   "type": "nouveau",
+   "uid": "AMANR5L17PO838901B3609P0D1N001902",
+   "num": "1902",
+   "art": "Article 58",
+   "aut": "Gouvernement",
+   "grp": "",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/1902",
+   "avant": "",
+   "apres": "",
+   "dossier": "DLR5L17N54629",
+   "dossier_nom": "PLF 2027",
+   "examen": "EXANR5L17PO838901B3609P0D1",
+   "organe": "Séance publique",
+   "lecture": "Nouvelle Lecture"
+  },
+  {
    "id": "2026-12-13T14:53:18+00:00|AMANR5L17PO838901B3609P0D1N000698|sort",
    "ts": "2026-12-13T14:53:18+00:00",
    "type": "sort",
@@ -361,5 +397,5 @@
    "lecture": "Nouvelle Lecture"
   }
  ],
- "maj": "2026-12-13T14:53:18+00:00"
+ "maj": "2026-12-13T16:00:23+00:00"
 }
