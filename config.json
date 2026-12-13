@@ -10,16 +10,5 @@
       "nom": "PLFSS 2027"
     }
   ],
-  "alertes": {
-    "types": [
-      "nouveau",
-      "sort",
-      "etat"
-    ],
-    "groupes_ou_auteurs": [],
-    "organes": [],
-    "articles": [],
-    "resume_au_dela_de": 12
-  },
   "textes_par_passage": 500
 }

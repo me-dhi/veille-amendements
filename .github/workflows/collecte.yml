@@ -30,9 +30,6 @@ jobs:
           python-version: "3.12"
 
       - name: Collecter les amendements
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [ "${{ github.event.schedule }}" = "17 2 * * *" ] || [ "${{ inputs.complet }}" = "true" ]; then
             python collecteur/collecte.py --complet

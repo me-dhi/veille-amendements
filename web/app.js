@@ -230,9 +230,7 @@ function selectionRubrique(r) {
   const tous = () => [...D.amdts.values()];
   switch (type) {
     case 'tous': return tous();
-    case 'nonlus': return tous().filter((a) => estNonLu(a.uid));
     case 'suivis': return [...etatLocal.suivis].map((u) => D.amdts.get(u)).filter(Boolean);
-    case 'recents': { const lim = Date.now() - 864e5; return [...D.dernier].filter(([, t]) => t > lim).map(([u]) => D.amdts.get(u)).filter(Boolean); }
     case 'dossier': return tous().filter((a) => a.dossier === val);
     case 'examen': return (D.parExamen.get(val) || []).map((u) => D.amdts.get(u)).filter(Boolean);
     case 'lecture': { const [dl, rg] = val.split('|'); return tous().filter((a) => a.dossier === dl && String(a.rang) === rg); }
@@ -253,30 +251,67 @@ function titreRubrique(r) {
   }
   if (type === 'filtre') return FILTRES[val][0];
   if (type === 'encours') return 'Textes en cours';
-  return { tous: 'Tous', nonlus: 'Non lus', suivis: 'Suivis', recents: 'Dernières 24 h' }[type] || 'Tous';
+  return { tous: 'Tous', suivis: 'Suivis' }[type] || 'Tous';
 }
-function ordreLiasse(liste) {
-  return [...liste].sort((a, b) => a.texteLib.localeCompare(b.texteLib, 'fr') || (a.ord ?? 1e9) - (b.ord ?? 1e9) || numTri(a.num) - numTri(b.num));
+const ARTICLE_TRI = (art) => { const m = String(art).match(/(\d+)/); return m ? Number(m[1]) : 1e6; };
+const etapeTri = (a) => { const ex = D.examens.get(a.examen); return `${a.dossierNom}|${String(ex ? ex.ordre : 99).padStart(3, '0')}|${a.partie || ''}`; };
+const parArticle = (x, y) => ARTICLE_TRI(x) - ARTICLE_TRI(y) || String(x).localeCompare(String(y), 'fr', { numeric: true });
+const parTexte = (x, y) => String(x).localeCompare(String(y), 'fr', { numeric: true });
+
+/** Colonnes du tableau des amendements : tri, filtre (liste de valeurs ou choix fixes). */
+const COLS = [
+  { k: 'marques', t: '', titre: 'Marques', filtre: 'marque' },
+  { k: 'texte', t: 'Texte', tri: etapeTri, val: (a) => a.texteLib },
+  { k: 'place', t: 'Place', tri: (a) => a.ord ?? 1e9, num: true },
+  { k: 'num', t: 'N°', tri: (a) => numTri(a.num), num: true },
+  { k: 'art', t: 'Article', tri: (a) => a.art, cmp: parArticle, val: (a) => a.art || '—', ordre: parArticle },
+  { k: 'aut', t: 'Auteur', tri: (a) => a.aut.replace(/^(MM\.|Mmes|M\.|Mme)\s/, ''), val: (a) => a.aut || '—' },
+  { k: 'grp', t: 'Groupe', tri: (a) => a.grp, val: (a) => a.grp || '—' },
+  { k: 'statut', t: 'Sort / état', tri: (a) => statut(a), val: (a) => statut(a) || '—' },
+  { k: 'ddep', t: 'Dépôt', tri: (a) => a.ddep || '', filtre: 'depot' },
+  { k: 'dex', t: 'Examen', tri: (a) => a.dex || '' },
+];
+const COL = Object.fromEntries(COLS.map((c) => [c.k, c]));
+const LISTES = ['texte', 'art', 'aut', 'grp', 'statut'];
+const filtresVides = () => ({ texte: [], art: [], aut: [], grp: [], statut: [], depot: '', marque: '', cosig: false });
+function normaliserFiltres(f) {
+  const v = filtresVides();
+  for (const k of LISTES) v[k] = Array.isArray(f?.[k]) ? f[k] : [];
+  v.depot = typeof f?.depot === 'string' ? f.depot : ''; v.cosig = !!f?.cosig;
+  v.marque = ['suivis', 'redeposes'].includes(f?.marque) ? f.marque : '';
+  return v;
 }
-const COLONNES = {
-  texte: (a) => a.texteLib, num: (a) => numTri(a.num), art: (a) => a.art, aut: (a) => a.aut.replace(/^(M\.|Mme)\s/, ''),
-  grp: (a) => a.grp, statut: (a) => statut(a), ddep: (a) => a.ddep, dex: (a) => a.dex || '',
-};
-const TRIS = { texte: 'Ordre de la liasse', num: 'Numéro', art: 'Article', aut: 'Auteur', grp: 'Groupe', statut: 'Sort / état', ddep: 'Date de dépôt', dex: "Date d'examen" };
-const FILTRES_VIDES = { grp: '', art: '', statut: '', depot: '', marque: '' };
-const MARQUES = { nonlus: ['Non lus', (a) => estNonLu(a.uid)], suivis: ['Suivis', (a) => etatLocal.suivis.has(a.uid)], redeposes: ['Déjà déposés avant', (a) => D.precedents.has(a.uid)] };
+const filtreActif = (f, k) => (LISTES.includes(k) ? f[k].length > 0 : k === 'ddep' ? !!f.depot : k === 'marques' ? !!f.marque : false);
+const filtresActifs = (f) => LISTES.some((k) => f[k].length) || !!f.depot || !!f.marque;
+const MARQUES = { suivis: ['Amendements suivis (drapeau)', (a) => etatLocal.suivis.has(a.uid)], redeposes: ['Déjà déposés à une étape antérieure', (a) => D.precedents.has(a.uid)] };
 const DEPOTS = { 1: "Déposés aujourd'hui", 7: 'Déposés depuis 7 jours', 30: 'Déposés depuis 30 jours' };
 function isoIlYa(jours) { const d = new Date(); d.setDate(d.getDate() - (jours - 1)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-const ARTICLE_TRI = (art) => { const m = String(art).match(/(\d+)/); return m ? Number(m[1]) : 1e6; };
 
-/** Applique les filtres de l'onglet ; `sauf` laisse de côté un filtre (pour compter les choix possibles). */
+// signataires (premier signataire en tête), chargés à la demande pour le filtre des cosignatures
+D.sig = new Map(); D.sigCharges = new Set(); D.sigEnCours = null;
+function chargerSignataires() {
+  if (D.sigEnCours) return D.sigEnCours;
+  const manquants = (D.index?.dossiers || []).map((d) => d.uid).filter((u) => !D.sigCharges.has(u));
+  if (!manquants.length) return Promise.resolve();
+  D.sigEnCours = Promise.all(manquants.map((u) => lireJSON(`data/signataires/${u}.json`).then((f) => {
+    for (const [uid, idx] of Object.entries(f.sig || {})) D.sig.set(uid, idx.map((i) => f.noms[i]));
+    D.sigCharges.add(u);
+  }).catch(() => D.sigCharges.add(u)))).finally(() => { D.sigEnCours = null; });
+  return D.sigEnCours;
+}
+const signataires = (a) => D.sig.get(a.uid) || [];
+
+/** Applique les filtres de l'onglet ; `sauf` laisse de côté la colonne dont on compte les valeurs. */
 function filtrer(liste, f, sauf = '') {
-  const lim = f.depot && sauf !== 'depot' ? isoIlYa(Number(f.depot)) : '';
-  return liste.filter((a) => (!f.grp || sauf === 'grp' || (a.grp || '—') === f.grp)
-    && (!f.art || sauf === 'art' || (a.art || '—') === f.art)
-    && (!f.statut || sauf === 'statut' || (statut(a) || '—') === f.statut)
+  const lim = f.depot && sauf !== 'ddep' ? isoIlYa(Number(f.depot)) : '';
+  const ens = {}; for (const k of LISTES) ens[k] = k !== sauf && f[k].length ? new Set(f[k]) : null;
+  return liste.filter((a) => (!ens.texte || ens.texte.has(a.texteLib))
+    && (!ens.art || ens.art.has(a.art || '—'))
+    && (!ens.grp || ens.grp.has(a.grp || '—'))
+    && (!ens.statut || ens.statut.has(statut(a) || '—'))
+    && (!ens.aut || (f.cosig ? signataires(a).some((n) => ens.aut.has(n)) : ens.aut.has(a.aut || '—')))
     && (!lim || (a.ddep || '') >= lim)
-    && (!f.marque || sauf === 'marque' || MARQUES[f.marque][1](a)));
+    && (!f.marque || sauf === 'marques' || MARQUES[f.marque][1](a)));
 }
 function baseOnglet(o) {
   let res = selectionRubrique(o.rubrique);
@@ -286,13 +321,17 @@ function baseOnglet(o) {
 }
 function listeOnglet(o) {
   const res = filtrer(baseOnglet(o), o.filtres);
-  const f = COLONNES[o.tri.col] || COLONNES.texte; const s = o.tri.asc ? 1 : -1;
+  const c = COL[o.tri.col] && COL[o.tri.col].tri ? COL[o.tri.col] : COL.place; const s = o.tri.asc ? 1 : -1;
+  const etape = c.k === 'place' || c.k === 'texte';
   return res.sort((a, b) => {
-    const x = f(a), y = f(b);
-    const c = o.tri.col === 'art' ? (ARTICLE_TRI(x) - ARTICLE_TRI(y) || String(x).localeCompare(String(y), 'fr', { numeric: true }))
-      : typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'fr', { numeric: true });
-    return s * c || (a.ord ?? 1e9) - (b.ord ?? 1e9) || numTri(a.num) - numTri(b.num);
+    let d = 0;
+    if (etape) d = (c.k === 'place' ? 1 : s) * parTexte(etapeTri(a), etapeTri(b)) || (c.k === 'place' ? s : 1) * ((a.ord ?? 1e9) - (b.ord ?? 1e9));
+    else { const x = c.tri(a), y = c.tri(b); d = s * (c.cmp ? c.cmp(x, y) : typeof x === 'number' ? x - y : parTexte(x, y)); }
+    return d || parTexte(etapeTri(a), etapeTri(b)) || (a.ord ?? 1e9) - (b.ord ?? 1e9) || numTri(a.num) - numTri(b.num);
   });
+}
+function ordreLiasse(liste) {
+  return [...liste].sort((a, b) => parTexte(etapeTri(a), etapeTri(b)) || (a.ord ?? 1e9) - (b.ord ?? 1e9) || numTri(a.num) - numTri(b.num));
 }
 
 // ================================================================ onglets
@@ -300,14 +339,14 @@ function listeOnglet(o) {
 function nouvelOnglet(type = 'amendements', extra = {}) {
   return {
     id: Math.random().toString(36).slice(2), type, rubrique: 'encours',
-    recherche: '', sel: [], ancre: null, tri: { col: 'texte', asc: true }, defil: 0, filtres: { ...FILTRES_VIDES },
+    recherche: '', sel: [], ancre: null, tri: { col: 'place', asc: true }, defil: 0, filtres: filtresVides(),
     textes: { tri: { col: 'activite', asc: false }, nature: '', activite: '', suivis: false },
     lf: { rubrique: 'recherche', requete: '', portee: 'codes', resultats: [], article: null, choix: null, enCours: false, erreur: null, ouverts: [] },
     ...extra,
   };
 }
 let onglets = (LS.get('onglets', null) || []).filter((o) => o && o.id).map((o) => ({ ...nouvelOnglet(o.type), ...o, sel: [], defil: 0,
-  filtres: { ...FILTRES_VIDES, ...(o.filtres || {}) }, textes: { ...nouvelOnglet().textes, ...(o.textes || {}) }, lf: { ...nouvelOnglet().lf, ...(o.lf || {}), resultats: [], article: null, enCours: false, erreur: null } }));
+  filtres: normaliserFiltres(o.filtres), tri: o.tri && COL[o.tri.col] ? o.tri : { col: 'place', asc: true }, textes: { ...nouvelOnglet().textes, ...(o.textes || {}) }, lf: { ...nouvelOnglet().lf, ...(o.lf || {}), resultats: [], article: null, enCours: false, erreur: null } }));
 if (!onglets.length) onglets = [nouvelOnglet()];
 let actif = LS.get('actif', onglets[0].id);
 if (!onglets.some((o) => o.id === actif)) actif = onglets[0].id;
@@ -344,6 +383,7 @@ function rendreTout() {
   const o = onglet();
   document.body.dataset.type = o.type;
   document.body.dataset.vue = o.type === 'amendements' && o.rubrique === 'encours' ? 'encours' : '';
+  if (pop && (o.type !== 'amendements' || o.rubrique === 'encours')) fermerPop();
   if (o.type === 'legifrance') { rendreLFLaterale(); rendreLFMilieu(); rendreLFDetail(); }
   else if (o.rubrique === 'encours') { rendreLaterale(); rendreTextesEnCours(); $('#detail').innerHTML = ''; }
   else { rendreLaterale(); rendreMilieu(); rendreDetail(); }
@@ -406,9 +446,7 @@ function rendreLaterale() {
     ${ligne('encours', 'Textes en cours', I.tableau, { nb: D.encours ? D.encours.textes.length : null })}
     <div class="section">Favoris</div>
     ${ligne('tous', 'Tous', I.tray, { nb: D.amdts.size })}
-    ${ligne('nonlus', 'Non lus', I.env, { nb: n('nonlus') })}
     ${ligne('suivis', 'Suivis', I.flag, { nb: n('suivis') })}
-    ${ligne('recents', 'Dernières 24 h', I.clock, { nb: n('recents') })}
     <div class="section">Textes suivis</div>`;
   for (const dos of D.index?.dossiers || []) {
     const exs = dos.examens.map((e) => D.examens.get(e.uid)).filter(Boolean);
@@ -467,54 +505,102 @@ function rendreLaterale() {
 let courante = [];
 const HAUTEUR = 28;
 
-/** Menu déroulant de filtre, avec le nombre d'amendements pour chaque valeur. */
-function choixFiltre(o, base, cle, titre, valeurDe, ordre) {
-  const comptes = new Map();
-  for (const a of filtrer(base, o.filtres, cle)) { const v = valeurDe(a); comptes.set(v, (comptes.get(v) || 0) + 1); }
-  const vals = [...comptes.keys()].sort(ordre || ((x, y) => String(x).localeCompare(String(y), 'fr', { numeric: true })));
-  const v = o.filtres[cle];
-  if (v && !comptes.has(v)) vals.unshift(v);
-  return `<select class="selecteur filtre ${v ? 'actif' : ''}" data-filtre="${cle}" aria-label="${esc(titre)}">
-    <option value="">${esc(titre)}</option>${vals.map((x) => `<option value="${esc(x)}" ${x === v ? 'selected' : ''}>${esc(x)} (${(comptes.get(x) || 0).toLocaleString('fr-FR')})</option>`).join('')}</select>`;
-}
-
-function barreFiltres(o, base) {
-  const f = o.filtres;
-  const actifs = Object.values(f).some(Boolean);
-  return `<div class="filtres">
-    ${choixFiltre(o, base, 'grp', 'Groupe', (a) => a.grp || '—')}
-    ${choixFiltre(o, base, 'art', 'Article', (a) => a.art || '—', (x, y) => ARTICLE_TRI(x) - ARTICLE_TRI(y) || String(x).localeCompare(String(y), 'fr', { numeric: true }))}
-    ${choixFiltre(o, base, 'statut', 'Sort / état', (a) => statut(a) || '—')}
-    <select class="selecteur filtre ${f.depot ? 'actif' : ''}" data-filtre="depot" aria-label="Date de dépôt"><option value="">Date de dépôt</option>${Object.entries(DEPOTS).map(([k, t]) => `<option value="${k}" ${f.depot === k ? 'selected' : ''}>${t}</option>`).join('')}</select>
-    ${Object.entries(MARQUES).map(([k, [t]]) => `<button class="puce ${f.marque === k ? 'actif' : ''}" data-action="marque" data-valeur="${k}">${t}</button>`).join('')}
-    ${actifs ? '<button class="lien" data-action="filtres-reinit">Effacer les filtres</button>' : ''}
-    <span class="espace"></span>
-    <label class="tri-par">Trier par <select class="selecteur" data-action="tri-par" aria-label="Trier par">${Object.entries(TRIS).map(([k, t]) => `<option value="${k}" ${o.tri.col === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <button class="outil" data-action="tri-sens" title="${o.tri.asc ? 'Ordre croissant' : 'Ordre décroissant'}" aria-label="Inverser l'ordre">${icone(o.tri.asc ? 'M12 19V5M6 11l6-6 6 6' : 'M12 5v14M6 13l6 6 6-6', 15)}</button>
-  </div>`;
+function enteteColonne(o, c) {
+  if (c.k === 'marques') {
+    const actif = filtreActif(o.filtres, 'marques');
+    return `<button class="col-tete ${actif ? 'filtre' : ''}" data-action="col-menu" data-col="marques" aria-label="Filtrer : suivis, déjà déposés" title="Filtrer : suivis, déjà déposés">${icone('M4 5h16l-6 7v6l-4 2v-8z', 12, 'currentColor', 2)}</button>`;
+  }
+  const trie = o.tri.col === c.k; const actif = filtreActif(o.filtres, c.k);
+  return `<button class="col-tete ${trie ? 'tri' : ''} ${actif ? 'filtre' : ''}" data-action="col-menu" data-col="${c.k}" aria-haspopup="menu">
+    <span>${c.t}</span>${trie ? `<i>${o.tri.asc ? '▲' : '▼'}</i>` : ''}${actif ? icone('M4 5h16l-6 7v6l-4 2v-8z', 11, 'currentColor', 2.2) : ''}</button>`;
 }
 
 function rendreMilieu() {
   const o = onglet();
   const base = baseOnglet(o);
   courante = listeOnglet(o);
-  const entete = (col, titre) => `<button data-action="trier" data-valeur="${col}" class="${o.tri.col === col ? 'tri' : ''}">${titre}${o.tri.col === col ? (o.tri.asc ? ' ▲' : ' ▼') : ''}</button>`;
   $('#milieu').className = 'large';
   $('#milieu').innerHTML = `
     <div class="entete-liste">
       <div><h2>${esc(titreRubrique(o.rubrique))}</h2><small>${pluriel(courante.length, 'amendement')}${courante.length !== base.length ? ` sur ${base.length.toLocaleString('fr-FR')}` : ''}${o.sel.length > 1 ? ` · ${o.sel.length} sélectionnés` : ''}</small></div>
-      <button class="outil" data-action="tout-lu" title="Tout marquer comme lu">${icone(I.envOpen, 18)}</button>
+      <div class="actions-liste">${filtresActifs(o.filtres) ? '<button class="lien" data-action="filtres-reinit">Effacer les filtres</button>' : ''}
+      <button class="outil" data-action="tout-lu" title="Tout marquer comme lu">${icone(I.envOpen, 18)}</button></div>
     </div>
-    ${barreFiltres(o, base)}
-    <div class="ligne-tableau entete">${'<span></span>' + entete('texte', 'Texte') + entete('num', 'N°') + entete('art', 'Article') + entete('aut', 'Auteur') + entete('grp', 'Groupe') + entete('statut', 'Sort / état') + entete('ddep', 'Dépôt') + entete('dex', 'Examen')}</div>
+    <div class="ligne-tableau entete">${COLS.map((c) => enteteColonne(o, c)).join('')}</div>
     <div id="defil" class="defil" tabindex="0"><div id="espaceur" style="height:${courante.length * HAUTEUR}px;position:relative"></div>
-      ${courante.length ? '' : `<div class="vide">${o.recherche || Object.values(o.filtres).some(Boolean) ? 'Aucun amendement ne correspond' : (D.amdts.size ? 'Aucun amendement' : (D.chargement ? 'Chargement…' : 'Aucune donnée pour le moment'))}</div>`}
+      ${courante.length ? '' : `<div class="vide">${o.recherche || filtresActifs(o.filtres) ? 'Aucun amendement ne correspond' : (D.amdts.size ? 'Aucun amendement' : (D.chargement ? 'Chargement…' : 'Aucune donnée pour le moment'))}</div>`}
     </div>`;
   const defil = $('#defil');
   defil.scrollTop = o.defil || 0;
   defil.addEventListener('scroll', () => { o.defil = defil.scrollTop; rendreLignes(); }, { passive: true });
   rendreLignes();
+  if (pop) rendrePop();
 }
+
+// ---- menu d'une colonne : tri et filtre
+let pop = null;   // { col, q, x, y }
+function ouvrirPop(col, ancre) {
+  const r = ancre.getBoundingClientRect();
+  pop = { col, q: '', x: Math.min(r.left, innerWidth - 300), y: r.bottom + 4 };
+  if (col === 'aut' && onglet().filtres.cosig) chargerSignataires().then(() => { if (pop) { rendreMilieu(); } });
+  rendrePop();
+  $('#pop-q')?.focus();
+}
+function fermerPop() { pop = null; $('#pop')?.remove(); }
+function valeursColonne(o, c) {
+  const base = filtrer(baseOnglet(o), o.filtres, c.k);
+  const comptes = new Map();
+  const plus = (v) => comptes.set(v, (comptes.get(v) || 0) + 1);
+  if (c.k === 'aut' && o.filtres.cosig) { for (const a of base) for (const n of signataires(a)) plus(n); }
+  else for (const a of base) plus(c.val(a));
+  for (const v of o.filtres[c.k]) if (!comptes.has(v)) comptes.set(v, 0);
+  const vals = [...comptes.keys()];
+  if (c.k === 'texte') vals.sort((x, y) => parTexte(x, y));
+  else if (c.k === 'aut' || c.k === 'grp' || c.k === 'statut') vals.sort((x, y) => comptes.get(y) - comptes.get(x) || parTexte(x, y));
+  else vals.sort(c.ordre || parTexte);
+  return { vals, comptes, base };
+}
+function rendrePop() {
+  const o = onglet(); const c = COL[pop.col]; const f = o.filtres;
+  let el = $('#pop');
+  if (!el) { el = document.createElement('div'); el.id = 'pop'; el.className = 'pop'; el.setAttribute('role', 'menu'); document.body.appendChild(el); }
+  const coche = (on) => `<span class="coche">${on ? icone('M5 12l5 5 9-11', 12, 'currentColor', 2.6) : ''}</span>`;
+  let h = '';
+  if (c.tri) {
+    const [up, down] = c.k === 'ddep' || c.k === 'dex' ? ['Plus ancien d’abord', 'Plus récent d’abord'] : c.num || c.k === 'art' || c.k === 'place' || c.k === 'texte' ? ['Croissant (1 → 9)', 'Décroissant (9 → 1)'] : ['De A à Z', 'De Z à A'];
+    h += `<div class="pop-titre">Trier</div>
+      <button role="menuitemradio" aria-checked="${o.tri.col === c.k && o.tri.asc}" data-action="pop-tri" data-sens="1">${coche(o.tri.col === c.k && o.tri.asc)}${up}</button>
+      <button role="menuitemradio" aria-checked="${o.tri.col === c.k && !o.tri.asc}" data-action="pop-tri" data-sens="0">${coche(o.tri.col === c.k && !o.tri.asc)}${down}</button>`;
+    if (c.k === 'place') h += '<p class="pop-aide">Place dans l’ordre de discussion de la liasse (ordre de passage), étape par étape.</p>';
+  }
+  if (c.k === 'marques') {
+    h += `<div class="pop-titre">Afficher seulement</div>${Object.entries(MARQUES).map(([k, [t]]) => `<button role="menuitemradio" aria-checked="${f.marque === k}" data-action="pop-marque" data-valeur="${k}">${coche(f.marque === k)}${t}</button>`).join('')}`;
+  } else if (c.k === 'ddep') {
+    h += `<hr><div class="pop-titre">Filtrer</div>${Object.entries(DEPOTS).map(([k, t]) => `<button role="menuitemradio" aria-checked="${f.depot === k}" data-action="pop-depot" data-valeur="${k}">${coche(f.depot === k)}${t}</button>`).join('')}`;
+  } else if (c.val) {
+    const { vals, comptes, base } = valeursColonne(o, c);
+    const q = pop.q.trim().toLowerCase();
+    const visibles = vals.filter((v) => !q || String(v).toLowerCase().includes(q));
+    h += `${c.tri ? '<hr>' : ''}<div class="pop-titre">Filtrer${f[c.k].length ? ` · ${f[c.k].length} choisi${f[c.k].length > 1 ? 's' : ''}` : ''}</div>`;
+    if (c.k === 'aut') {
+      const connus = base.filter((a) => D.sig.has(a.uid)).length;
+      h += `<div class="segments pop-seg" role="group" aria-label="Signatures prises en compte">
+          <button data-action="pop-cosig" data-valeur="0" class="${f.cosig ? '' : 'actif'}">Premier signataire</button>
+          <button data-action="pop-cosig" data-valeur="1" class="${f.cosig ? 'actif' : ''}">Toutes signatures</button></div>
+        ${f.cosig ? `<p class="pop-aide">${D.sigEnCours ? 'Chargement des cosignataires…' : `Premier signataire ou cosignataire. Signataires connus pour ${connus.toLocaleString('fr-FR')} amendements sur ${base.length.toLocaleString('fr-FR')} (textes déjà copiés).`}</p>` : ''}`;
+    }
+    h += `<input id="pop-q" class="champ petit" type="search" placeholder="${c.k === 'aut' ? 'Nom du député…' : 'Rechercher…'}" value="${esc(pop.q)}" aria-label="Rechercher une valeur">
+      <div class="pop-liste">${visibles.slice(0, 400).map((v) => { const on = f[c.k].includes(v); return `<button role="menuitemcheckbox" aria-checked="${on}" data-action="pop-val" data-valeur="${esc(v)}">${coche(on)}<span class="pop-val">${esc(v)}</span><span class="n">${(comptes.get(v) || 0).toLocaleString('fr-FR')}</span></button>`; }).join('') || '<p class="pop-aide">Aucune valeur</p>'}
+      ${visibles.length > 400 ? `<p class="pop-aide">${visibles.length - 400} autres : précisez la recherche.</p>` : ''}</div>`;
+  }
+  if (filtreActif(f, c.k)) h += `<hr><button data-action="pop-effacer">${coche(false)}Tout afficher</button>`;
+  const focus = document.activeElement?.id === 'pop-q'; const pos = focus ? document.activeElement.selectionStart : 0;
+  el.innerHTML = h;
+  el.style.left = `${Math.max(8, pop.x)}px`; el.style.top = `${pop.y}px`;
+  el.style.maxHeight = `${innerHeight - pop.y - 12}px`;
+  if (focus) { const q = $('#pop-q'); q.focus(); q.setSelectionRange(pos, pos); }
+}
+function changerFiltres(o) { o.defil = 0; o.sel = []; sauverOnglets(); rendreMilieu(); rendreDetail(); }
 
 function rendreLignes() {
   const o = onglet(); const defil = $('#defil'); if (!defil || o.rubrique === 'encours') return;
@@ -527,7 +613,7 @@ function rendreLignes() {
     const a = courante[i]; const choisi = sel.has(a.uid); const nl = estNonLu(a.uid); const suivi = etatLocal.suivis.has(a.uid);
     html += `<div class="ligne-tableau ${choisi ? 'choisi' : ''} ${i % 2 ? 'impaire' : ''}" style="top:${i * h}px;height:${h}px" data-action="choisir" data-uid="${a.uid}" data-i="${i}">
       <span class="marques">${nl ? '<i class="point"></i>' : ''}${suivi ? '<i class="drapeau"></i>' : ''}${D.precedents.has(a.uid) ? `<i class="redepot" title="Déjà déposé à une étape antérieure">${icone(I.versions, 10, 'currentColor', 2.6)}</i>` : ''}</span>
-      <span title="${esc(a.texteLib)}">${esc(a.texteLib)}</span><span class="${nl ? 'gras' : ''}">${esc(a.num)}</span>
+      <span title="${esc(a.texteLib)}">${esc(a.texteLib)}</span><span class="sec chiffre">${a.ord != null ? a.ord + 1 : '—'}</span><span class="${nl ? 'gras' : ''}">${esc(a.num)}</span>
       <span title="${esc(a.art)}">${esc(a.art)}</span><span title="${esc(a.aut)}">${esc(a.aut)}</span>
       <span class="sec" title="${esc(a.grp)}">${esc(a.grp)}</span><span>${etiquette(statut(a))}</span><span class="sec">${jourCourt(a.ddep)}</span><span class="sec">${a.dex ? jourCourt(a.dex) : ''}</span></div>`;
   }
@@ -630,8 +716,8 @@ function confirmerSuivi(t, ajouter) {
     <div class="feuille-corps"><section>
       <p><b>${esc(t.titre)}</b><br><span class="sec petit">${esc([t.nature, t.numeros.length ? 'n° ' + t.numeros.join(', ') : ''].filter(Boolean).join(' · '))}${t.total ? ` · ${pluriel(t.total, 'amendement')}` : ''}</span></p>
       <p class="aide">${ajouter
-        ? `Le texte est ajouté à vos textes suivis : ses amendements sont collectés toutes les 15 minutes et les alertes Telegram s'appliquent. Une collecte est lancée tout de suite ; comptez quelques minutes${t.total > 2000 ? ', voire une demi-heure pour un texte de cette taille' : ''}.`
-        : 'Le texte disparaît de vos textes suivis à la prochaine collecte. Les amendements déjà collectés ne sont plus affichés, et il n’y a plus d’alertes Telegram pour ce texte.'}</p>
+        ? `Le texte est ajouté à vos textes suivis : ses amendements sont collectés toutes les 15 minutes. Une collecte est lancée tout de suite ; comptez quelques minutes${t.total > 2000 ? ', voire une demi-heure pour un texte de cette taille' : ''}.`
+        : 'Le texte disparaît de vos textes suivis à la prochaine collecte. Les amendements déjà collectés ne sont plus affichés.'}</p>
       ${jeton ? '' : '<p class="aide attention">Il faut un jeton GitHub (Réglages › Dépôt GitHub) pour modifier les textes suivis.</p>'}
     </section></div>
     <div class="feuille-pied"><span id="r-message" class="aide"></span><button class="bouton secondaire" data-action="fermer-reglages">Annuler</button>
@@ -721,7 +807,7 @@ function historiqueDepot(a) {
 
 function allerA(uid) {
   const a = D.amdts.get(uid); const o = onglet(); if (!a) return;
-  o.rubrique = 'examen:' + a.examen; o.recherche = ''; o.filtres = { ...FILTRES_VIDES }; o.sel = [uid]; o.defil = 0;
+  o.rubrique = 'examen:' + a.examen; o.recherche = ''; o.filtres = filtresVides(); o.sel = [uid]; o.defil = 0;
   marquerLu(uid); sauverOnglets(); rendreTout();
   const i = courante.findIndex((x) => x.uid === uid);
   const defil = $('#defil');
@@ -1034,7 +1120,7 @@ function ouvrirReglages() {
       <section><h3>Notifications</h3>
         <label class="case"><input id="r-notif" type="checkbox" ${LS.get('notifications', false) ? 'checked' : ''}> Notifier les nouveaux changements quand l'app est ouverte</label>
       </section>
-      <section><h3>Textes suivis et alertes Telegram</h3><div id="r-config"><p class="aide">Chargement…</p></div></section>
+      <section><h3>Textes suivis</h3><div id="r-config"><p class="aide">Chargement…</p></div></section>
     </div>
     <div class="feuille-pied"><span id="r-message" class="aide"></span><button class="bouton" data-action="enregistrer-reglages">Enregistrer</button></div>
   </div>`;
@@ -1053,18 +1139,11 @@ async function chargerConfig() {
 }
 function rendreConfig() {
   const zone = $('#r-config'); if (!zone || !configDepot) return;
-  const al = configDepot.alertes || {};
   zone.innerHTML = `
     ${configDepot.dossiers.map((d, i) => `<div class="ligne-config"><input class="champ" data-dossier="${i}" value="${esc(d.nom)}"><code>${esc(d.uid)}</code><button class="outil" data-action="retirer-dossier" data-i="${i}" aria-label="Retirer">${icone(I.fermer, 13)}</button></div>`).join('')}
     <label>Ajouter un texte <input id="r-ajout" class="champ" placeholder="Rechercher un dossier législatif (ex. « finances pour 2028 »)"></label>
     <div id="r-propositions"></div>
-    <div class="cases">
-      ${[['nouveau', 'Nouveaux amendements'], ['sort', 'Sorts'], ['etat', 'États']].map(([k, t]) => `<label class="case"><input type="checkbox" data-type="${k}" ${(al.types || []).includes(k) ? 'checked' : ''}> ${t}</label>`).join('')}
-    </div>
-    <label>Groupes ou auteurs <input id="r-grp" class="champ" value="${esc((al.groupes_ou_auteurs || []).join(', '))}" placeholder="ex. Gouvernement, rapporteur"></label>
-    <label>Organes <input id="r-org" class="champ" value="${esc((al.organes || []).join(', '))}" placeholder="ex. Finances, Séance"></label>
-    <label>Articles <input id="r-art" class="champ" value="${esc((al.articles || []).join(', '))}" placeholder="ex. Article 12"></label>
-    <p class="aide">Champ vide = tout recevoir. Enregistrer ces réglages nécessite le jeton GitHub ; ils s'appliquent à la collecte suivante.</p>`;
+    <p class="aide">Enregistrer cette liste nécessite le jeton GitHub ; elle s'applique à la collecte suivante. Vous pouvez aussi suivre un texte depuis « Textes en cours ».</p>`;
 }
 
 async function enregistrerReglages() {
@@ -1077,18 +1156,12 @@ async function enregistrerReglages() {
   LS.set('notifications', notif);
   if (notif && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
   if (configDepot && LS.get('github.jeton', '')) {
-    const liste = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
     document.querySelectorAll('[data-dossier]').forEach((el) => { configDepot.dossiers[Number(el.dataset.dossier)].nom = el.value.trim(); });
-    configDepot.alertes = {
-      ...(configDepot.alertes || {}),
-      types: [...document.querySelectorAll('[data-type]')].filter((c) => c.checked).map((c) => c.dataset.type),
-      groupes_ou_auteurs: liste($('#r-grp').value), organes: liste($('#r-org').value), articles: liste($('#r-art').value),
-    };
     try {
       msg.textContent = 'Enregistrement sur GitHub…';
       const actuel = await api(`contents/config.json?ref=${R.branche}`);
       const contenu = JSON.stringify(configDepot, null, 2) + '\n';
-      await api('contents/config.json', { method: 'PUT', body: JSON.stringify({ message: "Réglages : textes suivis et alertes (depuis l'app web)", content: btoa(unescape(encodeURIComponent(contenu))), sha: actuel.sha, branch: R.branche }) });
+      await api('contents/config.json', { method: 'PUT', body: JSON.stringify({ message: "Réglages : textes suivis (depuis l'app web)", content: btoa(unescape(encodeURIComponent(contenu))), sha: actuel.sha, branch: R.branche }) });
       msg.textContent = 'Enregistré. La prochaine collecte en tiendra compte.';
     } catch (e) { msg.textContent = e.message; return; }
   } else {
@@ -1132,6 +1205,7 @@ function choisir(o, uid, i, e) {
 
 document.addEventListener('click', (e) => {
   if (!e.target.closest('#menu')) fermerMenu();
+  if (pop && !e.target.closest('#pop') && !e.target.closest('[data-action="col-menu"]')) fermerPop();
   if (!e.target.closest('#bulle') && !e.target.closest('[data-action="ref"]')) fermerBulle();
   const el = e.target.closest('[data-action]'); if (!el) return;
   const o = onglet(); const act = el.dataset.action;
@@ -1147,11 +1221,21 @@ document.addEventListener('click', (e) => {
     case 'confirmer-suivi': el.disabled = true; modifierSuivi(el.dataset.uid, el.dataset.ajout === '1'); break;
     case 'trier-textes': { const c = el.dataset.valeur; const st = o.textes; st.tri = { col: c, asc: st.tri.col === c ? !st.tri.asc : ['titre', 'nature'].includes(c) }; sauverOnglets(); rendreTextesEnCours(); break; }
     case 'textes-suivis': o.textes.suivis = !o.textes.suivis; sauverOnglets(); rendreTextesEnCours(); break;
-    case 'marque': o.filtres.marque = o.filtres.marque === el.dataset.valeur ? '' : el.dataset.valeur; o.defil = 0; o.sel = []; sauverOnglets(); rendreMilieu(); rendreDetail(); break;
-    case 'filtres-reinit': o.filtres = { ...FILTRES_VIDES }; o.defil = 0; sauverOnglets(); rendreMilieu(); break;
-    case 'tri-sens': o.tri = { ...o.tri, asc: !o.tri.asc }; sauverOnglets(); rendreMilieu(); break;
+    case 'filtres-reinit': o.filtres = filtresVides(); fermerPop(); changerFiltres(o); break;
+    case 'col-menu': if (pop && pop.col === el.dataset.col) fermerPop(); else ouvrirPop(el.dataset.col, el); break;
+    case 'pop-tri': o.tri = { col: pop.col, asc: el.dataset.sens === '1' }; sauverOnglets(); rendreMilieu(); break;
+    case 'pop-marque': o.filtres.marque = o.filtres.marque === el.dataset.valeur ? '' : el.dataset.valeur; changerFiltres(o); break;
+    case 'pop-depot': o.filtres.depot = o.filtres.depot === el.dataset.valeur ? '' : el.dataset.valeur; changerFiltres(o); break;
+    case 'pop-val': { const lst = o.filtres[pop.col]; const v = el.dataset.valeur; o.filtres[pop.col] = lst.includes(v) ? lst.filter((x) => x !== v) : [...lst, v]; changerFiltres(o); break; }
+    case 'pop-effacer': { const c = pop.col; if (LISTES.includes(c)) o.filtres[c] = []; if (c === 'ddep') o.filtres.depot = ''; if (c === 'marques') o.filtres.marque = ''; changerFiltres(o); break; }
+    case 'pop-cosig': {
+      const cosig = el.dataset.valeur === '1'; if (cosig === o.filtres.cosig) break;
+      o.filtres.cosig = cosig; o.filtres.aut = [];
+      if (cosig) chargerSignataires().then(() => { if (onglet() === o) rendreMilieu(); });
+      changerFiltres(o); break;
+    }
     case 'replier': replis[el.dataset.cle] = el.getAttribute('aria-label') === 'Replier'; LS.set('replis', replis); rendreLaterale(); break;
-    case 'rubrique': if (o.rubrique !== el.dataset.valeur) o.filtres = { ...FILTRES_VIDES }; o.rubrique = el.dataset.valeur; o.sel = []; o.defil = 0; sauverOnglets(); rendreTout(); break;
+    case 'rubrique': fermerPop(); if (o.rubrique !== el.dataset.valeur) o.filtres = filtresVides(); o.rubrique = el.dataset.valeur; o.sel = []; o.defil = 0; sauverOnglets(); rendreTout(); break;
     case 'choisir': choisir(o, el.dataset.uid, Number(el.dataset.i), e); break;
     case 'trier': { const c = el.dataset.valeur; o.tri = { col: c, asc: o.tri.col === c ? !o.tri.asc : true }; sauverOnglets(); rendreMilieu(); break; }
     case 'tout-lu': marquerLu(courante.map((a) => a.uid)); rendreTout(); break;
@@ -1243,6 +1327,8 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'recherche') {
     if (o.type === 'legifrance') o.lf.requete = e.target.value;
     else { o.recherche = e.target.value; o.defil = 0; if (o.rubrique === 'encours') rendreTextesEnCours(); else rendreMilieu(); }
+  } else if (e.target.id === 'pop-q' && pop) {
+    pop.q = e.target.value; rendrePop();
   } else if (e.target.id === 'filtre-codes') {
     o.lf.filtreCodes = e.target.value; const pos = e.target.selectionStart;
     rendreLFLaterale(); const c = $('#filtre-codes'); c.focus(); c.setSelectionRange(pos, pos);
@@ -1257,15 +1343,13 @@ document.addEventListener('change', (e) => {
   const o = onglet();
   if (e.target.id === 'portee') { o.lf.portee = e.target.value; sauverOnglets(); if (o.lf.requete) lfRechercher(); }
   if (e.target.dataset.action === 'lf-version') lfOuvrirArticle(o, LF.article(e.target.value));
-  if (e.target.dataset.filtre) { o.filtres[e.target.dataset.filtre] = e.target.value; o.defil = 0; o.sel = []; sauverOnglets(); rendreMilieu(); rendreDetail(); }
-  if (e.target.dataset.action === 'tri-par') { o.tri = { col: e.target.value, asc: !['ddep', 'dex'].includes(e.target.value) }; sauverOnglets(); rendreMilieu(); }
   if (e.target.dataset.filtreTextes) { o.textes[e.target.dataset.filtreTextes] = e.target.value; sauverOnglets(); rendreTextesEnCours(); }
 });
 
 document.addEventListener('keydown', (e) => {
   const o = onglet();
   if (e.target.id === 'recherche' && e.key === 'Enter' && o.type === 'legifrance') { lfRechercher(); return; }
-  if (e.key === 'Escape') { fermerMenu(); fermerBulle(); $('#voile')?.remove(); }
+  if (e.key === 'Escape') { fermerMenu(); fermerBulle(); fermerPop(); $('#voile')?.remove(); }
   const mod = e.altKey || ((e.metaKey || e.ctrlKey) && window.matchMedia('(display-mode: standalone)').matches);
   if (mod && e.code === 'KeyT') { e.preventDefault(); ouvrirOnglet('amendements'); return; }
   if (mod && e.code === 'KeyL') { e.preventDefault(); ouvrirLegifrance(); return; }
@@ -1283,7 +1367,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-window.addEventListener('resize', () => rendreLignes());
+window.addEventListener('resize', () => { fermerPop(); rendreLignes(); });
 
 // ================================================================ démarrage
 

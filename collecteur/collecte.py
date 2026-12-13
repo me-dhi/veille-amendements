@@ -287,10 +287,32 @@ def article_de(art):
     return re.sub(r",.*", "", art or "").strip().lower()
 
 
+def ecrire_signataires(dossier, signatures):
+    """data/signataires/<dossier>.json : signataires de chaque amendement (premier signataire en tête),
+    sous forme d'indices dans une liste de noms, pour filtrer les cosignatures d'un député dans l'app."""
+    noms, index, sig = [], {}, {}
+    for uid, texte in signatures.items():
+        lst = []
+        for nom in (n.strip() for n in re.split(r",\s*(?=(?:M\.|Mme|MM\.|Mmes)\s)|,\s*", texte)):
+            if not nom:
+                continue
+            if nom not in index:
+                index[nom] = len(noms)
+                noms.append(nom)
+            lst.append(index[nom])
+        sig[uid] = lst
+    chemin = DONNEES / "signataires" / f"{dossier['uid']}.json"
+    contenu = {"dossier": dossier["uid"], "noms": noms, "sig": sig}
+    ancien = lire_json(chemin, {})
+    if ancien.get("noms") != noms or ancien.get("sig") != sig:
+        ecrire_json(chemin, contenu, compact=True)
+
+
 def rapprocher_dossier(dossier, chemin_sortie):
     """Pour chaque amendement, retrouve s'il a déjà été déposé à une étape antérieure
     (commission avant séance, lecture précédente) par le même auteur ou son groupe."""
     examens = []
+    signatures = {}
     for ex in dossier["examens"]:
         fichier = lire_json(RACINE / ex["fichier"], {})
         amdts = []
@@ -300,7 +322,10 @@ def rapprocher_dossier(dossier, chemin_sortie):
                 continue
             amdts.append({"uid": a["uid"], "aut": a["aut"], "grp": a["grp"] or a["aut"], "art": article_de(a["art"]),
                           "d": empreinte(t.get("disp")), "e": empreinte(t.get("exp"))})
+            if t.get("sig"):
+                signatures[a["uid"]] = t["sig"]
         examens.append({"ex": ex, "etape": etape_examen(ex), "partie": partie_examen(ex.get("texte")), "amdts": amdts})
+    ecrire_signataires(dossier, signatures)
 
     precedents = {}
     for cible in examens:
@@ -345,11 +370,12 @@ def lire_json(chemin, defaut):
         return defaut
 
 
-def ecrire_json(chemin, contenu):
+def ecrire_json(chemin, contenu, compact=False):
     chemin = Path(chemin)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     tmp = chemin.with_suffix(".tmp")
-    tmp.write_text(json.dumps(contenu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    texte = json.dumps(contenu, ensure_ascii=False, separators=(",", ":")) if compact else json.dumps(contenu, ensure_ascii=False, indent=1)
+    tmp.write_text(texte + "\n", encoding="utf-8")
     tmp.replace(chemin)
 
 
@@ -495,6 +521,12 @@ class Collecte:
             if (connus != cpt) and cpt["total"] <= 2500:
                 journal("    écart persistant : relecture complète de l'examen")
                 self.balayer(amdts, examen, contexte, silencieux, order="ordre_passage,asc", numeroter=True)
+            # 5. place dans l'ordre de discussion : les nouveaux amendements n'en ont pas encore.
+            #    On relit la liasse dans l'ordre de passage si elle est de taille raisonnable
+            #    (sinon, la relecture complète de la nuit s'en charge).
+            elif delta > 0 and any("ord" not in a for a in amdts.values()) and cpt["total"] <= 1500:
+                journal("    nouveaux amendements : mise à jour de l'ordre de discussion")
+                self.balayer(amdts, examen, contexte, silencieux, order="ordre_passage,asc", numeroter=True)
 
         meta = {"examen": examen, "dossier": dossier["uid"], "dossier_nom": dossier.get("nom", ""),
                 "libelle": libelle, **info, "compteurs": cpt, "maj": self.horodatage}
@@ -601,7 +633,6 @@ class Collecte:
         hist["maj"] = self.horodatage
         ecrire_json(DONNEES / "changements.json", hist)
 
-        etat["erreur_signalee"] = False
         ecrire_json(DONNEES / "etat_interne.json", etat)
         index["requetes"] = self.client.requetes
         index["nouveaux_evenements"] = len(self.evenements)
@@ -734,142 +765,22 @@ def recenser_textes(client, config, maj, forcer_liste=False):
     journal(f"Textes en cours : {len(textes)}")
 
 
-# --------------------------------------------------------------------------- Telegram
-
-ICONES = {"Adopté": "✅", "Rejeté": "❌", "Tombé": "⚪️", "Non soutenu": "⚪️", "Retiré": "↩️",
-          "Irrecevable": "🚫", "Irrecevable 40": "🚫"}
-
-
-def filtrer(evenements, regles):
-    types = set(regles.get("types") or ["nouveau", "sort", "etat"])
-
-    def correspond(valeur, liste):
-        return not liste or any(x.lower() in (valeur or "").lower() for x in liste)
-
-    res = []
-    for e in evenements:
-        if e["type"] not in types:
-            continue
-        if not correspond(e["grp"] + " " + e["aut"], regles.get("groupes_ou_auteurs")):
-            continue
-        if not correspond(e["organe"], regles.get("organes")):
-            continue
-        if not correspond(e["art"], regles.get("articles")):
-            continue
-        res.append(e)
-    return res
-
-
-def ligne_telegram(e):
-    def esc(texte):
-        return html.escape(texte or "", quote=False)
-
-    titre = f"{esc(e['dossier_nom'])} · {esc(e['organe'])}"
-    qui = esc(e["aut"] + (f" ({e['grp']})" if e["grp"] else ""))
-    if e["type"] == "nouveau":
-        tete = f"🆕 <b>n° {esc(e['num'])}</b> — {esc(e['art'])}"
-    else:
-        tete = f"{ICONES.get(e['apres'], '🔄')} <b>{esc(e['apres'])}</b> · n° {esc(e['num'])} — {esc(e['art'])}"
-    return f"{tete}\n{qui}\n<i>{titre}</i> · <a href=\"{e['url']}\">voir</a>"
-
-
-def envoyer_telegram(texte):
-    jeton, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not jeton or not chat:
-        journal("(Telegram non configuré : message non envoyé)")
-        return False
-    ok = True
-    morceaux, courant = [], ""
-    for bloc in texte.split("\n\n"):
-        if len(courant) + len(bloc) > 3800:
-            morceaux.append(courant)
-            courant = ""
-        courant += bloc + "\n\n"
-    if courant.strip():
-        morceaux.append(courant)
-    for m in morceaux:
-        donnees = urllib.parse.urlencode({"chat_id": chat, "text": m.strip(), "parse_mode": "HTML",
-                                          "disable_web_page_preview": "true"}).encode()
-        req = urllib.request.Request(f"https://api.telegram.org/bot{jeton}/sendMessage", data=donnees)
-        try:
-            urllib.request.urlopen(req, timeout=30).read()
-        except urllib.error.HTTPError as e:
-            journal(f"Erreur Telegram : {e.code} {e.read()[:200]!r}")
-            ok = False
-        except urllib.error.URLError as e:
-            journal(f"Telegram injoignable : {e}")
-            ok = False
-        time.sleep(1)
-    return ok
-
-
-def confirmer_activation():
-    """Premier message Telegram, envoyé une seule fois dès que le bot est configuré."""
-    etat = lire_json(DONNEES / "etat_interne.json", {})
-    if etat.get("confirmation_envoyee") or not os.environ.get("TELEGRAM_TOKEN"):
-        return
-    index = lire_json(DONNEES / "index.json", {})
-    lignes = "\n".join(f"• {html.escape(d['nom'])} : {sum(e['total'] for e in d['examens'])} amendements"
-                       for d in index.get("dossiers", []))
-    if envoyer_telegram("✅ <b>Veille amendements</b> : suivi activé.\n" + lignes +
-                        "\n\nVous recevrez ici les nouveaux amendements et les changements de sort."):
-        etat["confirmation_envoyee"] = True
-        ecrire_json(DONNEES / "etat_interne.json", etat)
-
-
-def alerter(evenements, config):
-    regles = config.get("alertes", {})
-    retenus = filtrer(evenements, regles)
-    if not retenus:
-        return
-    seuil = int(regles.get("resume_au_dela_de", 12))
-    if len(retenus) <= seuil:
-        envoyer_telegram("\n\n".join(ligne_telegram(e) for e in retenus))
-        return
-    # Résumé : comptes par dossier et par type, puis les premiers éléments
-    comptes = {}
-    for e in retenus:
-        cle = (e["dossier_nom"], "Nouveaux" if e["type"] == "nouveau" else (e["apres"] or "Autres"))
-        comptes[cle] = comptes.get(cle, 0) + 1
-    lignes = [f"📋 <b>{len(retenus)} changements</b>"]
-    for (dossier, quoi), n in sorted(comptes.items()):
-        lignes.append(f"• {html.escape(dossier)} — {html.escape(quoi)} : {n}")
-    texte = "\n".join(lignes) + "\n\n" + "\n\n".join(ligne_telegram(e) for e in retenus[:8])
-    if len(retenus) > 8:
-        texte += f"\n\n… et {len(retenus) - 8} autres dans l'app."
-    envoyer_telegram(texte)
-
-
-# --------------------------------------------------------------------------- programme
-
 def main():
     p = argparse.ArgumentParser(description="Collecte des amendements de l'Assemblée nationale")
     p.add_argument("--complet", action="store_true", help="relire intégralement tous les examens")
-    p.add_argument("--sans-alerte", action="store_true", help="ne rien envoyer sur Telegram")
     args = p.parse_args()
     config = lire_json(CONFIG, None)
     if not config:
         sys.exit("config.json introuvable ou illisible")
 
     try:
-        evenements = Collecte(config, complet=args.complet).executer()
-    except Exception as e:  # on enregistre l'erreur et on prévient une seule fois
+        Collecte(config, complet=args.complet).executer()
+    except Exception as e:  # on enregistre l'erreur : l'app l'affiche dans un bandeau
         journal(f"ERREUR : {type(e).__name__} : {e}")
         index = lire_json(DONNEES / "index.json", {})
         index.update({"statut": "erreur", "message": f"{type(e).__name__} : {e}", "maj_erreur": maintenant()})
         ecrire_json(DONNEES / "index.json", index)
-        etat = lire_json(DONNEES / "etat_interne.json", {})
-        if not etat.get("erreur_signalee") and not args.sans_alerte:
-            envoyer_telegram("⚠️ <b>Veille amendements</b> : la collecte a échoué.\n"
-                             f"<code>{html.escape(type(e).__name__ + ' : ' + str(e))[:500]}</code>\n"
-                             "Les alertes reprendront automatiquement dès que la source sera de nouveau lisible.")
-            etat["erreur_signalee"] = True
-            ecrire_json(DONNEES / "etat_interne.json", etat)
         sys.exit(1)
-
-    if not args.sans_alerte:
-        confirmer_activation()
-        alerter(evenements, config)
 
 
 if __name__ == "__main__":
