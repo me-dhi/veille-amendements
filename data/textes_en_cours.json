@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T19:52:58+00:00",
+ "maj": "2026-12-14T08:48:11+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -10,11 +10,11 @@
     "3609"
    ],
    "suivi": true,
-   "j1": 26,
-   "j7": 1966,
-   "j30": 1966,
+   "j1": 6,
+   "j7": 1988,
+   "j30": 1988,
    "a_discuter": 56,
-   "total": 15860,
+   "total": 15882,
    "examens": [
     {
      "uid": "EXANR5L17PO59048B3609P0D1",
@@ -32,11 +32,11 @@
      "lecture": "Nouvelle Lecture",
      "texte": "3609",
      "organe": "Séance publique",
-     "j1": 26,
-     "j7": 1897,
-     "j30": 1897,
+     "j1": 6,
+     "j7": 1919,
+     "j30": 1919,
      "a_discuter": 52,
-     "total": 1897
+     "total": 1919
     }
    ],
    "nature": "Projet de loi",
@@ -104,7 +104,7 @@
    ],
    "suivi": false,
    "j1": 0,
-   "j7": 202,
+   "j7": 137,
    "j30": 242,
    "a_discuter": 83,
    "total": 242,
@@ -115,7 +115,7 @@
      "texte": "3541",
      "organe": "Séance publique",
      "j1": 0,
-     "j7": 202,
+     "j7": 137,
      "j30": 209,
      "a_discuter": 83,
      "total": 209
@@ -130,45 +130,6 @@
      "j30": 33,
      "a_discuter": 0,
      "total": 33
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-27"
-  },
-  {
-   "uid": "DLR5L17N55191",
-   "titre": "Mieux protéger, mieux gérer et mieux valoriser la forêt et ses produits pour répondre aux enjeux de lutte contre le changement climatique, d’adaptation à ses effets et de stockage du carbone dans les matériaux en bois",
-   "numeros": [
-    "3419"
-   ],
-   "suivi": true,
-   "j1": 0,
-   "j7": 162,
-   "j30": 274,
-   "a_discuter": 139,
-   "total": 274,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO419865B3419P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3419",
-     "organe": "Développement durable",
-     "j1": 0,
-     "j7": 0,
-     "j30": 104,
-     "a_discuter": 0,
-     "total": 104
-    },
-    {
-     "uid": "EXANR5L17PO838901B3419P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3419",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 162,
-     "j30": 170,
-     "a_discuter": 139,
-     "total": 170
     }
    ],
    "nature": "Proposition de loi",
@@ -203,45 +164,6 @@
    "depot": "2025-12-02"
   },
   {
-   "uid": "DLR5L17N55151",
-   "titre": "Instaurer une motion de censure constructive",
-   "numeros": [
-    "3395"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 46,
-   "j30": 95,
-   "a_discuter": 45,
-   "total": 95,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B3395P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3395",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 0,
-     "j30": 44,
-     "a_discuter": 0,
-     "total": 44
-    },
-    {
-     "uid": "EXANR5L17PO838901B3395P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3395",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 46,
-     "j30": 51,
-     "a_discuter": 45,
-     "total": 51
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-22"
-  },
-  {
    "uid": "DLR5L17N55306",
    "titre": "Renforcer la réponse pénale contre les narcotrafiquants",
    "numeros": [
@@ -268,74 +190,6 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2026-11-24"
-  },
-  {
-   "uid": "DLR5L17N54344",
-   "titre": "Projet de loi relatif à la régulation de l'enseignement supérieur privé",
-   "numeros": [
-    "2860",
-    "3605"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 40,
-   "j30": 282,
-   "a_discuter": 0,
-   "total": 282,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO419604B2860P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "2860",
-     "organe": "Affaires culturelles et éducation",
-     "j1": 0,
-     "j7": 40,
-     "j30": 282,
-     "a_discuter": 0,
-     "total": 282
-    }
-   ],
-   "nature": "Projet de loi",
-   "depot": "2026-06-02"
-  },
-  {
-   "uid": "DLR5L17N53140",
-   "titre": "Projet de loi portant diverses dispositions d'adaptation au droit de l’Union européenne en matière économique, financière, environnementale, énergétique, d’information, de transport, de santé, d’agriculture et de pêche",
-   "numeros": [
-    "2518"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 40,
-   "j30": 85,
-   "a_discuter": 0,
-   "total": 85,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59048B2518P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "2518",
-     "organe": "Finances",
-     "j1": 0,
-     "j7": 33,
-     "j30": 68,
-     "a_discuter": 0,
-     "total": 68
-    },
-    {
-     "uid": "EXANR5L17PO59051B2518P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "2518",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 7,
-     "j30": 17,
-     "a_discuter": 0,
-     "total": 17
-    }
-   ],
-   "nature": "Projet de loi",
-   "depot": "2026-02-20"
   },
   {
    "uid": "DLR5L17N55309",
@@ -394,44 +248,43 @@
    "depot": "2026-11-24"
   },
   {
-   "uid": "DLR5L17N54988",
-   "titre": "Renforcer la protection et l’accompagnement des dirigeants d’entreprise confrontés à la maladie",
+   "uid": "DLR5L17N53140",
+   "titre": "Projet de loi portant diverses dispositions d'adaptation au droit de l’Union européenne en matière économique, financière, environnementale, énergétique, d’information, de transport, de santé, d’agriculture et de pêche",
    "numeros": [
-    "3243",
-    "3545"
+    "2518"
    ],
    "suivi": false,
    "j1": 0,
    "j7": 33,
-   "j30": 59,
+   "j30": 85,
    "a_discuter": 0,
-   "total": 59,
+   "total": 85,
    "examens": [
     {
-     "uid": "EXANR5L17PO420120B3243P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3243",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 0,
-     "j30": 24,
-     "a_discuter": 0,
-     "total": 24
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3545P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3545",
-     "organe": "Séance publique",
+     "uid": "EXANR5L17PO59048B2518P0D1",
+     "lecture": "1ère lecture (2ème assemblée saisie)",
+     "texte": "2518",
+     "organe": "Finances",
      "j1": 0,
      "j7": 33,
-     "j30": 35,
+     "j30": 68,
      "a_discuter": 0,
-     "total": 35
+     "total": 68
+    },
+    {
+     "uid": "EXANR5L17PO59051B2518P0D1",
+     "lecture": "1ère lecture (2ème assemblée saisie)",
+     "texte": "2518",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 0,
+     "j30": 17,
+     "a_discuter": 0,
+     "total": 17
     }
    ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-06"
+   "nature": "Projet de loi",
+   "depot": "2026-02-20"
   },
   {
    "uid": "DLR5L17N54951",
@@ -443,9 +296,9 @@
    "suivi": true,
    "j1": 0,
    "j7": 29,
-   "j30": 2248,
+   "j30": 2255,
    "a_discuter": 182,
-   "total": 7029,
+   "total": 7036,
    "examens": [
     {
      "uid": "EXANR5L17PO420120B3488P0D1",
@@ -465,9 +318,9 @@
      "organe": "Séance publique",
      "j1": 0,
      "j7": 29,
-     "j30": 1326,
+     "j30": 1333,
      "a_discuter": 77,
-     "total": 1326
+     "total": 1333
     }
    ],
    "nature": "Projet de loi",
@@ -588,46 +441,6 @@
    "depot": "2026-05-27"
   },
   {
-   "uid": "DLR5L17N55145",
-   "titre": "Instaurer une négociation obligatoire sur la situation des parents isolés",
-   "numeros": [
-    "3376",
-    "3549"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 16,
-   "j30": 48,
-   "a_discuter": 7,
-   "total": 48,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO420120B3376P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3376",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 0,
-     "j30": 25,
-     "a_discuter": 0,
-     "total": 25
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3549P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3549",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 16,
-     "j30": 23,
-     "a_discuter": 7,
-     "total": 23
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-20"
-  },
-  {
    "uid": "DLR5L17N51430",
    "titre": "Instauration d’une règle d’or budgétaire pour un retour à l’équilibre des finances publiques",
    "numeros": [
@@ -654,46 +467,6 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2025-02-03"
-  },
-  {
-   "uid": "DLR5L17N55184",
-   "titre": "Faciliter le financement de la rénovation énergétique par les économies d'énergie",
-   "numeros": [
-    "3412",
-    "3559"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 13,
-   "j30": 34,
-   "a_discuter": 0,
-   "total": 34,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59048B3412P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3412",
-     "organe": "Finances",
-     "j1": 0,
-     "j7": 0,
-     "j30": 18,
-     "a_discuter": 0,
-     "total": 18
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3559P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3559",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 13,
-     "j30": 16,
-     "a_discuter": 0,
-     "total": 16
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-27"
   },
   {
    "uid": "DLR5L17N54935",
@@ -753,44 +526,72 @@
    "depot": "2026-07-10"
   },
   {
-   "uid": "DLR5L16N48687",
-   "titre": "Proposition de loi visant à conforter la filière cinématographique en France",
+   "uid": "DLR5L17N54344",
+   "titre": "Projet de loi relatif à la régulation de l'enseignement supérieur privé",
    "numeros": [
-    "131",
-    "3543"
+    "2860",
+    "3605"
    ],
    "suivi": false,
    "j1": 0,
-   "j7": 6,
-   "j30": 10,
+   "j7": 7,
+   "j30": 282,
    "a_discuter": 0,
-   "total": 10,
+   "total": 282,
    "examens": [
     {
-     "uid": "EXANR5L17PO419604B0131P0D1",
+     "uid": "EXANR5L17PO419604B2860P0D1",
      "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "131",
+     "texte": "2860",
      "organe": "Affaires culturelles et éducation",
      "j1": 0,
-     "j7": 0,
-     "j30": 4,
+     "j7": 7,
+     "j30": 282,
      "a_discuter": 0,
-     "total": 4
+     "total": 282
+    }
+   ],
+   "nature": "Projet de loi",
+   "depot": "2026-06-02"
+  },
+  {
+   "uid": "DLR5L17N55151",
+   "titre": "Instaurer une motion de censure constructive",
+   "numeros": [
+    "3395"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 5,
+   "j30": 95,
+   "a_discuter": 45,
+   "total": 95,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B3395P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3395",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 0,
+     "j30": 44,
+     "a_discuter": 0,
+     "total": 44
     },
     {
-     "uid": "EXANR5L17PO838901BTC3543P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "3543",
+     "uid": "EXANR5L17PO838901B3395P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3395",
      "organe": "Séance publique",
      "j1": 0,
-     "j7": 6,
-     "j30": 6,
-     "a_discuter": 0,
-     "total": 6
+     "j7": 5,
+     "j30": 51,
+     "a_discuter": 45,
+     "total": 51
     }
    ],
    "nature": "Proposition de loi",
-   "depot": "2024-07-23"
+   "depot": "2026-10-22"
   },
   {
    "uid": "DLR5L17N53375",
@@ -843,7 +644,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 487,
+   "j30": 461,
    "a_discuter": 0,
    "total": 708,
    "examens": [
@@ -854,13 +655,52 @@
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 487,
+     "j30": 461,
      "a_discuter": 0,
      "total": 537
     }
    ],
    "nature": "Proposition de loi",
    "depot": "2025-10-28"
+  },
+  {
+   "uid": "DLR5L17N55191",
+   "titre": "Mieux protéger, mieux gérer et mieux valoriser la forêt et ses produits pour répondre aux enjeux de lutte contre le changement climatique, d’adaptation à ses effets et de stockage du carbone dans les matériaux en bois",
+   "numeros": [
+    "3419"
+   ],
+   "suivi": true,
+   "j1": 0,
+   "j7": 0,
+   "j30": 274,
+   "a_discuter": 139,
+   "total": 274,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO419865B3419P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3419",
+     "organe": "Développement durable",
+     "j1": 0,
+     "j7": 0,
+     "j30": 104,
+     "a_discuter": 0,
+     "total": 104
+    },
+    {
+     "uid": "EXANR5L17PO838901B3419P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3419",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 170,
+     "a_discuter": 139,
+     "total": 170
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-27"
   },
   {
    "uid": "DLR5L17N55141",
@@ -992,7 +832,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 162,
+   "j30": 156,
    "a_discuter": 85,
    "total": 189,
    "examens": [
@@ -1014,7 +854,7 @@
      "organe": "Lois",
      "j1": 0,
      "j7": 0,
-     "j30": 11,
+     "j30": 5,
      "a_discuter": 0,
      "total": 38
     }
@@ -1259,7 +1099,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 104,
+   "j30": 99,
    "a_discuter": 82,
    "total": 113,
    "examens": [
@@ -1273,17 +1113,6 @@
      "j30": 99,
      "a_discuter": 82,
      "total": 99
-    },
-    {
-     "uid": "EXANR5L17PO59051B3335P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3335",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 0,
-     "j30": 5,
-     "a_discuter": 0,
-     "total": 14
     }
    ],
    "nature": "Proposition de loi",
@@ -1489,85 +1318,6 @@
    "depot": "2026-07-23"
   },
   {
-   "uid": "DLR5L17N55084",
-   "titre": "Moderniser les communications d’urgence",
-   "numeros": [
-    "3319",
-    "3480"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 68,
-   "a_discuter": 27,
-   "total": 74,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO419610B3319P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3319",
-     "organe": "Affaires économiques",
-     "j1": 0,
-     "j7": 0,
-     "j30": 37,
-     "a_discuter": 0,
-     "total": 43
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3480P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3480",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 31,
-     "a_discuter": 27,
-     "total": 31
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-13"
-  },
-  {
-   "uid": "DLR5L17N55097",
-   "titre": "Lever les contraintes pesant sur le foncier",
-   "numeros": [
-    "3332"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 66,
-   "a_discuter": 50,
-   "total": 71,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO419865B3332P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3332",
-     "organe": "Développement durable",
-     "j1": 0,
-     "j7": 0,
-     "j30": 16,
-     "a_discuter": 0,
-     "total": 21
-    },
-    {
-     "uid": "EXANR5L17PO838901B3332P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3332",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 50,
-     "a_discuter": 50,
-     "total": 50
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-13"
-  },
-  {
    "uid": "DLR5L17N55127",
    "titre": "Instaurer un plan décennal de rénovation du bâti scolaire",
    "numeros": [
@@ -1635,6 +1385,165 @@
    ],
    "nature": "Projet de loi",
    "depot": "2026-10-21"
+  },
+  {
+   "uid": "DLR5L17N55097",
+   "titre": "Lever les contraintes pesant sur le foncier",
+   "numeros": [
+    "3332"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 60,
+   "a_discuter": 50,
+   "total": 71,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO419865B3332P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3332",
+     "organe": "Développement durable",
+     "j1": 0,
+     "j7": 0,
+     "j30": 10,
+     "a_discuter": 0,
+     "total": 21
+    },
+    {
+     "uid": "EXANR5L17PO838901B3332P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3332",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 50,
+     "a_discuter": 50,
+     "total": 50
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-13"
+  },
+  {
+   "uid": "DLR5L17N54988",
+   "titre": "Renforcer la protection et l’accompagnement des dirigeants d’entreprise confrontés à la maladie",
+   "numeros": [
+    "3243",
+    "3545"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 59,
+   "a_discuter": 0,
+   "total": 59,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO420120B3243P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3243",
+     "organe": "Affaires sociales",
+     "j1": 0,
+     "j7": 0,
+     "j30": 24,
+     "a_discuter": 0,
+     "total": 24
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3545P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3545",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 35,
+     "a_discuter": 0,
+     "total": 35
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-06"
+  },
+  {
+   "uid": "DLR5L17N55084",
+   "titre": "Moderniser les communications d’urgence",
+   "numeros": [
+    "3319",
+    "3480"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 55,
+   "a_discuter": 27,
+   "total": 74,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO419610B3319P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3319",
+     "organe": "Affaires économiques",
+     "j1": 0,
+     "j7": 0,
+     "j30": 24,
+     "a_discuter": 0,
+     "total": 43
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3480P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3480",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 31,
+     "a_discuter": 27,
+     "total": 31
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-13"
+  },
+  {
+   "uid": "DLR5L17N55145",
+   "titre": "Instaurer une négociation obligatoire sur la situation des parents isolés",
+   "numeros": [
+    "3376",
+    "3549"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 48,
+   "a_discuter": 7,
+   "total": 48,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO420120B3376P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3376",
+     "organe": "Affaires sociales",
+     "j1": 0,
+     "j7": 0,
+     "j30": 25,
+     "a_discuter": 0,
+     "total": 25
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3549P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3549",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 23,
+     "a_discuter": 7,
+     "total": 23
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-20"
   },
   {
    "uid": "DLR5L17N53067",
@@ -1803,6 +1712,46 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2024-07-23"
+  },
+  {
+   "uid": "DLR5L17N55184",
+   "titre": "Faciliter le financement de la rénovation énergétique par les économies d'énergie",
+   "numeros": [
+    "3412",
+    "3559"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 34,
+   "a_discuter": 0,
+   "total": 34,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59048B3412P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3412",
+     "organe": "Finances",
+     "j1": 0,
+     "j7": 0,
+     "j30": 18,
+     "a_discuter": 0,
+     "total": 18
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3559P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3559",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 16,
+     "a_discuter": 0,
+     "total": 16
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-27"
   },
   {
    "uid": "DLR5L16N47217",
@@ -2179,6 +2128,46 @@
    ],
    "nature": "Proposition de résolution",
    "depot": "2026-05-05"
+  },
+  {
+   "uid": "DLR5L16N48687",
+   "titre": "Proposition de loi visant à conforter la filière cinématographique en France",
+   "numeros": [
+    "131",
+    "3543"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 10,
+   "a_discuter": 0,
+   "total": 10,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO419604B0131P0D1",
+     "lecture": "1ère lecture (2ème assemblée saisie)",
+     "texte": "131",
+     "organe": "Affaires culturelles et éducation",
+     "j1": 0,
+     "j7": 0,
+     "j30": 4,
+     "a_discuter": 0,
+     "total": 4
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3543P0D1",
+     "lecture": "1ère lecture (2ème assemblée saisie)",
+     "texte": "3543",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 6,
+     "a_discuter": 0,
+     "total": 6
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2024-07-23"
   },
   {
    "uid": "DLR5L17N55223",
