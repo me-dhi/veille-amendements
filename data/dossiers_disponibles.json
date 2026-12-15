@@ -292,6 +292,10 @@
   "libelle": "Adapter le code pénal aux enjeux du numérique (Textes : 3416)"
  },
  {
+  "uid": "DLR5L17N55442",
+  "libelle": "Adapter le régime de contrôle des accélérateurs de particules (Textes : 3646)"
+ },
+ {
   "uid": "DLR5L17N52945",
   "libelle": "Adapter le système de cotisations sociales à l’ère de l’automatisation du travail (Textes : 1930)"
  },
@@ -952,6 +956,10 @@
   "libelle": "Conditions des délégations de compétences en matière de transports scolaires (Textes : 43)"
  },
  {
+  "uid": "DLR5L17N55427",
+  "libelle": "Conférer une reconnaissance du vote blanc lors de l’élection des députés, des sénateurs, des conseillers régionaux, des conseillers départementaux, des conseillers métropolitains de Lyon, des conseillers municipaux et des conseillers communautaires et lors d’un référendum (Textes : 3631)"
+ },
+ {
   "uid": "DLR5L17N55083",
   "libelle": "Confier à l'Autorité de régulation de la communication audiovisuelle et numérique les missions prévues par le règlement européen sur la liberté des médias (Textes : 3318)"
  },
@@ -1264,6 +1272,10 @@
   "libelle": "Créer un Pass Navigo rural pour garantir le droit à la mobilité dans les territoires ruraux et périurbains (Textes : 3260)"
  },
  {
+  "uid": "DLR5L17N55435",
+  "libelle": "Créer un plan d'épargne dépendance pour mieux préparer le grand âge (Textes : 3639)"
+ },
+ {
   "uid": "DLR5L17N53400",
   "libelle": "Créer un registre national des sépultures des soldats mort pour la France dispersées dans les cimetières communaux (Textes : 2283)"
  },
@@ -1482,6 +1494,10 @@
  {
   "uid": "DLR5L17N54551",
   "libelle": "Détecter et éloigner les prédateurs sexuels (Textes : 2964)"
+ },
+ {
+  "uid": "DLR5L17N55421",
+  "libelle": "Développement du dialogue social dans le sport professionnel et au statut des dirigeants sportifs (Textes : 3625)"
  },
  {
   "uid": "DLR5L15N36236",
@@ -2076,6 +2092,10 @@
   "libelle": "Expérimentation vers l'instauration d'une sécurité sociale de l'alimentation (Textes : 386, 932)"
  },
  {
+  "uid": "DLR5L17N55420",
+  "libelle": "Expérimenter en zone rurale l'attribution prioritaire de logements sociaux aux demandeurs pouvant se rendre à leur lieu de travail par un moyen de mobilité douce (Textes : 3624)"
+ },
+ {
   "uid": "DLR5L17N52869",
   "libelle": "Expérimenter la décentralisation de la compétence rénovation énergétique des logements aux intercommunalités et aux départements (Textes : 1881)"
  },
@@ -2122,6 +2142,10 @@
  {
   "uid": "DLR5L17N55354",
   "libelle": "Faciliter l'accession à la propriété en prolongeant et en renforçant le prêt à taux zéro (Textes : 3562)"
+ },
+ {
+  "uid": "DLR5L17N55428",
+  "libelle": "Faciliter l'exercice en France des vétérinaires diplômés au Royaume-Uni ayant débuté leurs études avant le Brexit (Textes : 3632)"
  },
  {
   "uid": "DLR5L17N54723",
@@ -2408,6 +2432,10 @@
   "libelle": "Garantir à tous les travailleurs les conditions d’une vie digne en instaurant l’échelle mobile des salaires (Textes : 2893)"
  },
  {
+  "uid": "DLR5L17N55434",
+  "libelle": "Garantir aux agriculteurs des débouchés sûrs et une juste rémunération (Textes : 3638)"
+ },
+ {
   "uid": "DLR5L17N54305",
   "libelle": "Garantir aux enfants placés le bénéfice des prestations familiales (Textes : 2781)"
  },
@@ -2486,6 +2514,10 @@
  {
   "uid": "DLR5L17N53070",
   "libelle": "Garantir l’accès à l’école dans les communes de moins de cinq cents habitants et situées en zone de montagne (Textes : 2040)"
+ },
+ {
+  "uid": "DLR5L17N55438",
+  "libelle": "Garantir l’accès à la mobilité dans les territoires ruraux (Textes : 3642)"
  },
  {
   "uid": "DLR5L17N54717",
@@ -2758,6 +2790,10 @@
  {
   "uid": "DLR5L17N50930",
   "libelle": "Garantir les remboursements des produits et prestations médicales aux personnes en situation de handicap (Textes : 599)"
+ },
+ {
+  "uid": "DLR5L17N55440",
+  "libelle": "Garantir sans délai le lancement du troisième programme national de renouvellement urbain et la reconstruction après les incendies de l’été 2026 (Textes : 3644)"
  },
  {
   "uid": "DLR5L17N54124",
@@ -3108,8 +3144,16 @@
   "libelle": "Instaurer la responsabilité pénale des mineurs à 16 ans  et renforcer la responsabilité pénale des parents (Textes : 2561, 3482)"
  },
  {
+  "uid": "DLR5L17N55433",
+  "libelle": "Instaurer la responsabilité pénale des mineurs à 16 ans et renforçant la responsabilité pénale des parents (Textes : 3637)"
+ },
+ {
   "uid": "DLR5L17N54653",
   "libelle": "Instaurer la suspension du paiement du loyer pour les logements ne protégeant pas leurs occupants des fortes chaleurs (Textes : 3044)"
+ },
+ {
+  "uid": "DLR5L17N55426",
+  "libelle": "Instaurer le droit de vote à seize ans (Textes : 3630)"
  },
  {
   "uid": "DLR5L17N53061",
@@ -4136,6 +4180,10 @@
   "libelle": "Le traitement judiciaire et institutionnel des affaires d’inceste parental, notamment paternel, et les dysfonctionnements dans la prise en charge des signalements (Textes : 2073)"
  },
  {
+  "uid": "DLR5L17N55415",
+  "libelle": "Les activités des Groupes antiterroristes de libération sur le territoire français et le rôle des autorités françaises (Textes : 3618)"
+ },
+ {
   "uid": "DLR5L17N50353",
   "libelle": "Les carences de l’action publique en matière de protection de l’enfance et les décès et disparitions d’enfants placés à l’aide sociale à l’enfance (Textes : 188)"
  },
@@ -4460,6 +4508,10 @@
   "libelle": "Lutter contre la vacance des locaux commerciaux (Textes : 2499)"
  },
  {
+  "uid": "DLR5L17N55424",
+  "libelle": "Lutter contre la vie chère en Corse (Textes : 3628)"
+ },
+ {
   "uid": "DLR5L17N50600",
   "libelle": "Lutter contre la violence et les comportements racistes dans les enceintes sportives (Textes : 337)"
  },
@@ -4562,6 +4614,10 @@
  {
   "uid": "DLR5L17N52205",
   "libelle": "Lutter contre les symboles haineux dans l'espace public (Textes : 1499)"
+ },
+ {
+  "uid": "DLR5L17N55423",
+  "libelle": "Lutter contre les troubles du neurodéveloppement (Textes : 3627)"
  },
  {
   "uid": "DLR5L17N51816",
@@ -4892,6 +4948,10 @@
   "libelle": "Moderniser et rééquilibrer le fonctionnement du titre-restaurant (Textes : 2892, 3274, 3487, 3600)"
  },
  {
+  "uid": "DLR5L17N55436",
+  "libelle": "Moderniser et renforcer le dispositif d’exonération de cotisations sociales patronales applicable à Saint-Pierre-et Miquelon afin de soutenir l’emploi privé et la diversification économique de l’archipel (Textes : 3640)"
+ },
+ {
   "uid": "DLR5L17N52958",
   "libelle": "Moderniser et simplifier la protection juridique des majeurs (Textes : 1943, 2753)"
  },
@@ -4914,6 +4974,10 @@
  {
   "uid": "DLR5L17N50432",
   "libelle": "Moderniser les installations hydroélectriques pour renforcer la souveraineté énergétique de la France (Textes : 275)"
+ },
+ {
+  "uid": "DLR5L17N55419",
+  "libelle": "Moderniser les outils d'aménagement foncier par la création d'un droit de préemption d'intérêt public et l'autorisation de la préemption parcellaire partielle (Textes : 3623)"
  },
  {
   "uid": "DLR5L17N53044",
@@ -5292,6 +5356,10 @@
   "libelle": "Permettre une gestion optimisée de la production, du transport et du stockage d’eau destinée à la consommation humaine (Textes : 1062)"
  },
  {
+  "uid": "DLR5L17N55417",
+  "libelle": "Permettre, aux côtés des intercommunalités rurales, à davantage de structures d’être maîtres d’ouvrage de bâtiments à vocation économique (Textes : 3621)"
+ },
+ {
   "uid": "DLR5L17N53757",
   "libelle": "Perte de compétitivité des filières agricoles françaises, au rôle de l’industrie agroalimentaire et causes de la balance commerciale agricole française déficitaire (Textes : 2482)"
  },
@@ -5576,6 +5644,10 @@
   "libelle": "Prendre des mesures d’urgence contre la vie chère et réguler la concentration des acteurs économiques dans les territoires d’outre-mer (Textes : 522, 698)"
  },
  {
+  "uid": "DLR5L17N55441",
+  "libelle": "Prendre en compte la cherté de la vie dans la retraite des fonctionnaires ultramarins (Textes : 3645)"
+ },
+ {
   "uid": "DLR5L17N51438",
   "libelle": "Préserver l’avenir des musées privés français (Textes : 888)"
  },
@@ -5618,6 +5690,10 @@
  {
   "uid": "DLR5L17N55380",
   "libelle": "Prévenir et mieux réprimer l’inceste (Textes : 3588)"
+ },
+ {
+  "uid": "DLR5L17N55422",
+  "libelle": "Prévenir et soulager la douleur lors de la pose de stérilet et autres actes gynécologiques invasifs (Textes : 3626)"
  },
  {
   "uid": "DLR5L17N55088",
@@ -5954,6 +6030,10 @@
  {
   "uid": "DLR5L17N53140",
   "libelle": "Projet de loi portant diverses dispositions d'adaptation au droit de l’Union européenne en matière économique, financière, environnementale, énergétique, d’information, de transport, de santé, d’agriculture et de pêche (Textes : 2518)"
+ },
+ {
+  "uid": "DLR5L17N55122",
+  "libelle": "Projet de loi portant diverses dispositions relatives au secteur nucléaire (Textes : 3648)"
  },
  {
   "uid": "DLR5L17N53600",
@@ -7324,6 +7404,10 @@
   "libelle": "Réduire la précarité sociale et monétaire des familles monoparentales (Textes : 1340)"
  },
  {
+  "uid": "DLR5L17N55429",
+  "libelle": "Réduire la présence de pesticides dans l’air (Textes : 3633)"
+ },
+ {
   "uid": "DLR5L17N54990",
   "libelle": "Réduire le coût de raccordement électrique des sites industriels et à accélérer l’électrification de l’industrie (Textes : 3245)"
  },
@@ -7402,6 +7486,10 @@
  {
   "uid": "DLR5L17N50438",
   "libelle": "Réforme du statut de l’élu local (Textes : 207)"
+ },
+ {
+  "uid": "DLR5L17N55439",
+  "libelle": "Réformer et moderniser le régime d’indemnisation des dégâts de grand gibier (Textes : 3643)"
  },
  {
   "uid": "DLR5L17N50674",
@@ -7660,6 +7748,10 @@
   "libelle": "Rendre les dépenses des travaux de résorption des décharges littorales exposés sur le domaine public maritime éligibles au bénéfice du dispositif du fonds de compensation de la taxe sur la valeur ajoutée (Textes : 809)"
  },
  {
+  "uid": "DLR5L17N55431",
+  "libelle": "Rendre lisibles les prix de la recharge des véhicules électriques et faciliter la recharge en habitat collectif (Textes : 3635)"
+ },
+ {
   "uid": "DLR5L17N54716",
   "libelle": "Rendre obligatoire l'attestation numérique d'honorabilité pour les éducateurs sportifs, les bénévoles du sport, les professeurs et les accompagnateurs de sorties scolaires (Textes : 3086)"
  },
@@ -7754,6 +7846,10 @@
  {
   "uid": "DLR5L17N53878",
   "libelle": "Rendre publics les avis du Conseil d’État sur les projets et sur les propositions de loi (Textes : 2569, 2796)"
+ },
+ {
+  "uid": "DLR5L17N55430",
+  "libelle": "Rendre systématique l'information du consommateur sur l'origine des fleurs coupées par le moyen de l'étiquetage (Textes : 3634)"
  },
  {
   "uid": "DLR5L17N55342",
@@ -8376,6 +8472,10 @@
   "libelle": "Renforcer les conditionnalités des aides publiques à destination des entreprises (Textes : 3579)"
  },
  {
+  "uid": "DLR5L17N55432",
+  "libelle": "Renforcer les conditionnalités des aides publiques à destination des entreprises (Textes : 3636)"
+ },
+ {
   "uid": "DLR5L17N51039",
   "libelle": "Renforcer les conditions d'accès à la nationalité française à Mayotte (Textes : 1176, 1199, 693, 864)"
  },
@@ -8868,6 +8968,14 @@
   "libelle": "Sécuriser le mécanisme de purge des nullités (Textes : 192)"
  },
  {
+  "uid": "DLR5L17N55437",
+  "libelle": "Sécuriser le recours aux prestations de services agricoles (Textes : 3641)"
+ },
+ {
+  "uid": "DLR5L17N55425",
+  "libelle": "Sécuriser le régime des biens affectés à l’exploitation des casinos (Textes : 3629)"
+ },
+ {
   "uid": "DLR5L17N55132",
   "libelle": "Sécuriser les budgets publics de restauration scolaire et de périscolaires par le prélèvement sur les prestations familiales (Textes : 3363)"
  },
@@ -8917,7 +9025,7 @@
  },
  {
   "uid": "DLR5L17N51453",
-  "libelle": "Simplifier l'ouverture des débits de boisson en zone rurale (Textes : 1026, 3398, 904)"
+  "libelle": "Simplifier l'ouverture des débits de boisson en zone rurale (Textes : 1026, 3398, 3619, 904)"
  },
  {
   "uid": "DLR5L17N52538",
@@ -9110,6 +9218,10 @@
  {
   "uid": "DLR5L17N55359",
   "libelle": "Supprimer l'exonération fiscale accordée aux parcs éoliens en mer l'année de leur mise en service (Textes : 3567)"
+ },
+ {
+  "uid": "DLR5L17N55418",
+  "libelle": "Supprimer l'obligation d'élaboration d'un schéma de cohérence territoriale pour les intercommunalités rurales (Textes : 3622)"
  },
  {
   "uid": "DLR5L17N53274",
