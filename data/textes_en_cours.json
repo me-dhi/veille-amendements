@@ -1,7 +1,60 @@
 {
- "maj": "2026-12-16T13:29:23+00:00",
+ "maj": "2026-12-16T21:26:30+00:00",
  "fenetre_jours": 30,
  "textes": [
+  {
+   "uid": "DLR5L17N54608",
+   "titre": "La relance et la décentralisation du logement",
+   "numeros": [
+    "3058",
+    "3188",
+    "3561",
+    "3604"
+   ],
+   "suivi": false,
+   "j1": 3,
+   "j7": 308,
+   "j30": 639,
+   "a_discuter": 0,
+   "total": 2536,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901BTC3188P0D1",
+     "lecture": "1ère lecture (2ème assemblée saisie)",
+     "texte": "3188",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 15,
+     "a_discuter": 0,
+     "total": 1124
+    },
+    {
+     "uid": "EXANR5L17PO419610B3561P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3561",
+     "organe": "Affaires économiques",
+     "j1": 0,
+     "j7": 0,
+     "j30": 316,
+     "a_discuter": 0,
+     "total": 316
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3604P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3604",
+     "organe": "Séance publique",
+     "j1": 3,
+     "j7": 308,
+     "j30": 308,
+     "a_discuter": 0,
+     "total": 308
+    }
+   ],
+   "nature": "Projet de loi",
+   "depot": "2026-07-09"
+  },
   {
    "uid": "DLR5L17N54629",
    "titre": "Projet de loi de finances pour 2027",
@@ -43,59 +96,6 @@
    "depot": "2026-10-01"
   },
   {
-   "uid": "DLR5L17N54608",
-   "titre": "La relance et la décentralisation du logement",
-   "numeros": [
-    "3058",
-    "3188",
-    "3561",
-    "3604"
-   ],
-   "suivi": false,
-   "j1": 1,
-   "j7": 306,
-   "j30": 637,
-   "a_discuter": 142,
-   "total": 2534,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3188P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "3188",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 15,
-     "a_discuter": 0,
-     "total": 1124
-    },
-    {
-     "uid": "EXANR5L17PO419610B3561P0D1",
-     "lecture": "Nouvelle Lecture",
-     "texte": "3561",
-     "organe": "Affaires économiques",
-     "j1": 0,
-     "j7": 0,
-     "j30": 316,
-     "a_discuter": 0,
-     "total": 316
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3604P0D1",
-     "lecture": "Nouvelle Lecture",
-     "texte": "3604",
-     "organe": "Séance publique",
-     "j1": 1,
-     "j7": 306,
-     "j30": 306,
-     "a_discuter": 142,
-     "total": 306
-    }
-   ],
-   "nature": "Projet de loi",
-   "depot": "2026-07-09"
-  },
-  {
    "uid": "DLR5L17N53267",
    "titre": "Améliorer l’accueil des gens du voyage au sein des collectivités locales et renforcer l’encadrement juridique des occupations illicites",
    "numeros": [
@@ -105,7 +105,7 @@
    "j1": 1,
    "j7": 87,
    "j30": 87,
-   "a_discuter": 78,
+   "a_discuter": 0,
    "total": 87,
    "examens": [
     {
@@ -116,7 +116,7 @@
      "j1": 1,
      "j7": 87,
      "j30": 87,
-     "a_discuter": 78,
+     "a_discuter": 0,
      "total": 87
     }
    ],
@@ -162,7 +162,7 @@
    "j1": 1,
    "j7": 31,
    "j30": 31,
-   "a_discuter": 16,
+   "a_discuter": 0,
    "total": 31,
    "examens": [
     {
@@ -173,7 +173,7 @@
      "j1": 1,
      "j7": 31,
      "j30": 31,
-     "a_discuter": 16,
+     "a_discuter": 0,
      "total": 31
     }
    ],
