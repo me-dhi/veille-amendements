@@ -1,6 +1,24 @@
 {
  "evenements": [
   {
+   "id": "2026-12-16T12:52:39+00:00|AMANR5L17PO838901B3609P0D1N001954|nouveau",
+   "ts": "2026-12-16T12:52:39+00:00",
+   "type": "nouveau",
+   "uid": "AMANR5L17PO838901B3609P0D1N001954",
+   "num": "1954",
+   "art": "Sous-amendement de l'amendement n°1943 (Rect) Article 82",
+   "aut": "M. Pascal Jenft",
+   "grp": "Rassemblement National",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/1954",
+   "avant": "",
+   "apres": "",
+   "dossier": "DLR5L17N54629",
+   "dossier_nom": "PLF 2027",
+   "examen": "EXANR5L17PO838901B3609P0D1",
+   "organe": "Séance publique",
+   "lecture": "Nouvelle Lecture"
+  },
+  {
    "id": "2026-12-15T21:43:14+00:00|AMANR5L17PO838901B3488P0D1N001363|etat",
    "ts": "2026-12-15T21:43:14+00:00",
    "type": "etat",
@@ -4951,5 +4969,5 @@
    "lecture": "Nouvelle Lecture"
   }
  ],
- "maj": "2026-12-16T01:39:43+00:00"
+ "maj": "2026-12-16T12:52:39+00:00"
 }

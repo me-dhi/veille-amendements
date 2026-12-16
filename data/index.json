@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16T01:39:43+00:00",
+ "maj": "2026-12-16T12:52:39+00:00",
  "statut": "ok",
  "message": "",
  "legislature": 17,
@@ -139,9 +139,9 @@
      "lecture": "Nouvelle Lecture",
      "texte": "3609",
      "organe": "Séance publique",
-     "total": 1929,
+     "total": 1930,
      "fichier": "data/examens/EXANR5L17PO838901B3609P0D1.json",
-     "maj": "2026-12-15T21:43:14+00:00"
+     "maj": "2026-12-16T12:52:39+00:00"
     }
    ]
   },
@@ -222,6 +222,6 @@
   }
  ],
  "derniere_collecte_complete": "2026-12-15T21:43:14+00:00",
- "requetes": 530,
- "nouveaux_evenements": 0
+ "requetes": 531,
+ "nouveaux_evenements": 1
 }

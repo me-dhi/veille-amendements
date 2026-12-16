@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16T01:39:43+00:00",
+ "maj": "2026-12-16T12:52:39+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -10,11 +10,11 @@
     "3609"
    ],
    "suivi": true,
-   "j1": 0,
-   "j7": 1998,
-   "j30": 1998,
+   "j1": 1,
+   "j7": 1999,
+   "j30": 1999,
    "a_discuter": 59,
-   "total": 15892,
+   "total": 15893,
    "examens": [
     {
      "uid": "EXANR5L17PO59048B3609P0D1",
@@ -32,15 +32,99 @@
      "lecture": "Nouvelle Lecture",
      "texte": "3609",
      "organe": "Séance publique",
-     "j1": 0,
-     "j7": 1929,
-     "j30": 1929,
+     "j1": 1,
+     "j7": 1930,
+     "j30": 1930,
      "a_discuter": 55,
-     "total": 1929
+     "total": 1930
     }
    ],
    "nature": "Projet de loi",
    "depot": "2026-10-01"
+  },
+  {
+   "uid": "DLR5L17N53267",
+   "titre": "Améliorer l’accueil des gens du voyage au sein des collectivités locales et renforcer l’encadrement juridique des occupations illicites",
+   "numeros": [
+    "2163"
+   ],
+   "suivi": false,
+   "j1": 1,
+   "j7": 87,
+   "j30": 87,
+   "a_discuter": 78,
+   "total": 87,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B2163P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "2163",
+     "organe": "Lois",
+     "j1": 1,
+     "j7": 87,
+     "j30": 87,
+     "a_discuter": 78,
+     "total": 87
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2025-12-02"
+  },
+  {
+   "uid": "DLR5L17N55309",
+   "titre": "Reconnaître l'approche « Une seule santé »",
+   "numeros": [
+    "3518"
+   ],
+   "suivi": false,
+   "j1": 1,
+   "j7": 42,
+   "j30": 42,
+   "a_discuter": 0,
+   "total": 42,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO420120B3518P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3518",
+     "organe": "Affaires sociales",
+     "j1": 1,
+     "j7": 42,
+     "j30": 42,
+     "a_discuter": 0,
+     "total": 42
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-11-24"
+  },
+  {
+   "uid": "DLR5L17N51430",
+   "titre": "Instauration d’une règle d’or budgétaire pour un retour à l’équilibre des finances publiques",
+   "numeros": [
+    "880"
+   ],
+   "suivi": false,
+   "j1": 1,
+   "j7": 31,
+   "j30": 31,
+   "a_discuter": 25,
+   "total": 31,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B0880P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "880",
+     "organe": "Lois",
+     "j1": 1,
+     "j7": 31,
+     "j30": 31,
+     "a_discuter": 25,
+     "total": 31
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2025-02-03"
   },
   {
    "uid": "DLR5L17N54608",
@@ -55,7 +139,7 @@
    "j1": 0,
    "j7": 305,
    "j30": 636,
-   "a_discuter": 147,
+   "a_discuter": 146,
    "total": 2533,
    "examens": [
     {
@@ -88,7 +172,7 @@
      "j1": 0,
      "j7": 305,
      "j30": 305,
-     "a_discuter": 147,
+     "a_discuter": 146,
      "total": 305
     }
    ],
@@ -136,34 +220,6 @@
    "depot": "2026-10-27"
   },
   {
-   "uid": "DLR5L17N53267",
-   "titre": "Améliorer l’accueil des gens du voyage au sein des collectivités locales et renforcer l’encadrement juridique des occupations illicites",
-   "numeros": [
-    "2163"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 86,
-   "j30": 86,
-   "a_discuter": 78,
-   "total": 86,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B2163P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "2163",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 86,
-     "j30": 86,
-     "a_discuter": 78,
-     "total": 86
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2025-12-02"
-  },
-  {
    "uid": "DLR5L17N55306",
    "titre": "Renforcer la réponse pénale contre les narcotrafiquants",
    "numeros": [
@@ -173,7 +229,7 @@
    "j1": 0,
    "j7": 51,
    "j30": 51,
-   "a_discuter": 47,
+   "a_discuter": 0,
    "total": 51,
    "examens": [
     {
@@ -184,36 +240,8 @@
      "j1": 0,
      "j7": 51,
      "j30": 51,
-     "a_discuter": 47,
+     "a_discuter": 0,
      "total": 51
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-11-24"
-  },
-  {
-   "uid": "DLR5L17N55309",
-   "titre": "Reconnaître l'approche « Une seule santé »",
-   "numeros": [
-    "3518"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 41,
-   "j30": 41,
-   "a_discuter": 35,
-   "total": 41,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO420120B3518P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3518",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 41,
-     "j30": 41,
-     "a_discuter": 35,
-     "total": 41
     }
    ],
    "nature": "Proposition de loi",
@@ -288,34 +316,6 @@
    "depot": "2026-10-01"
   },
   {
-   "uid": "DLR5L17N51430",
-   "titre": "Instauration d’une règle d’or budgétaire pour un retour à l’équilibre des finances publiques",
-   "numeros": [
-    "880"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 29,
-   "j30": 29,
-   "a_discuter": 28,
-   "total": 29,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B0880P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "880",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 29,
-     "j30": 29,
-     "a_discuter": 28,
-     "total": 29
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2025-02-03"
-  },
-  {
    "uid": "DLR5L17N55308",
    "titre": "L’autonomie des collèges et des lycées",
    "numeros": [
@@ -381,7 +381,7 @@
    "j1": 0,
    "j7": 26,
    "j30": 27,
-   "a_discuter": 24,
+   "a_discuter": 0,
    "total": 27,
    "examens": [
     {
@@ -392,7 +392,7 @@
      "j1": 0,
      "j7": 26,
      "j30": 27,
-     "a_discuter": 24,
+     "a_discuter": 0,
      "total": 27
     }
    ],
@@ -407,10 +407,10 @@
    ],
    "suivi": false,
    "j1": 0,
-   "j7": 12,
-   "j30": 12,
+   "j7": 20,
+   "j30": 20,
    "a_discuter": 0,
-   "total": 12,
+   "total": 20,
    "examens": [
     {
      "uid": "EXANR5L17PO59048B3192P0D1",
@@ -418,10 +418,10 @@
      "texte": "3192",
      "organe": "Finances",
      "j1": 0,
-     "j7": 12,
-     "j30": 12,
+     "j7": 20,
+     "j30": 20,
      "a_discuter": 0,
-     "total": 12
+     "total": 20
     }
    ],
    "nature": "Proposition de résolution",
@@ -507,7 +507,7 @@
    "j1": 0,
    "j7": 5,
    "j30": 8,
-   "a_discuter": 8,
+   "a_discuter": 0,
    "total": 8,
    "examens": [
     {
@@ -518,7 +518,7 @@
      "j1": 0,
      "j7": 5,
      "j30": 8,
-     "a_discuter": 8,
+     "a_discuter": 0,
      "total": 8
     }
    ],
