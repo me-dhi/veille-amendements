@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16T12:52:39+00:00",
+ "maj": "2026-12-16T13:29:23+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -43,6 +43,59 @@
    "depot": "2026-10-01"
   },
   {
+   "uid": "DLR5L17N54608",
+   "titre": "La relance et la décentralisation du logement",
+   "numeros": [
+    "3058",
+    "3188",
+    "3561",
+    "3604"
+   ],
+   "suivi": false,
+   "j1": 1,
+   "j7": 306,
+   "j30": 637,
+   "a_discuter": 142,
+   "total": 2534,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901BTC3188P0D1",
+     "lecture": "1ère lecture (2ème assemblée saisie)",
+     "texte": "3188",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 15,
+     "a_discuter": 0,
+     "total": 1124
+    },
+    {
+     "uid": "EXANR5L17PO419610B3561P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3561",
+     "organe": "Affaires économiques",
+     "j1": 0,
+     "j7": 0,
+     "j30": 316,
+     "a_discuter": 0,
+     "total": 316
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3604P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3604",
+     "organe": "Séance publique",
+     "j1": 1,
+     "j7": 306,
+     "j30": 306,
+     "a_discuter": 142,
+     "total": 306
+    }
+   ],
+   "nature": "Projet de loi",
+   "depot": "2026-07-09"
+  },
+  {
    "uid": "DLR5L17N53267",
    "titre": "Améliorer l’accueil des gens du voyage au sein des collectivités locales et renforcer l’encadrement juridique des occupations illicites",
    "numeros": [
@@ -74,7 +127,8 @@
    "uid": "DLR5L17N55309",
    "titre": "Reconnaître l'approche « Une seule santé »",
    "numeros": [
-    "3518"
+    "3518",
+    "3656"
    ],
    "suivi": false,
    "j1": 1,
@@ -108,7 +162,7 @@
    "j1": 1,
    "j7": 31,
    "j30": 31,
-   "a_discuter": 25,
+   "a_discuter": 16,
    "total": 31,
    "examens": [
     {
@@ -119,65 +173,12 @@
      "j1": 1,
      "j7": 31,
      "j30": 31,
-     "a_discuter": 25,
+     "a_discuter": 16,
      "total": 31
     }
    ],
    "nature": "Proposition de loi",
    "depot": "2025-02-03"
-  },
-  {
-   "uid": "DLR5L17N54608",
-   "titre": "La relance et la décentralisation du logement",
-   "numeros": [
-    "3058",
-    "3188",
-    "3561",
-    "3604"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 305,
-   "j30": 636,
-   "a_discuter": 146,
-   "total": 2533,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3188P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "3188",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 15,
-     "a_discuter": 0,
-     "total": 1124
-    },
-    {
-     "uid": "EXANR5L17PO419610B3561P0D1",
-     "lecture": "Nouvelle Lecture",
-     "texte": "3561",
-     "organe": "Affaires économiques",
-     "j1": 0,
-     "j7": 0,
-     "j30": 316,
-     "a_discuter": 0,
-     "total": 316
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3604P0D1",
-     "lecture": "Nouvelle Lecture",
-     "texte": "3604",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 305,
-     "j30": 305,
-     "a_discuter": 146,
-     "total": 305
-    }
-   ],
-   "nature": "Projet de loi",
-   "depot": "2026-07-09"
   },
   {
    "uid": "DLR5L17N55186",
@@ -403,7 +404,8 @@
    "uid": "DLR5L17N54935",
    "titre": "Renforcer la transparence fiscale publique des multinationales dans l’Union européenne",
    "numeros": [
-    "3192"
+    "3192",
+    "3555"
    ],
    "suivi": false,
    "j1": 0,
@@ -501,7 +503,8 @@
    "titre": "L’interdiction de la multipropriété des clubs de football professionnel au niveau européen",
    "numeros": [
     "3061",
-    "3554"
+    "3554",
+    "3654"
    ],
    "suivi": false,
    "j1": 0,
