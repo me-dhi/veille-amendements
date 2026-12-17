@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16T21:26:30+00:00",
+ "maj": "2026-12-17T01:51:08+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -12,9 +12,9 @@
     "3604"
    ],
    "suivi": false,
-   "j1": 3,
-   "j7": 308,
-   "j30": 639,
+   "j1": 0,
+   "j7": 177,
+   "j30": 636,
    "a_discuter": 0,
    "total": 2536,
    "examens": [
@@ -25,7 +25,7 @@
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 15,
+     "j30": 12,
      "a_discuter": 0,
      "total": 1124
     },
@@ -45,8 +45,8 @@
      "lecture": "Nouvelle Lecture",
      "texte": "3604",
      "organe": "Séance publique",
-     "j1": 3,
-     "j7": 308,
+     "j1": 0,
+     "j7": 177,
      "j30": 308,
      "a_discuter": 0,
      "total": 308
@@ -63,8 +63,8 @@
     "3609"
    ],
    "suivi": true,
-   "j1": 1,
-   "j7": 1999,
+   "j1": 0,
+   "j7": 152,
    "j30": 1999,
    "a_discuter": 59,
    "total": 15893,
@@ -75,7 +75,7 @@
      "texte": "3609",
      "organe": "Finances",
      "j1": 0,
-     "j7": 69,
+     "j7": 0,
      "j30": 69,
      "a_discuter": 0,
      "total": 69
@@ -85,8 +85,8 @@
      "lecture": "Nouvelle Lecture",
      "texte": "3609",
      "organe": "Séance publique",
-     "j1": 1,
-     "j7": 1930,
+     "j1": 0,
+     "j7": 152,
      "j30": 1930,
      "a_discuter": 55,
      "total": 1930
@@ -102,8 +102,8 @@
     "2163"
    ],
    "suivi": false,
-   "j1": 1,
-   "j7": 87,
+   "j1": 0,
+   "j7": 79,
    "j30": 87,
    "a_discuter": 0,
    "total": 87,
@@ -113,8 +113,8 @@
      "lecture": "1ère lecture (1ère assemblée saisie)",
      "texte": "2163",
      "organe": "Lois",
-     "j1": 1,
-     "j7": 87,
+     "j1": 0,
+     "j7": 79,
      "j30": 87,
      "a_discuter": 0,
      "total": 87
@@ -122,103 +122,6 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2025-12-02"
-  },
-  {
-   "uid": "DLR5L17N55309",
-   "titre": "Reconnaître l'approche « Une seule santé »",
-   "numeros": [
-    "3518",
-    "3656"
-   ],
-   "suivi": false,
-   "j1": 1,
-   "j7": 42,
-   "j30": 42,
-   "a_discuter": 0,
-   "total": 42,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO420120B3518P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3518",
-     "organe": "Affaires sociales",
-     "j1": 1,
-     "j7": 42,
-     "j30": 42,
-     "a_discuter": 0,
-     "total": 42
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-11-24"
-  },
-  {
-   "uid": "DLR5L17N51430",
-   "titre": "Instauration d’une règle d’or budgétaire pour un retour à l’équilibre des finances publiques",
-   "numeros": [
-    "880"
-   ],
-   "suivi": false,
-   "j1": 1,
-   "j7": 31,
-   "j30": 31,
-   "a_discuter": 0,
-   "total": 31,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B0880P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "880",
-     "organe": "Lois",
-     "j1": 1,
-     "j7": 31,
-     "j30": 31,
-     "a_discuter": 0,
-     "total": 31
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2025-02-03"
-  },
-  {
-   "uid": "DLR5L17N55186",
-   "titre": "Améliorer l’efficacité de l’État au niveau local",
-   "numeros": [
-    "3414",
-    "3541"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 137,
-   "j30": 242,
-   "a_discuter": 83,
-   "total": 242,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3541P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3541",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 137,
-     "j30": 209,
-     "a_discuter": 83,
-     "total": 209
-    },
-    {
-     "uid": "EXANR5L17PO59051B3414P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3414",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 0,
-     "j30": 33,
-     "a_discuter": 0,
-     "total": 33
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-27"
   },
   {
    "uid": "DLR5L17N55306",
@@ -243,6 +146,35 @@
      "j30": 51,
      "a_discuter": 0,
      "total": 51
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-11-24"
+  },
+  {
+   "uid": "DLR5L17N55309",
+   "titre": "Reconnaître l'approche « Une seule santé »",
+   "numeros": [
+    "3518",
+    "3656"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 35,
+   "j30": 42,
+   "a_discuter": 0,
+   "total": 42,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO420120B3518P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3518",
+     "organe": "Affaires sociales",
+     "j1": 0,
+     "j7": 35,
+     "j30": 42,
+     "a_discuter": 0,
+     "total": 42
     }
    ],
    "nature": "Proposition de loi",
@@ -277,44 +209,32 @@
    "depot": "2026-11-24"
   },
   {
-   "uid": "DLR5L17N54951",
-   "titre": "Projet de loi de financement de la sécurité sociale pour 2027",
+   "uid": "DLR5L17N51430",
+   "titre": "Instauration d’une règle d’or budgétaire pour un retour à l’équilibre des finances publiques",
    "numeros": [
-    "3211",
-    "3488"
+    "880"
    ],
-   "suivi": true,
+   "suivi": false,
    "j1": 0,
    "j7": 31,
-   "j30": 2259,
-   "a_discuter": 184,
-   "total": 7040,
+   "j30": 31,
+   "a_discuter": 0,
+   "total": 31,
    "examens": [
     {
-     "uid": "EXANR5L17PO420120B3488P0D1",
-     "lecture": "Nouvelle Lecture",
-     "texte": "3488",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 0,
-     "j30": 922,
-     "a_discuter": 0,
-     "total": 922
-    },
-    {
-     "uid": "EXANR5L17PO838901B3488P0D1",
-     "lecture": "Nouvelle Lecture",
-     "texte": "3488",
-     "organe": "Séance publique",
+     "uid": "EXANR5L17PO59051B0880P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "880",
+     "organe": "Lois",
      "j1": 0,
      "j7": 31,
-     "j30": 1337,
-     "a_discuter": 79,
-     "total": 1337
+     "j30": 31,
+     "a_discuter": 0,
+     "total": 31
     }
    ],
-   "nature": "Projet de loi",
-   "depot": "2026-10-01"
+   "nature": "Proposition de loi",
+   "depot": "2025-02-03"
   },
   {
    "uid": "DLR5L17N55308",
@@ -345,34 +265,6 @@
    "depot": "2026-11-24"
   },
   {
-   "uid": "DLR5L17N54979",
-   "titre": "Simplifier le régime des nullités en procédure pénale",
-   "numeros": [
-    "3234"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 27,
-   "j30": 27,
-   "a_discuter": 0,
-   "total": 27,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B3234P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3234",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 27,
-     "j30": 27,
-     "a_discuter": 0,
-     "total": 27
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-06"
-  },
-  {
    "uid": "DLR5L17N55307",
    "titre": "Pour que toute amende soit payée",
    "numeros": [
@@ -380,7 +272,7 @@
    ],
    "suivi": false,
    "j1": 0,
-   "j7": 26,
+   "j7": 25,
    "j30": 27,
    "a_discuter": 0,
    "total": 27,
@@ -391,7 +283,7 @@
      "texte": "3516",
      "organe": "Affaires sociales",
      "j1": 0,
-     "j7": 26,
+     "j7": 25,
      "j30": 27,
      "a_discuter": 0,
      "total": 27
@@ -399,6 +291,74 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2026-11-24"
+  },
+  {
+   "uid": "DLR5L17N54951",
+   "titre": "Projet de loi de financement de la sécurité sociale pour 2027",
+   "numeros": [
+    "3211",
+    "3488"
+   ],
+   "suivi": true,
+   "j1": 0,
+   "j7": 24,
+   "j30": 2259,
+   "a_discuter": 184,
+   "total": 7040,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO420120B3488P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3488",
+     "organe": "Affaires sociales",
+     "j1": 0,
+     "j7": 0,
+     "j30": 922,
+     "a_discuter": 0,
+     "total": 922
+    },
+    {
+     "uid": "EXANR5L17PO838901B3488P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3488",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 24,
+     "j30": 1337,
+     "a_discuter": 79,
+     "total": 1337
+    }
+   ],
+   "nature": "Projet de loi",
+   "depot": "2026-10-01"
+  },
+  {
+   "uid": "DLR5L17N54979",
+   "titre": "Simplifier le régime des nullités en procédure pénale",
+   "numeros": [
+    "3234"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 23,
+   "j30": 27,
+   "a_discuter": 0,
+   "total": 27,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B3234P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3234",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 23,
+     "j30": 27,
+     "a_discuter": 0,
+     "total": 27
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-06"
   },
   {
    "uid": "DLR5L17N54935",
@@ -458,45 +418,6 @@
    ],
    "nature": "Projet de loi",
    "depot": "2025-03-13"
-  },
-  {
-   "uid": "DLR5L17N55151",
-   "titre": "Instaurer une motion de censure constructive",
-   "numeros": [
-    "3395"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 5,
-   "j30": 95,
-   "a_discuter": 45,
-   "total": 95,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B3395P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3395",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 0,
-     "j30": 44,
-     "a_discuter": 0,
-     "total": 44
-    },
-    {
-     "uid": "EXANR5L17PO838901B3395P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3395",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 5,
-     "j30": 51,
-     "a_discuter": 45,
-     "total": 51
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-22"
   },
   {
    "uid": "DLR5L17N54669",
@@ -766,6 +687,46 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2026-10-20"
+  },
+  {
+   "uid": "DLR5L17N55186",
+   "titre": "Améliorer l’efficacité de l’État au niveau local",
+   "numeros": [
+    "3414",
+    "3541"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 242,
+   "a_discuter": 83,
+   "total": 242,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901BTC3541P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3541",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 209,
+     "a_discuter": 83,
+     "total": 209
+    },
+    {
+     "uid": "EXANR5L17PO59051B3414P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3414",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 0,
+     "j30": 33,
+     "a_discuter": 0,
+     "total": 33
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-27"
   },
   {
    "uid": "DLR5L17N55079",
@@ -1121,6 +1082,45 @@
    "depot": "2026-10-20"
   },
   {
+   "uid": "DLR5L17N55151",
+   "titre": "Instaurer une motion de censure constructive",
+   "numeros": [
+    "3395"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 95,
+   "a_discuter": 45,
+   "total": 95,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B3395P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3395",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 0,
+     "j30": 44,
+     "a_discuter": 0,
+     "total": 44
+    },
+    {
+     "uid": "EXANR5L17PO838901B3395P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3395",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 51,
+     "a_discuter": 45,
+     "total": 51
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-22"
+  },
+  {
    "uid": "DLR5L17N51549",
    "titre": "Création d’un ordre national des audioprothésistes",
    "numeros": [
@@ -1240,46 +1240,6 @@
    "depot": "2026-10-20"
   },
   {
-   "uid": "DLR5L17N55074",
-   "titre": "Maintenir les pharmacies existantes dans les communes rurales",
-   "numeros": [
-    "3309",
-    "3478"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 74,
-   "a_discuter": 0,
-   "total": 106,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO420120B3309P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3309",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 0,
-     "j30": 13,
-     "a_discuter": 0,
-     "total": 45
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3478P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3478",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 61,
-     "a_discuter": 0,
-     "total": 61
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-13"
-  },
-  {
    "uid": "DLR5L17N54724",
    "titre": "Favoriser le travail en continu et en journée via la commande publique afin d'améliorer les conditions relatives au domaine social et à l'emploi",
    "numeros": [
@@ -1389,39 +1349,29 @@
    "depot": "2026-10-21"
   },
   {
-   "uid": "DLR5L17N55097",
-   "titre": "Lever les contraintes pesant sur le foncier",
+   "uid": "DLR5L17N55074",
+   "titre": "Maintenir les pharmacies existantes dans les communes rurales",
    "numeros": [
-    "3332"
+    "3309",
+    "3478"
    ],
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 60,
-   "a_discuter": 50,
-   "total": 71,
+   "j30": 61,
+   "a_discuter": 0,
+   "total": 106,
    "examens": [
     {
-     "uid": "EXANR5L17PO419865B3332P0D1",
+     "uid": "EXANR5L17PO838901BTC3478P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3332",
-     "organe": "Développement durable",
-     "j1": 0,
-     "j7": 0,
-     "j30": 10,
-     "a_discuter": 0,
-     "total": 21
-    },
-    {
-     "uid": "EXANR5L17PO838901B3332P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3332",
+     "texte": "3478",
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 50,
-     "a_discuter": 50,
-     "total": 50
+     "j30": 61,
+     "a_discuter": 0,
+     "total": 61
     }
    ],
    "nature": "Proposition de loi",
@@ -1477,7 +1427,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 55,
+   "j30": 50,
    "a_discuter": 27,
    "total": 74,
    "examens": [
@@ -1488,7 +1438,7 @@
      "organe": "Affaires économiques",
      "j1": 0,
      "j7": 0,
-     "j30": 24,
+     "j30": 19,
      "a_discuter": 0,
      "total": 43
     },
@@ -1502,6 +1452,34 @@
      "j30": 31,
      "a_discuter": 27,
      "total": 31
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-13"
+  },
+  {
+   "uid": "DLR5L17N55097",
+   "titre": "Lever les contraintes pesant sur le foncier",
+   "numeros": [
+    "3332"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 50,
+   "a_discuter": 50,
+   "total": 71,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901B3332P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3332",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 50,
+     "a_discuter": 50,
+     "total": 50
     }
    ],
    "nature": "Proposition de loi",
