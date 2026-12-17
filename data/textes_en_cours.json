@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-17T07:51:04+00:00",
+ "maj": "2026-12-17T08:28:58+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -365,7 +365,8 @@
    "titre": "Renforcer la transparence fiscale publique des multinationales dans l’Union européenne",
    "numeros": [
     "3192",
-    "3555"
+    "3555",
+    "3649"
    ],
    "suivi": false,
    "j1": 0,
