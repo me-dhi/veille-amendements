@@ -1,7 +1,7 @@
 {
  "maj": "2026-12-18T07:25:32+00:00",
- "statut": "ok",
- "message": "",
+ "statut": "erreur",
+ "message": "IncompleteRead : IncompleteRead(360448 bytes read)",
  "legislature": 17,
  "dossiers": [
   {
@@ -223,5 +223,6 @@
  ],
  "derniere_collecte_complete": "2026-12-17T08:28:58+00:00",
  "requetes": 530,
- "nouveaux_evenements": 0
+ "nouveaux_evenements": 0,
+ "maj_erreur": "2026-12-18T08:39:49+00:00"
 }
