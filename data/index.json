@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19T07:56:50+00:00",
+ "maj": "2026-12-19T12:53:00+00:00",
  "statut": "ok",
  "message": "",
  "legislature": 17,
@@ -222,6 +222,6 @@
   }
  ],
  "derniere_collecte_complete": "2026-12-19T07:56:50+00:00",
- "requetes": 1704,
+ "requetes": 530,
  "nouveaux_evenements": 0
 }
