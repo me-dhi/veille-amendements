@@ -385,7 +385,7 @@
  },
  {
   "uid": "DLR5L17N53267",
-  "libelle": "Améliorer l’accueil des gens du voyage au sein des collectivités locales et renforcer l’encadrement juridique des occupations illicites (Textes : 2163)"
+  "libelle": "Améliorer l’accueil des gens du voyage au sein des collectivités locales et renforcer l’encadrement juridique des occupations illicites (Textes : 2163, 3660)"
  },
  {
   "uid": "DLR5L17N51641",
@@ -622,6 +622,10 @@
  {
   "uid": "DLR5L17N52099",
   "libelle": "Approbation de la résolution n° F/BG/2023/04 relative aux amendements à l’accord portant création du Fonds africain de développement (Textes : 1434)"
+ },
+ {
+  "uid": "DLR5L17N55452",
+  "libelle": "Approbation de sept conventions bilatérales relatives à l’autorisation d’exercer une activité professionnelle rémunérée au profit des membres de la famille des agents diplomatiques et consulaires (Textes : 3669)"
  },
  {
   "uid": "DLR5L17N52133",
@@ -2629,7 +2633,7 @@
  },
  {
   "uid": "DLR5L17N52744",
-  "libelle": "Garantir la gratuité des parkings des hôpitaux publics pour les patients, les visiteurs et les personnels sur leur temps de travail (Textes : 1794, 2362)"
+  "libelle": "Garantir la gratuité des parkings des hôpitaux publics pour les patients, les visiteurs et les personnels sur leur temps de travail (Textes : 1794, 2362, 3672)"
  },
  {
   "uid": "DLR5L17N52972",
@@ -3856,6 +3860,10 @@
   "libelle": "L’approbation de l’accord entre le Gouvernement de la République française et l’Agence spatiale européenne concernant les installations de l’Agence spatiale européenne en France (Textes : 2155)"
  },
  {
+  "uid": "DLR5L17N55453",
+  "libelle": "L’approbation de l’accord entre le Gouvernement de la République française et l’Organisation internationale pour les aides à la navigation maritime relatif au siège de l’Organisation (Textes : 3670)"
+ },
+ {
   "uid": "DLR5L17N55308",
   "libelle": "L’autonomie des collèges et des lycées (Textes : 3517)"
  },
@@ -4122,6 +4130,10 @@
  {
   "uid": "DLR5L17N54522",
   "libelle": "Le coût réel des aides sociales et les effets de désincitation au travail engendrés par leur cumul (Textes : 2942, 3045)"
+ },
+ {
+  "uid": "DLR5L17N55456",
+  "libelle": "Le démantèlement de SFR et les pratiques financières du groupe Altice (Textes : 3674)"
  },
  {
   "uid": "DLR5L17N50875",
@@ -5856,6 +5868,10 @@
   "libelle": "Projet de loi autorisant l’approbation de l’accord entre le Gouvernement de la République française et le Gouvernement de la République de Moldova relatif à la coopération dans le domaine de la défense (Textes : 2050)"
  },
  {
+  "uid": "DLR5L17N55153",
+  "libelle": "Projet de loi autorisant l’approbation de l’accord entre le Gouvernement de la République française et le Gouvernement de la République des Fidji concernant la coopération en matière de défense et le statut des forces (Textes : 3667)"
+ },
+ {
   "uid": "DLR5L17N53388",
   "libelle": "Projet de loi autorisant l’approbation de l’accord entre le Gouvernement de la République française et le Gouvernement de la République du Kazakhstan sur la réadmission des personnes (Textes : 2416)"
  },
@@ -5920,6 +5936,10 @@
   "libelle": "Projet de loi autorisant l’approbation de la convention de coopération judiciaire internationale entre la France et le Myanmar (Textes : 1664)"
  },
  {
+  "uid": "DLR5L17N55154",
+  "libelle": "Projet de loi autorisant l’approbation de la convention de partenariat entre le Gouvernement de la République française et l’Organisation internationale de police criminelle - INTERPOL (OIPC-INTERPOL) relative aux modalités de réalisation du Programme Immobilier Global du siège d’INTERPOL à Lyon et aux engagements et responsabilités du Gouvernement de la République française et d’INTERPOL (Textes : 3671)"
+ },
+ {
   "uid": "DLR5L17N53706",
   "libelle": "Projet de loi autorisant l’approbation de la convention entre le Gouvernement de la République française et le Gouvernement de la République de Chypre pour l’élimination de la double imposition en matière d’impôts sur le revenu et la prévention de l’évasion et de la fraude fiscales (Textes : 2516)"
  },
@@ -5968,6 +5988,10 @@
   "libelle": "Projet de loi d’urgence pour la protection et la souveraineté agricoles (Textes : 2632, 2765, 3017, 3067)"
  },
  {
+  "uid": "DLR5L17N54696",
+  "libelle": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l’antisémitisme (Textes : 3661)"
+ },
+ {
   "uid": "DLR5L17N50588",
   "libelle": "Projet de loi de financement de la sécurité sociale pour 2025 (Textes : 325, 622, 638)"
  },
@@ -5977,7 +6001,7 @@
  },
  {
   "uid": "DLR5L17N54951",
-  "libelle": "Projet de loi de financement de la sécurité sociale pour 2027 (Textes : 3211, 3488)"
+  "libelle": "Projet de loi de financement de la sécurité sociale pour 2027 (Textes : 3211, 3488, 409)"
  },
  {
   "uid": "DLR5L17N50838",
@@ -6001,7 +6025,7 @@
  },
  {
   "uid": "DLR5L17N54629",
-  "libelle": "Projet de loi de finances pour 2027 (Textes : 3210, 3609)"
+  "libelle": "Projet de loi de finances pour 2027 (Textes : 3210, 3609, 410)"
  },
  {
   "uid": "DLR5L17N52600",
@@ -6018,6 +6042,10 @@
  {
   "uid": "DLR5L16N49868",
   "libelle": "Projet de loi de simplification de la vie économique (Textes : 1191, 2357, 481)"
+ },
+ {
+  "uid": "DLR5L17N55451",
+  "libelle": "Projet de loi encadrant l'accès des mineurs aux réseaux sociaux (Textes : 3668)"
  },
  {
   "uid": "DLR5L17N54094",

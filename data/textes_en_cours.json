@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19T06:56:57+00:00",
+ "maj": "2026-12-19T07:56:50+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -7,7 +7,8 @@
    "titre": "Projet de loi de finances pour 2027",
    "numeros": [
     "3210",
-    "3609"
+    "3609",
+    "410"
    ],
    "suivi": true,
    "j1": 0,
@@ -156,7 +157,8 @@
    "titre": "Projet de loi de financement de la sécurité sociale pour 2027",
    "numeros": [
     "3211",
-    "3488"
+    "3488",
+    "409"
    ],
    "suivi": true,
    "j1": 0,
@@ -195,7 +197,8 @@
    "uid": "DLR5L17N53267",
    "titre": "Améliorer l’accueil des gens du voyage au sein des collectivités locales et renforcer l’encadrement juridique des occupations illicites",
    "numeros": [
-    "2163"
+    "2163",
+    "3660"
    ],
    "suivi": false,
    "j1": 0,
