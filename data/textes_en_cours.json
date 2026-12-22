@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-21T20:26:58+00:00",
+ "maj": "2026-12-22T02:17:23+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -13,7 +13,7 @@
    ],
    "suivi": false,
    "j1": 0,
-   "j7": 17,
+   "j7": 3,
    "j30": 624,
    "a_discuter": 0,
    "total": 2536,
@@ -35,7 +35,7 @@
      "texte": "3604",
      "organe": "Séance publique",
      "j1": 0,
-     "j7": 17,
+     "j7": 3,
      "j30": 308,
      "a_discuter": 0,
      "total": 308
@@ -43,63 +43,6 @@
    ],
    "nature": "Projet de loi",
    "depot": "2026-07-09"
-  },
-  {
-   "uid": "DLR5L17N55305",
-   "titre": "Créer une amende de responsabilisation scolaire",
-   "numeros": [
-    "3514"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 13,
-   "j30": 34,
-   "a_discuter": 0,
-   "total": 34,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO419604B3514P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3514",
-     "organe": "Affaires culturelles et éducation",
-     "j1": 0,
-     "j7": 13,
-     "j30": 34,
-     "a_discuter": 0,
-     "total": 34
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-11-24"
-  },
-  {
-   "uid": "DLR5L17N55309",
-   "titre": "Reconnaître l'approche « Une seule santé »",
-   "numeros": [
-    "3518",
-    "3656"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 4,
-   "j30": 42,
-   "a_discuter": 0,
-   "total": 42,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO420120B3518P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3518",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 4,
-     "j30": 42,
-     "a_discuter": 0,
-     "total": 42
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-11-24"
   },
   {
    "uid": "DLR5L17N54629",
@@ -111,7 +54,7 @@
    ],
    "suivi": true,
    "j1": 0,
-   "j7": 3,
+   "j7": 1,
    "j30": 1999,
    "a_discuter": 59,
    "total": 15893,
@@ -133,7 +76,7 @@
      "texte": "3609",
      "organe": "Séance publique",
      "j1": 0,
-     "j7": 3,
+     "j7": 1,
      "j30": 1930,
      "a_discuter": 55,
      "total": 1930
@@ -141,62 +84,6 @@
    ],
    "nature": "Projet de loi",
    "depot": "2026-10-01"
-  },
-  {
-   "uid": "DLR5L17N54979",
-   "titre": "Simplifier le régime des nullités en procédure pénale",
-   "numeros": [
-    "3234"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 3,
-   "j30": 27,
-   "a_discuter": 0,
-   "total": 27,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B3234P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3234",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 3,
-     "j30": 27,
-     "a_discuter": 0,
-     "total": 27
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-06"
-  },
-  {
-   "uid": "DLR5L17N51430",
-   "titre": "Instauration d’une règle d’or budgétaire pour un retour à l’équilibre des finances publiques",
-   "numeros": [
-    "880"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 2,
-   "j30": 31,
-   "a_discuter": 0,
-   "total": 31,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B0880P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "880",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 2,
-     "j30": 31,
-     "a_discuter": 0,
-     "total": 31
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2025-02-03"
   },
   {
    "uid": "DLR5L17N53267",
@@ -228,32 +115,61 @@
    "depot": "2025-12-02"
   },
   {
-   "uid": "DLR5L17N55308",
-   "titre": "L’autonomie des collèges et des lycées",
+   "uid": "DLR5L17N55309",
+   "titre": "Reconnaître l'approche « Une seule santé »",
    "numeros": [
-    "3517"
+    "3518",
+    "3656"
    ],
    "suivi": false,
    "j1": 0,
    "j7": 1,
-   "j30": 39,
+   "j30": 42,
    "a_discuter": 0,
-   "total": 39,
+   "total": 42,
    "examens": [
     {
-     "uid": "EXANR5L17PO419604B3517P0D1",
+     "uid": "EXANR5L17PO420120B3518P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3517",
-     "organe": "Affaires culturelles et éducation",
+     "texte": "3518",
+     "organe": "Affaires sociales",
      "j1": 0,
      "j7": 1,
-     "j30": 39,
+     "j30": 42,
      "a_discuter": 0,
-     "total": 39
+     "total": 42
     }
    ],
    "nature": "Proposition de loi",
    "depot": "2026-11-24"
+  },
+  {
+   "uid": "DLR5L17N51430",
+   "titre": "Instauration d’une règle d’or budgétaire pour un retour à l’équilibre des finances publiques",
+   "numeros": [
+    "880"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 1,
+   "j30": 31,
+   "a_discuter": 0,
+   "total": 31,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B0880P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "880",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 1,
+     "j30": 31,
+     "a_discuter": 0,
+     "total": 31
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2025-02-03"
   },
   {
    "uid": "DLR5L17N54951",
@@ -1241,6 +1157,62 @@
    "depot": "2026-07-23"
   },
   {
+   "uid": "DLR5L17N55308",
+   "titre": "L’autonomie des collèges et des lycées",
+   "numeros": [
+    "3517"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 39,
+   "a_discuter": 0,
+   "total": 39,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO419604B3517P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3517",
+     "organe": "Affaires culturelles et éducation",
+     "j1": 0,
+     "j7": 0,
+     "j30": 39,
+     "a_discuter": 0,
+     "total": 39
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-11-24"
+  },
+  {
+   "uid": "DLR5L17N55305",
+   "titre": "Créer une amende de responsabilisation scolaire",
+   "numeros": [
+    "3514"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 34,
+   "a_discuter": 0,
+   "total": 34,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO419604B3514P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3514",
+     "organe": "Affaires culturelles et éducation",
+     "j1": 0,
+     "j7": 0,
+     "j30": 34,
+     "a_discuter": 0,
+     "total": 34
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-11-24"
+  },
+  {
    "uid": "DLR5L17N55184",
    "titre": "Faciliter le financement de la rénovation énergétique par les économies d'énergie",
    "numeros": [
@@ -1474,6 +1446,34 @@
    "depot": "2026-11-24"
   },
   {
+   "uid": "DLR5L17N54979",
+   "titre": "Simplifier le régime des nullités en procédure pénale",
+   "numeros": [
+    "3234"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 27,
+   "a_discuter": 0,
+   "total": 27,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B3234P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3234",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 0,
+     "j30": 27,
+     "a_discuter": 0,
+     "total": 27
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-06"
+  },
+  {
    "uid": "DLR5L17N53067",
    "titre": "Reconnaître une politique nationale d’adaptation au changement climatique et à adapter les mécanismes d’assurance",
    "numeros": [
@@ -1685,46 +1685,6 @@
    "depot": "2024-07-23"
   },
   {
-   "uid": "DLR5L17N54904",
-   "titre": "Assurer une meilleure équité en matière de pension alimentaire pour les familles monoparentales en cas de non-respect du droit de visite et d'hébergement",
-   "numeros": [
-    "3174",
-    "3494"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 9,
-   "a_discuter": 0,
-   "total": 16,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B3174P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3174",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 0,
-     "j30": 3,
-     "a_discuter": 0,
-     "total": 10
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3494P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3494",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 6,
-     "a_discuter": 0,
-     "total": 6
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-09-15"
-  },
-  {
    "uid": "DLR5L17N54669",
    "titre": "L’interdiction de la multipropriété des clubs de football professionnel au niveau européen",
    "numeros": [
@@ -1753,6 +1713,46 @@
    ],
    "nature": "Proposition de résolution",
    "depot": "2026-07-10"
+  },
+  {
+   "uid": "DLR5L17N54904",
+   "titre": "Assurer une meilleure équité en matière de pension alimentaire pour les familles monoparentales en cas de non-respect du droit de visite et d'hébergement",
+   "numeros": [
+    "3174",
+    "3494"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 7,
+   "a_discuter": 0,
+   "total": 16,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B3174P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3174",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 0,
+     "j30": 1,
+     "a_discuter": 0,
+     "total": 10
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3494P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3494",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 6,
+     "a_discuter": 0,
+     "total": 6
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-09-15"
   },
   {
    "uid": "DLR5L17N53276",
