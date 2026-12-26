@@ -1,48 +1,7 @@
 {
- "maj": "2026-12-26T19:50:35+00:00",
+ "maj": "2026-12-26T23:11:22+00:00",
  "fenetre_jours": 30,
  "textes": [
-  {
-   "uid": "DLR5L17N54951",
-   "titre": "Projet de loi de financement de la sécurité sociale pour 2027",
-   "numeros": [
-    "3211",
-    "3488",
-    "409"
-   ],
-   "suivi": true,
-   "j1": 0,
-   "j7": 0,
-   "j30": 2212,
-   "a_discuter": 184,
-   "total": 7040,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO420120B3488P0D1",
-     "lecture": "Nouvelle Lecture",
-     "texte": "3488",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 0,
-     "j30": 875,
-     "a_discuter": 0,
-     "total": 922
-    },
-    {
-     "uid": "EXANR5L17PO838901B3488P0D1",
-     "lecture": "Nouvelle Lecture",
-     "texte": "3488",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 1337,
-     "a_discuter": 79,
-     "total": 1337
-    }
-   ],
-   "nature": "Projet de loi",
-   "depot": "2026-10-01"
-  },
   {
    "uid": "DLR5L17N54629",
    "titre": "Projet de loi de finances pour 2027",
@@ -79,6 +38,47 @@
      "j30": 1930,
      "a_discuter": 55,
      "total": 1930
+    }
+   ],
+   "nature": "Projet de loi",
+   "depot": "2026-10-01"
+  },
+  {
+   "uid": "DLR5L17N54951",
+   "titre": "Projet de loi de financement de la sécurité sociale pour 2027",
+   "numeros": [
+    "3211",
+    "3488",
+    "409"
+   ],
+   "suivi": true,
+   "j1": 0,
+   "j7": 0,
+   "j30": 1403,
+   "a_discuter": 184,
+   "total": 7040,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO420120B3488P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3488",
+     "organe": "Affaires sociales",
+     "j1": 0,
+     "j7": 0,
+     "j30": 67,
+     "a_discuter": 0,
+     "total": 922
+    },
+    {
+     "uid": "EXANR5L17PO838901B3488P0D1",
+     "lecture": "Nouvelle Lecture",
+     "texte": "3488",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 1336,
+     "a_discuter": 79,
+     "total": 1337
     }
    ],
    "nature": "Projet de loi",
@@ -156,43 +156,33 @@
    "depot": "2026-06-02"
   },
   {
-   "uid": "DLR5L17N55191",
-   "titre": "Mieux protéger, mieux gérer et mieux valoriser la forêt et ses produits pour répondre aux enjeux de lutte contre le changement climatique, d’adaptation à ses effets et de stockage du carbone dans les matériaux en bois",
+   "uid": "DLR5L17N55141",
+   "titre": "Protéger nos forêts en encadrant les coupes rases",
    "numeros": [
-    "3419"
+    "3372",
+    "3533"
    ],
-   "suivi": true,
+   "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 261,
-   "a_discuter": 139,
-   "total": 274,
+   "j30": 223,
+   "a_discuter": 43,
+   "total": 263,
    "examens": [
     {
-     "uid": "EXANR5L17PO419865B3419P0D1",
+     "uid": "EXANR5L17PO838901BTC3533P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3419",
-     "organe": "Développement durable",
-     "j1": 0,
-     "j7": 0,
-     "j30": 91,
-     "a_discuter": 0,
-     "total": 104
-    },
-    {
-     "uid": "EXANR5L17PO838901B3419P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3419",
+     "texte": "3533",
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 170,
-     "a_discuter": 139,
-     "total": 170
+     "j30": 223,
+     "a_discuter": 43,
+     "total": 229
     }
    ],
    "nature": "Proposition de loi",
-   "depot": "2026-10-27"
+   "depot": "2026-10-20"
   },
   {
    "uid": "DLR5L17N55186",
@@ -204,7 +194,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 240,
+   "j30": 218,
    "a_discuter": 83,
    "total": 242,
    "examens": [
@@ -226,7 +216,7 @@
      "organe": "Lois",
      "j1": 0,
      "j7": 0,
-     "j30": 31,
+     "j30": 9,
      "a_discuter": 0,
      "total": 33
     }
@@ -235,130 +225,43 @@
    "depot": "2026-10-27"
   },
   {
-   "uid": "DLR5L17N55141",
-   "titre": "Protéger nos forêts en encadrant les coupes rases",
+   "uid": "DLR5L17N55191",
+   "titre": "Mieux protéger, mieux gérer et mieux valoriser la forêt et ses produits pour répondre aux enjeux de lutte contre le changement climatique, d’adaptation à ses effets et de stockage du carbone dans les matériaux en bois",
    "numeros": [
-    "3372",
-    "3533"
+    "3419"
    ],
-   "suivi": false,
+   "suivi": true,
    "j1": 0,
    "j7": 0,
-   "j30": 229,
-   "a_discuter": 43,
-   "total": 263,
+   "j30": 203,
+   "a_discuter": 139,
+   "total": 274,
    "examens": [
     {
-     "uid": "EXANR5L17PO838901BTC3533P0D1",
+     "uid": "EXANR5L17PO419865B3419P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3533",
-     "organe": "Séance publique",
+     "texte": "3419",
+     "organe": "Développement durable",
      "j1": 0,
      "j7": 0,
-     "j30": 229,
-     "a_discuter": 43,
-     "total": 229
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-20"
-  },
-  {
-   "uid": "DLR5L17N55079",
-   "titre": "Autoriser le diagnostic préimplantatoire des aneuploïdies au bénéfice des couples, et des femmes engagées dans une démarche d’assistance médicale à la procréation",
-   "numeros": [
-    "3314",
-    "3531"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 138,
-   "a_discuter": 0,
-   "total": 196,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3531P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3531",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 138,
+     "j30": 33,
      "a_discuter": 0,
-     "total": 144
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-13"
-  },
-  {
-   "uid": "DLR5L17N54858",
-   "titre": "Renforcer le droit de retrait en période de canicule et instaurer un congé climatique",
-   "numeros": [
-    "3128",
-    "3534"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 103,
-   "a_discuter": 83,
-   "total": 175,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3534P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3534",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 103,
-     "a_discuter": 83,
-     "total": 106
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-09-15"
-  },
-  {
-   "uid": "DLR5L17N55151",
-   "titre": "Instaurer une motion de censure constructive",
-   "numeros": [
-    "3395"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 95,
-   "a_discuter": 45,
-   "total": 95,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B3395P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3395",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 0,
-     "j30": 44,
-     "a_discuter": 0,
-     "total": 44
+     "total": 104
     },
     {
-     "uid": "EXANR5L17PO838901B3395P0D1",
+     "uid": "EXANR5L17PO838901B3419P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3395",
+     "texte": "3419",
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 51,
-     "a_discuter": 45,
-     "total": 51
+     "j30": 170,
+     "a_discuter": 139,
+     "total": 170
     }
    ],
    "nature": "Proposition de loi",
-   "depot": "2026-10-22"
+   "depot": "2026-10-27"
   },
   {
    "uid": "DLR5L17N53267",
@@ -437,7 +340,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 84,
+   "j30": 69,
    "a_discuter": 82,
    "total": 140,
    "examens": [
@@ -448,42 +351,13 @@
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 84,
+     "j30": 69,
      "a_discuter": 82,
      "total": 95
     }
    ],
    "nature": "Proposition de loi",
    "depot": "2026-10-20"
-  },
-  {
-   "uid": "DLR5L17N50645",
-   "titre": "Interdire la vente de chiens et de chats dans les foires et salons",
-   "numeros": [
-    "3523",
-    "388"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 83,
-   "a_discuter": 0,
-   "total": 120,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3523P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3523",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 83,
-     "a_discuter": 0,
-     "total": 86
-    }
-   ],
-   "nature": "",
-   "depot": ""
   },
   {
    "uid": "DLR5L17N55142",
@@ -494,7 +368,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 69,
+   "j30": 65,
    "a_discuter": 0,
    "total": 98,
    "examens": [
@@ -505,7 +379,7 @@
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 69,
+     "j30": 65,
      "a_discuter": 0,
      "total": 75
     }
@@ -514,102 +388,72 @@
    "depot": "2026-10-20"
   },
   {
-   "uid": "DLR5L17N54703",
-   "titre": "Projet de loi relatif à la lutte contre les ingérences étrangères dans la vie démocratique",
+   "uid": "DLR5L17N54858",
+   "titre": "Renforcer le droit de retrait en période de canicule et instaurer un congé climatique",
    "numeros": [
-    "3388",
-    "3550"
+    "3128",
+    "3534"
    ],
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 62,
-   "a_discuter": 0,
-   "total": 62,
+   "j30": 61,
+   "a_discuter": 83,
+   "total": 175,
    "examens": [
     {
-     "uid": "EXANR5L17PO59051B3388P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "3388",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 0,
-     "j30": 62,
-     "a_discuter": 0,
-     "total": 62
-    }
-   ],
-   "nature": "Projet de loi",
-   "depot": "2026-10-21"
-  },
-  {
-   "uid": "DLR5L17N54988",
-   "titre": "Renforcer la protection et l’accompagnement des dirigeants d’entreprise confrontés à la maladie",
-   "numeros": [
-    "3243",
-    "3545"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 57,
-   "a_discuter": 0,
-   "total": 59,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO420120B3243P0D1",
+     "uid": "EXANR5L17PO838901BTC3534P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3243",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 0,
-     "j30": 22,
-     "a_discuter": 0,
-     "total": 24
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3545P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3545",
+     "texte": "3534",
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 35,
-     "a_discuter": 0,
-     "total": 35
+     "j30": 61,
+     "a_discuter": 83,
+     "total": 106
     }
    ],
    "nature": "Proposition de loi",
-   "depot": "2026-10-06"
+   "depot": "2026-09-15"
   },
   {
-   "uid": "DLR5L17N55144",
-   "titre": "Créer un grand parc social d'un million d'automobiles électriques à loyer modéré",
+   "uid": "DLR5L17N55151",
+   "titre": "Instaurer une motion de censure constructive",
    "numeros": [
-    "3375",
-    "3527"
+    "3395"
    ],
    "suivi": false,
    "j1": 0,
    "j7": 0,
    "j30": 54,
-   "a_discuter": 43,
-   "total": 87,
+   "a_discuter": 45,
+   "total": 95,
    "examens": [
     {
-     "uid": "EXANR5L17PO838901BTC3527P0D1",
+     "uid": "EXANR5L17PO59051B3395P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3527",
+     "texte": "3395",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 0,
+     "j30": 3,
+     "a_discuter": 0,
+     "total": 44
+    },
+    {
+     "uid": "EXANR5L17PO838901B3395P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3395",
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 54,
-     "a_discuter": 43,
-     "total": 54
+     "j30": 51,
+     "a_discuter": 45,
+     "total": 51
     }
    ],
    "nature": "Proposition de loi",
-   "depot": "2026-10-20"
+   "depot": "2026-10-22"
   },
   {
    "uid": "DLR5L17N55306",
@@ -638,6 +482,75 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2026-11-24"
+  },
+  {
+   "uid": "DLR5L17N54988",
+   "titre": "Renforcer la protection et l’accompagnement des dirigeants d’entreprise confrontés à la maladie",
+   "numeros": [
+    "3243",
+    "3545"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 50,
+   "a_discuter": 0,
+   "total": 59,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO420120B3243P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3243",
+     "organe": "Affaires sociales",
+     "j1": 0,
+     "j7": 0,
+     "j30": 15,
+     "a_discuter": 0,
+     "total": 24
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3545P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3545",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 35,
+     "a_discuter": 0,
+     "total": 35
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-06"
+  },
+  {
+   "uid": "DLR5L17N55144",
+   "titre": "Créer un grand parc social d'un million d'automobiles électriques à loyer modéré",
+   "numeros": [
+    "3375",
+    "3527"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 44,
+   "a_discuter": 43,
+   "total": 87,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901BTC3527P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3527",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 44,
+     "a_discuter": 43,
+     "total": 54
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2026-10-20"
   },
   {
    "uid": "DLR5L17N55309",
@@ -669,35 +582,6 @@
    "depot": "2026-11-24"
   },
   {
-   "uid": "DLR5L17N55127",
-   "titre": "Instaurer un plan décennal de rénovation du bâti scolaire",
-   "numeros": [
-    "3358",
-    "3525"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 41,
-   "a_discuter": 32,
-   "total": 65,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3525P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3525",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 41,
-     "a_discuter": 32,
-     "total": 41
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-20"
-  },
-  {
    "uid": "DLR5L17N55308",
    "titre": "L’autonomie des collèges et des lycées",
    "numeros": [
@@ -726,40 +610,29 @@
    "depot": "2026-11-24"
   },
   {
-   "uid": "DLR5L17N55145",
-   "titre": "Instaurer une négociation obligatoire sur la situation des parents isolés",
+   "uid": "DLR5L17N55127",
+   "titre": "Instaurer un plan décennal de rénovation du bâti scolaire",
    "numeros": [
-    "3376",
-    "3549"
+    "3358",
+    "3525"
    ],
    "suivi": false,
    "j1": 0,
    "j7": 0,
    "j30": 39,
-   "a_discuter": 7,
-   "total": 48,
+   "a_discuter": 32,
+   "total": 65,
    "examens": [
     {
-     "uid": "EXANR5L17PO420120B3376P0D1",
+     "uid": "EXANR5L17PO838901BTC3525P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3376",
-     "organe": "Affaires sociales",
-     "j1": 0,
-     "j7": 0,
-     "j30": 16,
-     "a_discuter": 0,
-     "total": 25
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3549P0D1",
-     "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3549",
+     "texte": "3525",
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 23,
-     "a_discuter": 7,
-     "total": 23
+     "j30": 39,
+     "a_discuter": 32,
+     "total": 41
     }
    ],
    "nature": "Proposition de loi",
@@ -822,33 +695,44 @@
    "depot": "2025-02-03"
   },
   {
-   "uid": "DLR5L17N51549",
-   "titre": "Création d’un ordre national des audioprothésistes",
+   "uid": "DLR5L17N55145",
+   "titre": "Instaurer une négociation obligatoire sur la situation des parents isolés",
    "numeros": [
-    "3498",
-    "983"
+    "3376",
+    "3549"
    ],
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 30,
-   "a_discuter": 0,
-   "total": 87,
+   "j30": 29,
+   "a_discuter": 7,
+   "total": 48,
    "examens": [
     {
-     "uid": "EXANR5L17PO838901BTC3498P0D1",
+     "uid": "EXANR5L17PO420120B3376P0D1",
      "lecture": "1ère lecture (1ère assemblée saisie)",
-     "texte": "3498",
+     "texte": "3376",
+     "organe": "Affaires sociales",
+     "j1": 0,
+     "j7": 0,
+     "j30": 6,
+     "a_discuter": 0,
+     "total": 25
+    },
+    {
+     "uid": "EXANR5L17PO838901BTC3549P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3549",
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 30,
-     "a_discuter": 0,
-     "total": 33
+     "j30": 23,
+     "a_discuter": 7,
+     "total": 23
     }
    ],
-   "nature": "",
-   "depot": ""
+   "nature": "Proposition de loi",
+   "depot": "2026-10-20"
   },
   {
    "uid": "DLR5L17N55184",
@@ -860,7 +744,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 29,
+   "j30": 28,
    "a_discuter": 0,
    "total": 34,
    "examens": [
@@ -871,7 +755,7 @@
      "organe": "Finances",
      "j1": 0,
      "j7": 0,
-     "j30": 13,
+     "j30": 12,
      "a_discuter": 0,
      "total": 18
     },
@@ -977,33 +861,33 @@
    "depot": "2026-09-25"
   },
   {
-   "uid": "DLR5L16N46821",
-   "titre": "Proposition de loi portant réforme de la loi du 9 février 1895 sur les fraudes en matière artistique",
+   "uid": "DLR5L17N54703",
+   "titre": "Projet de loi relatif à la lutte contre les ingérences étrangères dans la vie démocratique",
    "numeros": [
-    "109",
-    "3497"
+    "3388",
+    "3550"
    ],
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 20,
+   "j30": 18,
    "a_discuter": 0,
-   "total": 37,
+   "total": 62,
    "examens": [
     {
-     "uid": "EXANR5L17PO838901BTC3497P0D1",
+     "uid": "EXANR5L17PO59051B3388P0D1",
      "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "3497",
-     "organe": "Séance publique",
+     "texte": "3388",
+     "organe": "Lois",
      "j1": 0,
      "j7": 0,
-     "j30": 20,
+     "j30": 18,
      "a_discuter": 0,
-     "total": 20
+     "total": 62
     }
    ],
-   "nature": "Proposition de loi",
-   "depot": "2024-07-23"
+   "nature": "Projet de loi",
+   "depot": "2026-10-21"
   },
   {
    "uid": "DLR5L17N54372",
@@ -1034,6 +918,35 @@
    ],
    "nature": "Projet de loi",
    "depot": "2026-05-27"
+  },
+  {
+   "uid": "DLR5L17N50645",
+   "titre": "Interdire la vente de chiens et de chats dans les foires et salons",
+   "numeros": [
+    "3523",
+    "388"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 17,
+   "a_discuter": 0,
+   "total": 120,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901BTC3523P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3523",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 17,
+     "a_discuter": 0,
+     "total": 86
+    }
+   ],
+   "nature": "",
+   "depot": ""
   },
   {
    "uid": "DLR5L17N53456",
@@ -1073,7 +986,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 11,
+   "j30": 10,
    "a_discuter": 1973,
    "total": 1975,
    "examens": [
@@ -1084,84 +997,13 @@
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 11,
+     "j30": 10,
      "a_discuter": 1973,
      "total": 1973
     }
    ],
    "nature": "Proposition de loi",
    "depot": "2025-12-18"
-  },
-  {
-   "uid": "DLR5L16N48687",
-   "titre": "Proposition de loi visant à conforter la filière cinématographique en France",
-   "numeros": [
-    "131",
-    "3543"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 10,
-   "a_discuter": 0,
-   "total": 10,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO419604B0131P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "131",
-     "organe": "Affaires culturelles et éducation",
-     "j1": 0,
-     "j7": 0,
-     "j30": 4,
-     "a_discuter": 0,
-     "total": 4
-    },
-    {
-     "uid": "EXANR5L17PO838901BTC3543P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "3543",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 6,
-     "a_discuter": 0,
-     "total": 6
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2024-07-23"
-  },
-  {
-   "uid": "DLR5L17N53067",
-   "titre": "Reconnaître une politique nationale d’adaptation au changement climatique et à adapter les mécanismes d’assurance",
-   "numeros": [
-    "2037",
-    "2193",
-    "3352",
-    "3499"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 10,
-   "a_discuter": 0,
-   "total": 145,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3499P0D1",
-     "lecture": "deuxième lecture",
-     "texte": "3499",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 10,
-     "a_discuter": 0,
-     "total": 20
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2025-10-28"
   },
   {
    "uid": "DLR5L16N47217",
@@ -1223,37 +1065,6 @@
    "depot": "2026-07-10"
   },
   {
-   "uid": "DLR5L17N53276",
-   "titre": "Reconnaître les victimes de l'exposition aux essais nucléaires français et améliorer leur indemnisation",
-   "numeros": [
-    "2172",
-    "2364",
-    "2852",
-    "3532"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 7,
-   "a_discuter": 0,
-   "total": 59,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO838901BTC3532P0D1",
-     "lecture": "deuxième lecture",
-     "texte": "3532",
-     "organe": "Séance publique",
-     "j1": 0,
-     "j7": 0,
-     "j30": 7,
-     "a_discuter": 0,
-     "total": 7
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2025-12-02"
-  },
-  {
    "uid": "DLR5L17N50731",
    "titre": "Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité",
    "numeros": [
@@ -1282,6 +1093,95 @@
    ],
    "nature": "Projet de loi",
    "depot": "2025-03-13"
+  },
+  {
+   "uid": "DLR5L16N48687",
+   "titre": "Proposition de loi visant à conforter la filière cinématographique en France",
+   "numeros": [
+    "131",
+    "3543"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 6,
+   "a_discuter": 0,
+   "total": 10,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901BTC3543P0D1",
+     "lecture": "1ère lecture (2ème assemblée saisie)",
+     "texte": "3543",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 6,
+     "a_discuter": 0,
+     "total": 6
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2024-07-23"
+  },
+  {
+   "uid": "DLR5L17N53276",
+   "titre": "Reconnaître les victimes de l'exposition aux essais nucléaires français et améliorer leur indemnisation",
+   "numeros": [
+    "2172",
+    "2364",
+    "2852",
+    "3532"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 6,
+   "a_discuter": 0,
+   "total": 59,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901BTC3532P0D1",
+     "lecture": "deuxième lecture",
+     "texte": "3532",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 6,
+     "a_discuter": 0,
+     "total": 7
+    }
+   ],
+   "nature": "Proposition de loi",
+   "depot": "2025-12-02"
+  },
+  {
+   "uid": "DLR5L17N51549",
+   "titre": "Création d’un ordre national des audioprothésistes",
+   "numeros": [
+    "3498",
+    "983"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 3,
+   "a_discuter": 0,
+   "total": 87,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO838901BTC3498P0D1",
+     "lecture": "1ère lecture (1ère assemblée saisie)",
+     "texte": "3498",
+     "organe": "Séance publique",
+     "j1": 0,
+     "j7": 0,
+     "j30": 3,
+     "a_discuter": 0,
+     "total": 33
+    }
+   ],
+   "nature": "",
+   "depot": ""
   },
   {
    "uid": "DLR5L17N54448",
@@ -1430,35 +1330,6 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2026-10-13"
-  },
-  {
-   "uid": "DLR5L17N54778",
-   "titre": "Proposition de loi relative aux modalités de recouvrement de la contribution aux frais de garderie et de la contribution additionnelle versées à l’Office national des forêts (ONF) par les collectivités territoriales et personnes morales propriétaires de bois et forêts relevant du régime forestier et à la composition du conseil d’administration de l’ONF",
-   "numeros": [
-    "3397",
-    "3540"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 1,
-   "a_discuter": 0,
-   "total": 1,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO419865B3397P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "3397",
-     "organe": "Développement durable",
-     "j1": 0,
-     "j7": 0,
-     "j30": 1,
-     "a_discuter": 0,
-     "total": 1
-    }
-   ],
-   "nature": "Proposition de loi",
-   "depot": "2026-10-23"
   },
   {
    "uid": "DLR5L17N53699",
