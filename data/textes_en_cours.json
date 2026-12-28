@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27T20:49:47+00:00",
+ "maj": "2026-12-28T00:21:41+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -54,7 +54,7 @@
    "suivi": true,
    "j1": 0,
    "j7": 0,
-   "j30": 1403,
+   "j30": 1399,
    "a_discuter": 184,
    "total": 7040,
    "examens": [
@@ -65,7 +65,7 @@
      "organe": "Affaires sociales",
      "j1": 0,
      "j7": 0,
-     "j30": 67,
+     "j30": 63,
      "a_discuter": 0,
      "total": 922
     },
@@ -165,7 +165,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 223,
+   "j30": 221,
    "a_discuter": 43,
    "total": 263,
    "examens": [
@@ -176,7 +176,7 @@
      "organe": "Séance publique",
      "j1": 0,
      "j7": 0,
-     "j30": 223,
+     "j30": 221,
      "a_discuter": 43,
      "total": 229
     }
@@ -233,7 +233,7 @@
    "suivi": true,
    "j1": 0,
    "j7": 0,
-   "j30": 203,
+   "j30": 197,
    "a_discuter": 139,
    "total": 274,
    "examens": [
@@ -244,7 +244,7 @@
      "organe": "Développement durable",
      "j1": 0,
      "j7": 0,
-     "j30": 33,
+     "j30": 27,
      "a_discuter": 0,
      "total": 104
     },
@@ -493,7 +493,7 @@
    "suivi": false,
    "j1": 0,
    "j7": 0,
-   "j30": 50,
+   "j30": 49,
    "a_discuter": 0,
    "total": 59,
    "examens": [
@@ -504,7 +504,7 @@
      "organe": "Affaires sociales",
      "j1": 0,
      "j7": 0,
-     "j30": 15,
+     "j30": 14,
      "a_discuter": 0,
      "total": 24
     },
@@ -861,35 +861,6 @@
    "depot": "2026-09-25"
   },
   {
-   "uid": "DLR5L17N54703",
-   "titre": "Projet de loi relatif à la lutte contre les ingérences étrangères dans la vie démocratique",
-   "numeros": [
-    "3388",
-    "3550"
-   ],
-   "suivi": false,
-   "j1": 0,
-   "j7": 0,
-   "j30": 18,
-   "a_discuter": 0,
-   "total": 62,
-   "examens": [
-    {
-     "uid": "EXANR5L17PO59051B3388P0D1",
-     "lecture": "1ère lecture (2ème assemblée saisie)",
-     "texte": "3388",
-     "organe": "Lois",
-     "j1": 0,
-     "j7": 0,
-     "j30": 18,
-     "a_discuter": 0,
-     "total": 62
-    }
-   ],
-   "nature": "Projet de loi",
-   "depot": "2026-10-21"
-  },
-  {
    "uid": "DLR5L17N54372",
    "titre": "Projet de loi relatif à la protection des enfants",
    "numeros": [
@@ -1153,6 +1124,35 @@
    ],
    "nature": "Proposition de loi",
    "depot": "2025-12-02"
+  },
+  {
+   "uid": "DLR5L17N54703",
+   "titre": "Projet de loi relatif à la lutte contre les ingérences étrangères dans la vie démocratique",
+   "numeros": [
+    "3388",
+    "3550"
+   ],
+   "suivi": false,
+   "j1": 0,
+   "j7": 0,
+   "j30": 4,
+   "a_discuter": 0,
+   "total": 62,
+   "examens": [
+    {
+     "uid": "EXANR5L17PO59051B3388P0D1",
+     "lecture": "1ère lecture (2ème assemblée saisie)",
+     "texte": "3388",
+     "organe": "Lois",
+     "j1": 0,
+     "j7": 0,
+     "j30": 4,
+     "a_discuter": 0,
+     "total": 62
+    }
+   ],
+   "nature": "Projet de loi",
+   "depot": "2026-10-21"
   },
   {
    "uid": "DLR5L17N51549",
