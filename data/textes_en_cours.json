@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T17:41:55+00:00",
+ "maj": "2026-12-29T01:15:56+00:00",
  "fenetre_jours": 30,
  "textes": [
   {
@@ -54,7 +54,7 @@
    "suivi": true,
    "j1": 0,
    "j7": 0,
-   "j30": 1399,
+   "j30": 1379,
    "a_discuter": 184,
    "total": 7040,
    "examens": [
@@ -65,7 +65,7 @@
      "organe": "Affaires sociales",
      "j1": 0,
      "j7": 0,
-     "j30": 63,
+     "j30": 43,
      "a_discuter": 0,
      "total": 922
     },
@@ -233,7 +233,7 @@
    "suivi": true,
    "j1": 0,
    "j7": 0,
-   "j30": 197,
+   "j30": 196,
    "a_discuter": 139,
    "total": 274,
    "examens": [
@@ -244,7 +244,7 @@
      "organe": "Développement durable",
      "j1": 0,
      "j7": 0,
-     "j30": 27,
+     "j30": 26,
      "a_discuter": 0,
      "total": 104
     },
